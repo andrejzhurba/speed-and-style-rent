@@ -1,16 +1,36 @@
 import { Link } from "react-router-dom";
-import catSports from "@/assets/cat-sports.jpg";
-import catConvertible from "@/assets/cat-convertible.jpg";
-import catLuxury from "@/assets/cat-luxury.jpg";
-import catSuv from "@/assets/cat-suv.jpg";
-import carTesla from "@/assets/car-bmw.jpg";
 
 const categoryData = [
-  { id: "sports", name: "Sports", image: catSports },
-  { id: "convertible", name: "Convertible", image: catConvertible },
-  { id: "luxury", name: "Luxury", image: catLuxury },
-  { id: "suv", name: "SUV", image: catSuv },
-  { id: "electric", name: "Electric", image: carTesla },
+  {
+    id: "sports",
+    name: "Sports",
+    image:
+      "https://firstsupercarrental.com/wp-content/uploads/elementor/thumbs/rent-Luxury-car-in-dubai-rkqjbofylaagmkd7z21d9h50bbgxqc8y7i5v4n20ts.webp",
+  },
+  {
+    id: "convertible",
+    name: "Convertible",
+    image:
+      "https://firstsupercarrental.com/wp-content/uploads/elementor/thumbs/2024_24-3-rkqj967gd6uxo00alz16m3wrabtp7eapv3j922rtf4.webp",
+  },
+  {
+    id: "luxury",
+    name: "Luxury",
+    image:
+      "https://firstsupercarrental.com/wp-content/uploads/elementor/thumbs/2024_24-2-rkqj7f89nagq24jrtpt6h1svhig3vocpaftpwjd700.webp",
+  },
+  {
+    id: "suv",
+    name: "SUV",
+    image:
+      "https://firstsupercarrental.com/wp-content/uploads/elementor/thumbs/2024_24-1-1-1-rl6e35kee48i4rj6dljbdpe5wqxjq4gmp9rc9ipdqm.webp",
+  },
+  {
+    id: "electric",
+    name: "Electric",
+    image:
+      "https://firstsupercarrental.com/wp-content/uploads/elementor/thumbs/cybertruck-r0yd49j6dij2ftni4utb23ukoft119tyvcnz4zwib4.webp",
+  },
 ];
 
 const CategoriesSection = () => {
@@ -32,7 +52,7 @@ const CategoriesSection = () => {
                   src={cat.image}
                   alt={`${cat.name} cars for rent`}
                   loading="lazy"
-                  className="h-auto max-h-[95px] w-auto max-w-full object-contain drop-shadow-[0_18px_20px_rgba(0,0,0,0.16)] transition duration-300 group-hover:scale-105"
+                  className="h-auto max-h-[105px] w-auto max-w-full object-contain drop-shadow-[0_18px_20px_rgba(0,0,0,0.16)] transition duration-300 group-hover:scale-105"
                 />
               </div>
               <h3 className="mt-5 text-[32px] font-normal tracking-[-0.04em] text-[#2c2c2c] md:text-[36px]">

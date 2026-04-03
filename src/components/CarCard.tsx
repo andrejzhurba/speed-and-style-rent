@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Fuel, Gauge, MessageSquare, Users } from "lucide-react";
+import { Fuel, Gauge, Phone, Users } from "lucide-react";
 import { type Car } from "@/data/cars";
 
 interface CarCardProps {
@@ -8,76 +8,65 @@ interface CarCardProps {
 
 const CarCard = ({ car }: CarCardProps) => {
   return (
-    <div className="group overflow-hidden rounded-[30px] border border-white/10 bg-[#0b0b0b] transition duration-300 hover:-translate-y-1 hover:border-[#c9a14a]/35">
-      <Link to={`/car/${car.id}`} className="relative block aspect-[16/12] overflow-hidden">
-        <img
-          src={car.image}
-          alt={car.name}
-          loading="lazy"
-          className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/88 via-black/15 to-transparent" />
-        <div className="absolute left-5 top-5 rounded-full border border-[#c9a14a]/35 bg-[#c9a14a]/15 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.22em] text-[#e2c27e]">
-          {car.category}
+    <div className="group overflow-hidden rounded-[22px] border border-[#e8dfd1] bg-white shadow-[0_8px_30px_rgba(0,0,0,0.05)] transition duration-300 hover:-translate-y-1">
+      <Link to={`/car/${car.id}`} className="block p-3 pb-0">
+        <div className="overflow-hidden rounded-[18px] border border-[#eee7db] bg-[#faf8f4]">
+          <img
+            src={car.image}
+            alt={car.name}
+            loading="lazy"
+            className="h-[220px] w-full object-cover transition duration-700 group-hover:scale-105"
+          />
         </div>
-        {!car.deposit && (
-          <div className="absolute right-5 top-5 rounded-full bg-white px-3 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-black">
-            No deposit
-          </div>
-        )}
       </Link>
 
-      <div className="p-7">
-        <div>
-          <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#c9a14a]">{car.brand}</p>
-          <h3 className="mt-2 text-[28px] font-bold uppercase tracking-[-0.04em] text-white">{car.name}</h3>
-        </div>
+      <div className="px-5 pb-4 pt-4 text-[#2f2b28]">
+        <h3 className="text-[24px] font-semibold tracking-[-0.03em]">{car.name}</h3>
+        <p className="mt-3 line-clamp-3 text-sm leading-6 text-[#6e675f]">{car.description}</p>
 
-        <div className="mt-6 grid grid-cols-3 gap-3 rounded-[24px] border border-white/8 bg-black/25 p-4 text-center">
-          <div>
-            <Users className="mx-auto h-4 w-4 text-[#c9a14a]" />
-            <p className="mt-2 text-[10px] uppercase tracking-[0.2em] text-white/45">Seats</p>
-            <p className="mt-1 text-xs font-semibold text-white">{car.seats}</p>
+        <div className="mt-5 grid grid-cols-3 gap-3 border-t border-[#efe8dc] pt-4 text-[#8f846f]">
+          <div className="text-center">
+            <Users className="mx-auto h-4 w-4 text-[#caa24e]" />
+            <p className="mt-1 text-xs">{car.seats} Seats</p>
           </div>
-          <div>
-            <Gauge className="mx-auto h-4 w-4 text-[#c9a14a]" />
-            <p className="mt-2 text-[10px] uppercase tracking-[0.2em] text-white/45">Gearbox</p>
-            <p className="mt-1 text-xs font-semibold text-white">{car.transmission}</p>
+          <div className="text-center">
+            <Fuel className="mx-auto h-4 w-4 text-[#caa24e]" />
+            <p className="mt-1 text-xs">{car.fuel}</p>
           </div>
-          <div>
-            <Fuel className="mx-auto h-4 w-4 text-[#c9a14a]" />
-            <p className="mt-2 text-[10px] uppercase tracking-[0.2em] text-white/45">Fuel</p>
-            <p className="mt-1 text-xs font-semibold text-white">{car.fuel}</p>
+          <div className="text-center">
+            <Gauge className="mx-auto h-4 w-4 text-[#caa24e]" />
+            <p className="mt-1 text-xs">{car.transmission}</p>
           </div>
         </div>
 
-        <div className="mt-7 flex items-end justify-between gap-4">
+        <div className="mt-5 flex items-end justify-between gap-4 border-t border-[#efe8dc] pt-4">
           <div>
-            <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-white/40">Starting from</p>
-            <div className="mt-1 flex items-end gap-1">
-              <span className="text-4xl font-black text-white">{car.price}</span>
-              <span className="pb-1 text-xs uppercase tracking-[0.16em] text-white/45">AED/day</span>
+            <div className="flex items-end gap-1 text-[#caa24e]">
+              <span className="text-3xl font-bold leading-none">{car.price} AED</span>
+              <span className="pb-1 text-xs text-[#7a7267]">Per Day</span>
             </div>
+            {!car.deposit && <p className="mt-1 text-xs text-[#9b9287]">No Deposit Required</p>}
           </div>
+          <div className="rounded-full border border-[#e6dccf] px-3 py-1 text-xs text-[#a89e92]">AED ▾</div>
         </div>
+      </div>
 
-        <div className="mt-7 grid grid-cols-2 gap-3">
-          <a
-            href={`https://api.whatsapp.com/send?phone=971545199543&text=${encodeURIComponent(`Hi, I'd like to rent the ${car.name}.`)}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-4 py-3.5 text-[11px] font-bold uppercase tracking-[0.18em] text-white transition hover:bg-[#20ba5a]"
-          >
-            <MessageSquare className="h-4 w-4" />
-            WhatsApp
-          </a>
-          <Link
-            to={`/car/${car.id}`}
-            className="inline-flex items-center justify-center rounded-full border border-white/15 px-4 py-3.5 text-[11px] font-bold uppercase tracking-[0.18em] text-white transition hover:border-[#c9a14a] hover:text-[#c9a14a]"
-          >
-            View details
-          </Link>
-        </div>
+      <div className="grid grid-cols-2 overflow-hidden border-t border-[#e8dfd1]">
+        <a
+          href="tel:+380000000000"
+          className="flex items-center justify-center gap-2 bg-[#caa24e] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#d8b15c]"
+        >
+          <Phone className="h-4 w-4" />
+          Call
+        </a>
+        <a
+          href={`https://api.whatsapp.com/send?phone=380000000000&text=${encodeURIComponent(`Hi, I'd like to rent the ${car.name}.`)}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex items-center justify-center gap-2 bg-[#25D366] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#20ba5a]"
+        >
+          WhatsApp
+        </a>
       </div>
     </div>
   );

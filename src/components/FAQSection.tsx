@@ -6,36 +6,54 @@ import {
 } from "@/components/ui/accordion";
 
 const faqs = [
-  { q: "Can tourists rent a luxury car in Dubai?", a: "Yes, tourists can rent with passport, visit visa, home country driving license, and IDP where required." },
-  { q: "What documents are required for booking?", a: "Tourists need passport, visit visa, and driving license. UAE residents need Emirates ID and valid UAE license." },
-  { q: "Is no-deposit car rental available?", a: "Selected cars may be available without deposit, depending on the vehicle, rental period, and booking approval." },
-  { q: "Do you offer delivery in Dubai?", a: "Yes, we offer free delivery across Dubai including hotels, residences, Marina, Downtown, Palm Jumeirah, and airport." },
-  { q: "What is included in the rental price?", a: "Full booking details including insurance, mileage, and pricing are confirmed before final approval." },
-  { q: "Is insurance included?", a: "Standard insurance is included where applicable. Additional coverage options may be available." },
+  {
+    q: "Can tourists rent a luxury car in Dubai?",
+    a: "Yes. Tourists can rent with passport, visit visa, home country driving licence, and IDP where required.",
+  },
+  {
+    q: "What documents are needed for booking?",
+    a: "Tourists usually provide passport, visit visa, and driving licence. UAE residents provide Emirates ID and a valid UAE licence.",
+  },
+  {
+    q: "Do you offer no-deposit rental?",
+    a: "Yes, selected vehicles may be offered without deposit depending on the car, rental duration, and approval.",
+  },
+  {
+    q: "Do you deliver the car in Dubai?",
+    a: "Yes. We arrange free delivery across Dubai, including hotels, residences, airport, Marina, Downtown, and Palm Jumeirah.",
+  },
+  {
+    q: "Is insurance included in the rental?",
+    a: "Standard coverage is included where applicable. Full rental terms and available upgrades are confirmed before final booking.",
+  },
 ];
 
 const FAQSection = () => {
   return (
-    <section className="section-padding">
-      <div className="container mx-auto max-w-3xl">
-        <div className="text-center">
-          <h2 className="font-display text-3xl font-bold md:text-4xl">
-            Frequently Asked <span className="gold-text">Questions</span>
+    <section className="bg-[#0a0a0a] px-4 py-20 md:px-6 xl:px-10">
+      <div className="container mx-auto max-w-4xl">
+        <div className="mx-auto max-w-3xl text-center">
+          <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.35em] text-[#c9a14a]">FAQ</p>
+          <h2 className="text-4xl font-extrabold uppercase tracking-[-0.04em] text-white md:text-6xl">
+            Frequently asked
+            <span className="block text-white/35">questions</span>
           </h2>
-          <p className="mx-auto mt-4 max-w-lg font-body text-muted-foreground">
-            Everything you need to know before renting your luxury car in Dubai.
+          <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-white/60 md:text-base">
+            Everything clients usually want to know before renting a luxury car in Dubai.
           </p>
         </div>
 
-        <Accordion type="single" collapsible className="mt-12">
+        <Accordion type="single" collapsible className="mt-12 space-y-4">
           {faqs.map((faq, i) => (
-            <AccordionItem key={i} value={`faq-${i}`} className="border-border">
-              <AccordionTrigger className="font-body text-sm font-medium text-foreground hover:text-primary">
+            <AccordionItem
+              key={i}
+              value={`faq-${i}`}
+              className="rounded-[22px] border border-white/10 bg-[#050505] px-6"
+            >
+              <AccordionTrigger className="text-left text-sm font-semibold uppercase tracking-[0.08em] text-white hover:no-underline hover:text-[#c9a14a]">
                 {faq.q}
               </AccordionTrigger>
-              <AccordionContent className="font-body text-sm leading-relaxed text-muted-foreground">
-                {faq.a}
-              </AccordionContent>
+              <AccordionContent className="pb-6 text-sm leading-7 text-white/60">{faq.a}</AccordionContent>
             </AccordionItem>
           ))}
         </Accordion>

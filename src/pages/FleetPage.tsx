@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -23,69 +23,76 @@ const FleetPage = () => {
   const categories = ["all", "sports", "convertible", "luxury", "suv"];
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-[#050505] text-white">
       <Header />
-      <section className="section-padding pt-32">
+      <section className="px-4 pb-20 pt-32 md:px-6 xl:px-10">
         <div className="container mx-auto">
-          <h1 className="font-display text-4xl font-bold md:text-5xl">
-            Our <span className="gold-text">Fleet</span>
-          </h1>
-          <p className="mt-4 max-w-xl font-body text-muted-foreground">
-            Browse our premium collection of luxury, sports, and exotic cars available for rent in Dubai.
-          </p>
-
-          <div className="mt-8 flex flex-wrap gap-3">
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setActiveCategory(cat)}
-                className={`rounded-sm px-5 py-2 font-body text-xs font-medium uppercase tracking-wider transition-all ${
-                  activeCategory === cat
-                    ? "gold-gradient text-primary-foreground"
-                    : "border border-border text-muted-foreground hover:border-primary hover:text-primary"
-                }`}
-              >
-                {cat === "all" ? "All Cars" : cat}
-              </button>
-            ))}
+          <div className="rounded-[36px] border border-white/10 bg-[#0b0b0b] p-8 md:p-10">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.35em] text-[#c9a14a]">Our fleet</p>
+            <h1 className="mt-4 text-4xl font-extrabold uppercase tracking-[-0.04em] md:text-6xl">
+              Luxury, sports and SUV
+              <span className="block text-white/35">cars for rent in Dubai</span>
+            </h1>
+            <p className="mt-5 max-w-2xl text-sm leading-7 text-white/60 md:text-base">
+              Explore our premium collection, filter by category or brand, and book the perfect car for business,
+              travel, events, or pure driving pleasure.
+            </p>
           </div>
 
-          <div className="mt-4 flex flex-wrap gap-2">
-            <button
-              onClick={() => setActiveBrand("all")}
-              className={`rounded-sm px-4 py-1.5 font-body text-xs transition-all ${
-                activeBrand === "all"
-                  ? "text-primary underline underline-offset-4"
-                  : "text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              All Brands
-            </button>
-            {allBrands.map((brand) => (
+          <div className="mt-10 rounded-[32px] border border-white/10 bg-[#0b0b0b] p-6 md:p-8">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-white/45">Categories</p>
+            <div className="mt-4 flex flex-wrap gap-3">
+              {categories.map((cat) => (
+                <button
+                  key={cat}
+                  onClick={() => setActiveCategory(cat)}
+                  className={`rounded-full px-5 py-3 text-[11px] font-bold uppercase tracking-[0.22em] transition ${
+                    activeCategory === cat
+                      ? "bg-[#c9a14a] text-black"
+                      : "border border-white/12 text-white/65 hover:border-[#c9a14a] hover:text-white"
+                  }`}
+                >
+                  {cat === "all" ? "All cars" : cat}
+                </button>
+              ))}
+            </div>
+
+            <p className="mt-8 text-[11px] font-semibold uppercase tracking-[0.28em] text-white/45">Brands</p>
+            <div className="mt-4 flex flex-wrap gap-3">
               <button
-                key={brand}
-                onClick={() => setActiveBrand(brand)}
-                className={`rounded-sm px-4 py-1.5 font-body text-xs transition-all ${
-                  activeBrand === brand
-                    ? "text-primary underline underline-offset-4"
-                    : "text-muted-foreground hover:text-foreground"
+                onClick={() => setActiveBrand("all")}
+                className={`rounded-full px-5 py-3 text-[11px] font-bold uppercase tracking-[0.22em] transition ${
+                  activeBrand === "all"
+                    ? "bg-white text-black"
+                    : "border border-white/12 text-white/65 hover:border-[#c9a14a] hover:text-white"
                 }`}
               >
-                {brand}
+                All brands
               </button>
-            ))}
+              {allBrands.map((brand) => (
+                <button
+                  key={brand}
+                  onClick={() => setActiveBrand(brand)}
+                  className={`rounded-full px-5 py-3 text-[11px] font-bold uppercase tracking-[0.22em] transition ${
+                    activeBrand === brand
+                      ? "bg-white text-black"
+                      : "border border-white/12 text-white/65 hover:border-[#c9a14a] hover:text-white"
+                  }`}
+                >
+                  {brand}
+                </button>
+              ))}
+            </div>
           </div>
 
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
             {filteredCars.map((car) => (
               <CarCard key={car.id} car={car} />
             ))}
           </div>
 
           {filteredCars.length === 0 && (
-            <p className="mt-16 text-center font-body text-muted-foreground">
-              No cars found for the selected filters.
-            </p>
+            <p className="mt-16 text-center text-sm text-white/50">No cars found for the selected filters.</p>
           )}
         </div>
       </section>

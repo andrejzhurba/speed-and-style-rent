@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,121 +6,93 @@
 
 @layer base {
   :root {
-    --background: 0 0% 7%;
-    --foreground: 0 0% 95%;
-
-    --card: 0 0% 10%;
-    --card-foreground: 0 0% 95%;
-
-    --popover: 0 0% 10%;
-    --popover-foreground: 0 0% 95%;
-
-    --primary: 43 74% 49%;
-    --primary-foreground: 0 0% 5%;
-
-    --secondary: 0 0% 14%;
-    --secondary-foreground: 0 0% 95%;
-
-    --muted: 0 0% 15%;
-    --muted-foreground: 0 0% 60%;
-
-    --accent: 43 74% 49%;
-    --accent-foreground: 0 0% 5%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-
-    --border: 0 0% 18%;
-    --input: 0 0% 18%;
-    --ring: 43 74% 49%;
-
-    --radius: 0.5rem;
-
-    --sidebar-background: 0 0% 8%;
-    --sidebar-foreground: 0 0% 95%;
-    --sidebar-primary: 43 74% 49%;
-    --sidebar-primary-foreground: 0 0% 5%;
-    --sidebar-accent: 0 0% 14%;
-    --sidebar-accent-foreground: 0 0% 95%;
-    --sidebar-border: 0 0% 18%;
-    --sidebar-ring: 43 74% 49%;
-
-    --gold: 43 74% 49%;
-    --gold-light: 43 80% 65%;
-    --gold-dark: 43 70% 35%;
-    --dark-surface: 0 0% 12%;
-    --dark-surface-hover: 0 0% 16%;
-
-    font-family: 'Montserrat', sans-serif;
+    --background: 0 0% 3%;
+    --foreground: 0 0% 100%;
+    --card: 0 0% 6%;
+    --card-foreground: 0 0% 100%;
+    --primary: 42 51% 54%;
+    --primary-foreground: 0 0% 0%;
+    --accent: 42 51% 54%;
+    --accent-foreground: 0 0% 0%;
+    --border: 0 0% 14%;
+    --input: 0 0% 12%;
+    --ring: 42 51% 54%;
+    --secondary: 0 0% 5%;
+    --radius: 1.25rem;
   }
-}
 
-@layer base {
   * {
     @apply border-border;
   }
 
-  body {
-    @apply bg-background text-foreground antialiased;
+  html {
+    scroll-behavior: smooth;
+    @apply bg-background;
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    font-family: 'Playfair Display', serif;
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-[#c9a14a] selection:text-black;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: 'Montserrat', sans-serif;
   }
 }
 
 @layer components {
-  .gold-gradient {
-    background: linear-gradient(135deg, hsl(43 74% 49%), hsl(43 80% 65%));
-  }
-
-  .gold-text {
-    background: linear-gradient(135deg, hsl(43 74% 49%), hsl(43 80% 65%));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .dark-overlay {
-    background: linear-gradient(to bottom, hsla(0 0% 0% / 0.6), hsla(0 0% 0% / 0.8));
-  }
-
-  .glass-card {
-    background: hsla(0 0% 100% / 0.05);
-    backdrop-filter: blur(20px);
-    border: 1px solid hsla(0 0% 100% / 0.08);
-  }
-
   .section-padding {
-    @apply px-4 py-16 md:px-8 lg:px-16 lg:py-24;
+    @apply px-4 py-16 md:px-6 md:py-20 xl:px-10;
   }
 
-  .brand-marquee {
-    animation: marquee 30s linear infinite;
+  .btn-premium {
+    @apply inline-flex items-center justify-center rounded-full px-6 py-3 text-[11px] font-bold uppercase tracking-[0.24em] transition duration-300;
   }
 
-  .hover-gold {
-    @apply transition-all duration-300;
+  .btn-accent {
+    @apply bg-[#c9a14a] text-black hover:bg-[#d9b464];
   }
-  .hover-gold:hover {
-    box-shadow: 0 0 30px hsla(43 74% 49% / 0.2);
+
+  .btn-outline {
+    @apply border border-white/15 bg-transparent text-white hover:border-[#c9a14a] hover:text-[#c9a14a];
+  }
+
+  .btn-whatsapp {
+    @apply bg-[#25D366] text-white hover:bg-[#20ba5a];
   }
 }
 
 @keyframes marquee {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
 }
 
-@keyframes fade-in-up {
-  from { opacity: 0; transform: translateY(30px); }
-  to { opacity: 1; transform: translateY(0); }
+.brand-marquee {
+  animation: marquee 40s linear infinite;
 }
 
-.animate-fade-in-up {
-  animation: fade-in-up 0.6s ease-out forwards;
+::-webkit-scrollbar {
+  width: 8px;
 }
 
-html {
-  scroll-behavior: smooth;
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(201, 161, 74, 0.5);
 }

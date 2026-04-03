@@ -1,49 +1,60 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { Shield, Award, Users, Clock } from "lucide-react";
+import { Award, Clock3, Shield, Users } from "lucide-react";
 
 const stats = [
-  { icon: Award, value: "500+", label: "Cars Delivered" },
-  { icon: Users, value: "300+", label: "Happy Clients" },
-  { icon: Shield, value: "100%", label: "Insured Fleet" },
-  { icon: Clock, value: "24/7", label: "Support" },
+  { icon: Award, value: "500+", label: "Cars delivered" },
+  { icon: Users, value: "300+", label: "Happy clients" },
+  { icon: Shield, value: "100%", label: "Premium fleet" },
+  { icon: Clock3, value: "24/7", label: "Support" },
 ];
 
 const AboutPage = () => {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-[#050505] text-white">
       <Header />
-      <section className="section-padding pt-32">
-        <div className="container mx-auto max-w-4xl">
-          <h1 className="font-display text-4xl font-bold md:text-5xl">
-            About <span className="gold-text">Elite Drive</span>
-          </h1>
-          <p className="mt-6 font-body text-lg leading-relaxed text-muted-foreground">
-            Elite Drive is Dubai's premier luxury car rental service. We provide an unmatched fleet of supercars, luxury sedans, and premium SUVs for discerning clients who expect nothing but the best.
-          </p>
-          <p className="mt-4 font-body leading-relaxed text-muted-foreground">
-            Founded with a passion for luxury and automotive excellence, we've built our reputation on reliability, transparency, and world-class customer service. Whether you're visiting Dubai for business, celebrating a milestone, or simply want to experience the thrill of driving an exotic car, we deliver an unforgettable experience from start to finish.
-          </p>
-          <p className="mt-4 font-body leading-relaxed text-muted-foreground">
-            Our team is available 24/7 to assist you with bookings, provide free delivery across Dubai, and ensure every detail of your rental experience exceeds expectations.
-          </p>
+      <section className="px-4 pb-20 pt-32 md:px-6 xl:px-10">
+        <div className="container mx-auto max-w-6xl">
+          <div className="grid gap-10 xl:grid-cols-[1.05fr_0.95fr]">
+            <div className="rounded-[36px] border border-white/10 bg-[#0b0b0b] p-8 md:p-10">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.35em] text-[#c9a14a]">About us</p>
+              <h1 className="mt-4 text-4xl font-extrabold uppercase tracking-[-0.04em] md:text-6xl">
+                Premium luxury car
+                <span className="block text-white/35">rental in Dubai</span>
+              </h1>
+              <p className="mt-6 text-sm leading-7 text-white/62 md:text-base">
+                Speed &amp; Style is built for clients who want more than just a car. We focus on fast response,
+                premium presentation, straightforward booking, and a fleet chosen for status, comfort, and driving experience.
+              </p>
+              <p className="mt-4 text-sm leading-7 text-white/62 md:text-base">
+                Whether you need an executive sedan, a supercar for an event, or an SUV for family travel, our team helps you
+                rent with confidence and get the vehicle delivered where you need it in Dubai.
+              </p>
+            </div>
 
-          <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {stats.map((s) => (
-              <div key={s.label} className="rounded-lg border border-border bg-card p-6 text-center">
-                <s.icon className="mx-auto h-8 w-8 text-primary" />
-                <p className="mt-3 font-display text-2xl font-bold">{s.value}</p>
-                <p className="mt-1 font-body text-sm text-muted-foreground">{s.label}</p>
+            <div className="rounded-[36px] border border-white/10 bg-[linear-gradient(180deg,#141414_0%,#0b0b0b_100%)] p-8 md:p-10">
+              <h2 className="text-2xl font-bold uppercase tracking-[0.02em]">Why clients choose us</h2>
+              <div className="mt-8 grid gap-4 sm:grid-cols-2">
+                {stats.map((stat) => (
+                  <div key={stat.label} className="rounded-[24px] border border-white/10 bg-black/20 p-6 text-center">
+                    <stat.icon className="mx-auto h-6 w-6 text-[#c9a14a]" />
+                    <p className="mt-4 text-3xl font-black">{stat.value}</p>
+                    <p className="mt-2 text-sm uppercase tracking-[0.18em] text-white/55">{stat.label}</p>
+                  </div>
+                ))}
               </div>
-            ))}
+            </div>
           </div>
 
-          <div className="mt-16 rounded-lg border border-border bg-card p-8 md:p-12">
-            <h2 className="font-display text-2xl font-bold">
-              Our <span className="gold-text">Mission</span>
+          <div className="mt-10 rounded-[36px] border border-white/10 bg-[#0b0b0b] p-8 md:p-10">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.35em] text-[#c9a14a]">Our mission</p>
+            <h2 className="mt-4 text-3xl font-extrabold uppercase tracking-[-0.04em] md:text-5xl">
+              Make luxury rental feel
+              <span className="block text-white/35">easy, fast and reliable</span>
             </h2>
-            <p className="mt-4 font-body leading-relaxed text-muted-foreground">
-              To provide the finest luxury car rental experience in Dubai with transparency, premium service, and an unmatched fleet. We believe every journey should be extraordinary, and we work tirelessly to make that a reality for every client.
+            <p className="mt-6 max-w-4xl text-sm leading-7 text-white/62 md:text-base">
+              We aim to deliver a premium rental experience without friction: clear communication, trusted support,
+              flexible booking, and cars that look as strong on arrival as they do in the photos.
             </p>
           </div>
         </div>

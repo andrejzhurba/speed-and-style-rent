@@ -1,57 +1,97 @@
-import { Link } from "react-router-dom";
-import { ArrowRight, Shield, Clock, Truck, Globe } from "lucide-react";
-import heroBg from "@/assets/hero-bg.jpg";
+import { Calendar } from "lucide-react";
+
+const heroVideo = "/hero-video.mp4";
+const heroFallback = "https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=2000&auto=format&fit=crop";
 
 const HeroSection = () => {
   return (
-    <section className="relative min-h-screen flex items-center">
-      <img
-        src={heroBg}
-        alt="Luxury supercar driving on Dubai highway"
-        className="absolute inset-0 h-full w-full object-cover"
-        width={1920}
-        height={1080}
-      />
-      <div className="absolute inset-0 dark-overlay" />
+    <section className="relative overflow-hidden bg-[#050505] pt-24 text-white md:pt-28 xl:pt-32">
+      <div className="absolute inset-0">
+        <video className="h-full w-full object-cover" autoPlay muted loop playsInline poster={heroFallback}>
+          <source src={heroVideo} type="video/mp4" />
+        </video>
+        <div className="absolute inset-0 bg-[#8f8a83]/58" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(137,131,123,0.58)_0%,rgba(121,116,109,0.32)_38%,rgba(25,22,20,0.50)_100%)]" />
+        <div className="absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-[#050505] to-transparent" />
+      </div>
 
-      <div className="relative z-10 container mx-auto px-4 pt-24 lg:px-8">
-        <div className="max-w-3xl">
-          <h1 className="font-display text-4xl font-bold leading-tight md:text-6xl lg:text-7xl">
-            Premium Car
-            <br />
-            <span className="gold-text">Rental in Dubai</span>
-          </h1>
-          <p className="mt-6 max-w-xl font-body text-lg leading-relaxed text-muted-foreground md:text-xl">
-            Dubai's most trusted luxury car rental. Premium service, 24/7 support, and free delivery across Dubai.
-          </p>
+      <div className="relative container mx-auto px-4 pb-20 md:px-6 xl:px-10 xl:pb-24">
+        <div className="min-h-[72vh] pt-20 xl:pt-24">
+          <div className="max-w-4xl">
+            <h1 className="text-4xl font-bold tracking-[-0.04em] text-white md:text-6xl xl:text-[64px]">
+              Luxury Car Rental in Kyiv
+            </h1>
+            <p className="mt-4 max-w-3xl text-base text-white/90 md:text-lg">
+              Kyiv’s Most Trusted Luxury Car Rental. Premium Service, 24/7 Support, and Free Delivery Across Kyiv.
+            </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-6 text-sm text-muted-foreground">
-            {[
-              { icon: Truck, text: "Free Delivery" },
-              { icon: Globe, text: "Tourist Friendly" },
-              { icon: Shield, text: "No Deposit" },
-              { icon: Clock, text: "24/7 Support" },
-            ].map(({ icon: Icon, text }) => (
-              <div key={text} className="flex items-center gap-2">
-                <Icon className="h-4 w-4 text-primary" />
-                <span className="font-body">{text}</span>
-              </div>
-            ))}
+            <div className="mt-6 flex flex-wrap items-center gap-4 text-sm text-white/92">
+              {[
+                "Free Delivery in Kyiv",
+                "Tourist Friendly",
+                "Selected Cars Without Deposit",
+                "24/7 Support",
+              ].map((item) => (
+                <div key={item} className="flex items-center gap-3">
+                  <span className="h-2 w-2 rounded-full bg-[#d3ad57]" />
+                  <span>{item}</span>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-8 flex flex-col gap-4 sm:flex-row">
+              <button className="rounded-full bg-[#d3ad57] px-8 py-4 text-sm font-bold text-white transition hover:bg-[#e3bf70]">
+                Rent A Car
+              </button>
+              <button className="rounded-full border border-white/35 bg-transparent px-8 py-4 text-sm font-bold text-white transition hover:bg-white/10">
+                Contact Us
+              </button>
+            </div>
           </div>
+        </div>
 
-          <div className="mt-10 flex flex-wrap gap-4">
-            <Link
-              to="/fleet"
-              className="gold-gradient flex items-center gap-2 rounded-sm px-8 py-3.5 font-body text-sm font-semibold uppercase tracking-wider text-primary-foreground transition-opacity hover:opacity-90"
-            >
-              Explore Fleet <ArrowRight className="h-4 w-4" />
-            </Link>
-            <Link
-              to="/contact"
-              className="flex items-center gap-2 rounded-sm border border-foreground/20 px-8 py-3.5 font-body text-sm font-semibold uppercase tracking-wider text-foreground transition-colors hover:border-primary hover:text-primary"
-            >
-              Contact Us
-            </Link>
+        <div className="relative z-10 -mt-8 rounded-[30px] border border-white/10 bg-[#2b2a29] p-6 shadow-[0_24px_90px_rgba(0,0,0,0.45)] md:p-8 xl:px-10 xl:py-8">
+          <div className="grid gap-5 xl:grid-cols-[240px_repeat(5,minmax(0,1fr))_140px] xl:items-end xl:gap-4">
+            <div>
+              <p className="text-[17px] font-bold leading-[1.35] text-white md:text-[20px]">
+                Need To Rent a Luxury Supercar?
+              </p>
+            </div>
+
+            <label className="block space-y-2">
+              <span className="text-[13px] font-medium text-white/92">Full Name <span className="text-[#d3ad57]">*</span></span>
+              <input type="text" placeholder="Your Name" className="h-12 w-full rounded-full border border-white/18 bg-[#322f2e] px-5 text-sm text-white placeholder:text-white/45 outline-none" />
+            </label>
+
+            <label className="block space-y-2">
+              <span className="text-[13px] font-medium text-white/92">Email <span className="text-[#d3ad57]">*</span></span>
+              <input type="email" placeholder="Your Email" className="h-12 w-full rounded-full border border-white/18 bg-[#322f2e] px-5 text-sm text-white placeholder:text-white/45 outline-none" />
+            </label>
+
+            <label className="block space-y-2">
+              <span className="text-[13px] font-medium text-white/92">Phone Number</span>
+              <input type="tel" placeholder="Phone Number" className="h-12 w-full rounded-full border border-white/18 bg-[#322f2e] px-5 text-sm text-white placeholder:text-white/45 outline-none" />
+            </label>
+
+            <label className="block space-y-2">
+              <span className="text-[13px] font-medium text-white/92">Date From</span>
+              <div className="flex h-12 items-center rounded-full border border-white/18 bg-[#322f2e] px-5 text-sm text-white/65">
+                <Calendar className="mr-2 h-4 w-4" />
+                MM/DD/YY
+              </div>
+            </label>
+
+            <label className="block space-y-2">
+              <span className="text-[13px] font-medium text-white/92">Date To</span>
+              <div className="flex h-12 items-center rounded-full border border-white/18 bg-[#322f2e] px-5 text-sm text-white/65">
+                <Calendar className="mr-2 h-4 w-4" />
+                MM/DD/YY
+              </div>
+            </label>
+
+            <button className="h-12 rounded-full bg-[#d3ad57] px-7 text-sm font-bold text-white transition hover:bg-[#e3bf70] xl:mb-0.5">
+              Book Now
+            </button>
           </div>
         </div>
       </div>

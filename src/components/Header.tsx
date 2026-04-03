@@ -1,85 +1,114 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X, Phone } from "lucide-react";
-
-const navLinks = [
-  { href: "/", label: "Home" },
-  { href: "/fleet", label: "Our Fleet" },
-  { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact" },
-];
+import { Facebook, Globe, Instagram, Menu, Phone, Search, X } from "lucide-react";
 
 const Header = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const location = useLocation();
 
+  const leftLinks = [
+    { href: "/", label: "Home" },
+    { href: "/fleet", label: "Our Fleet" },
+    { href: "/fleet", label: "Brands" },
+  ];
+
+  const rightLinks = [
+    { href: "/about", label: "Services" },
+    { href: "/about", label: "Blog" },
+    { href: "/contact", label: "FAQs" },
+    { href: "/contact", label: "Contact Us" },
+  ];
+
+  useEffect(() => {
+    const handleScroll = () => setIsScrolled(window.scrollY > 20);
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 glass-card">
-      <div className="container mx-auto flex items-center justify-between px-4 py-4 lg:px-8">
-        <Link to="/" className="font-display text-2xl font-bold tracking-wider text-foreground">
-          <span className="gold-text">ELITE</span> DRIVE
-        </Link>
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+        isScrolled ? "bg-[#87827b]/90 backdrop-blur-xl py-3" : "bg-transparent py-5"
+      }`}
+    >
+      <div className="container mx-auto px-4 md:px-6 xl:px-10">
+        <div className="hidden items-center justify-between xl:flex">
+          <div className="flex items-center gap-8">
+            <div className="flex items-center gap-2 text-[#d3ad57]">
+              {[Facebook, Instagram, Globe, Phone].map((Icon, i) => (
+                <a
+                  key={i}
+                  href="#"
+                  className="flex h-7 w-7 items-center justify-center rounded-full border border-[#d3ad57]/50 text-[#d3ad57] transition hover:bg-[#d3ad57] hover:text-black"
+                >
+                  <Icon className="h-3.5 w-3.5" />
+                </a>
+              ))}
+            </div>
 
-        <nav className="hidden items-center gap-8 lg:flex">
-          {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              to={link.href}
-              className={`font-body text-sm font-medium uppercase tracking-widest transition-colors duration-300 ${
-                location.pathname === link.href
-                  ? "text-primary"
-                  : "text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              {link.label}
-            </Link>
-          ))}
-        </nav>
+            <nav className="flex items-center gap-7">
+              {leftLinks.map((link) => (
+                <Link
+                  key={link.label}
+                  to={link.href}
+                  className={`text-[12px] font-semibold ${
+                    location.pathname === link.href ? "text-[#d3ad57]" : "text-white"
+                  } transition hover:text-[#d3ad57]`}
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </nav>
+          </div>
 
-        <a
-          href="tel:+971545199543"
-          className="hidden items-center gap-2 rounded-sm gold-gradient px-6 py-2.5 font-body text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90 lg:flex"
-        >
-          <Phone className="h-4 w-4" />
-          Call Now
-        </a>
+          <Link to="/" className="flex items-center gap-3">
+            <div className="rounded-[10px] border border-white/25 px-3 py-2 text-lg font-extrabold tracking-[0.35em] text-white">
+              FIRST
+            </div>
+          </Link>
 
-        <button
-          onClick={() => setIsOpen(!isOpen)}
-          className="text-foreground lg:hidden"
-          aria-label="Toggle menu"
-        >
-          {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-        </button>
-      </div>
-
-      {isOpen && (
-        <div className="border-t border-border bg-background px-4 py-6 lg:hidden">
-          <nav className="flex flex-col gap-4">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                to={link.href}
-                onClick={() => setIsOpen(false)}
-                className={`font-body text-sm font-medium uppercase tracking-widest ${
-                  location.pathname === link.href
-                    ? "text-primary"
-                    : "text-muted-foreground"
-                }`}
-              >
-                {link.label}
-              </Link>
-            ))}
+          <div className="flex items-center gap-7">
+            <nav className="flex items-center gap-7">
+              {rightLinks.map((link) => (
+                <Link key={link.label} to={link.href} className="text-[12px] font-semibold text-white transition hover:text-[#d3ad57]">
+                  {link.label}
+                </Link>
+              ))}
+            </nav>
             <a
-              href="tel:+971545199543"
-              className="mt-2 flex items-center justify-center gap-2 rounded-sm gold-gradient px-6 py-2.5 font-body text-sm font-semibold text-primary-foreground"
+              href="tel:+380000000000"
+              className="rounded-full bg-[#d3ad57] px-6 py-3 text-[12px] font-bold text-white transition hover:bg-[#e3bf70]"
             >
-              <Phone className="h-4 w-4" />
               Call Now
             </a>
-          </nav>
+          </div>
         </div>
-      )}
+
+        <div className="flex items-center justify-between xl:hidden">
+          <Link to="/" className="rounded-[10px] border border-white/25 px-3 py-2 text-lg font-extrabold tracking-[0.35em] text-white">
+            FIRST
+          </Link>
+          <button onClick={() => setIsOpen(!isOpen)} className="text-white" aria-label="Toggle menu">
+            {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          </button>
+        </div>
+
+        {isOpen && (
+          <div className="mt-4 rounded-[24px] border border-white/10 bg-[#2d2b2a]/95 p-6 xl:hidden">
+            <nav className="flex flex-col gap-4">
+              {[...leftLinks, ...rightLinks].map((link) => (
+                <Link key={link.label} to={link.href} onClick={() => setIsOpen(false)} className="text-sm text-white">
+                  {link.label}
+                </Link>
+              ))}
+            </nav>
+            <a href="tel:+380000000000" className="mt-5 inline-flex rounded-full bg-[#d3ad57] px-5 py-3 text-sm font-bold text-white">
+              Call Now
+            </a>
+          </div>
+        )}
+      </div>
     </header>
   );
 };

@@ -37,9 +37,9 @@ const Index = () => {
       <Header />
       <main>
         <HeroSection />
+        <CategoriesSection />
         <BrandMarquee />
         <FeaturedCars />
-        <CategoriesSection />
         <HowItWorks />
         <WhyChooseUs />
 

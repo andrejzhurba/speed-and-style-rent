@@ -49,7 +49,25 @@
     },
     "featured": {
       "title": "Rent Lamborghini In Kyiv",
-      "subtitle": "Discover power and luxury combined when you rent supercars in Kyiv. Perfect for city drives or desert adventures, Our cars offer space, comfort, and commanding performance on every road."
+      "subtitle": "Discover power and luxury combined when you rent supercars in Kyiv. Our cars offer space, comfort, and commanding performance on every road."
+    },
+    "luxury_section": {
+      "title": "Luxury Car in Kyiv",
+      "subtitle": "Drive a high-performance car that feels as good as it looks. Our fleet is all about luxury Cars, power, and making memories behind the wheel."
+    },
+    "suv_section": {
+      "title": "rent SUV in Kyiv",
+      "subtitle": "Discover power, space, and luxury combined with our SUV rental cars in Kyiv. Perfect for city drives, family trips, or desert adventures, our SUVs offer comfort, strong performance, and a commanding presence on every road."
+    },
+    "how_it_works": {
+      "title": "How It Works",
+      "subtitle": "Booking your luxury car in Kyiv is simple, fast, and handled directly by our team.",
+      "step1_title": "Choose Your Car",
+      "step1_text": "Choose from top models Luxury like Ferrari, Lamborghini, and Porsche car hire. Whether it's a convertible or SUV, find the perfect fit for your trip.",
+      "step2_title": "Submit Required Documents",
+      "step2_text": "Provide a valid driving license and passport. Tourists with an international permit are welcome too.",
+      "step3_title": "Confirm Booking & Delivery",
+      "step3_text": "Select your dates and confirm your booking. Our luxury supercar rental packages are flexible and may require no deposit."
     },
     "car": {
       "dubai_fleet": "Kyiv Luxury Fleet",
@@ -144,7 +162,9 @@
       "transmission": "Transmission",
       "seats": "Seats",
       "featured_section": "Show in \"Rent Lamborghini In Kyiv\" section",
-      "featured_hint": "This car will appear in the main carousel on the home page.",
+      "luxury_section": "Show in \"Luxury Car in Kyiv\" section",
+      "suv_section": "Show in \"rent SUV in Kyiv\" section",
+      "featured_hint": "This car will appear in the corresponding carousel on the home page.",
       "image_label": "Image (Drag & Drop or Enter URL)",
       "image_hint": "Drop your image here",
       "image_success": "Image uploaded!",

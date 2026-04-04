@@ -1,7 +1,7 @@
 import React, { useState, useCallback } from "react";
 import { useFleet } from "@/hooks/use-fleet";
 import { type Car } from "@/data/cars";
-import { Edit2, Plus, Trash2, X, Check, Image as ImageIcon, Upload, Info, GripVertical, Star } from "lucide-react";
+import { Edit2, Plus, Trash2, X, Image as ImageIcon, Upload, GripVertical, Star } from "lucide-react";
 import { toast } from "sonner";
 import { useTranslation } from "react-i18next";
 
@@ -14,6 +14,24 @@ const AdminPage = () => {
   const [password, setPassword] = useState("");
   const [isDraggingFile, setIsDraggingFile] = useState(false);
   const [draggedItemIndex, setDraggedItemIndex] = useState<number | null>(null);
+  const [exchangeRate, setExchangeRate] = useState<number>(40); // Default fallback rate
+
+  // Fetch real-time exchange rate from NBU
+  useEffect(() => {
+    const fetchRate = async () => {
+      try {
+        const response = await fetch("https://bank.gov.ua/NBUStatService/v1/statdirectory/exchange?valcode=USD&json");
+        const data = await response.json();
+        if (data && data[0] && data[0].rate) {
+          setExchangeRate(data[0].rate);
+          console.log("Current USD/UAH rate fetched:", data[0].rate);
+        }
+      } catch (error) {
+        console.error("Failed to fetch exchange rate:", error);
+      }
+    };
+    fetchRate();
+  }, []);
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
@@ -47,6 +65,8 @@ const AdminPage = () => {
       deposit: false,
       description: "",
       isFeatured: false,
+      isLuxurySection: false,
+      isSuvSection: false,
       specs: [],
     });
     setIsEditing(true);
@@ -77,7 +97,6 @@ const AdminPage = () => {
     setCurrentCar(null);
   };
 
-  // Reordering Logic
   const onDragStart = (index: number) => {
     setDraggedItemIndex(index);
   };
@@ -99,7 +118,6 @@ const AdminPage = () => {
     setDraggedItemIndex(null);
   };
 
-  // File Upload Logic
   const handleFileDrop = useCallback((e: React.DragEvent) => {
     e.preventDefault();
     setIsDraggingFile(false);
@@ -171,7 +189,7 @@ const AdminPage = () => {
                 <GripVertical className="h-5 w-5" />
               </div>
               
-              {car.isFeatured && (
+              {(car.isFeatured || car.isLuxurySection || car.isSuvSection) && (
                 <div className="absolute right-3 top-3 z-10 rounded-full bg-[#d3ad57] p-1.5 text-black shadow-lg">
                   <Star className="h-4 w-4 fill-current" />
                 </div>
@@ -246,7 +264,15 @@ const AdminPage = () => {
                     type="number"
                     className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 outline-none focus:border-[#d3ad57]"
                     value={currentCar.priceUSD}
-                    onChange={(e) => setCurrentCar({ ...currentCar, priceUSD: Number(e.target.value), price: Number(e.target.value) })}
+                    onChange={(e) => {
+                      const val = Number(e.target.value);
+                      setCurrentCar({ 
+                        ...currentCar, 
+                        priceUSD: val, 
+                        price: val, 
+                        priceUAH: Math.round(val * exchangeRate) 
+                      });
+                    }}
                   />
                 </div>
                 <div className="space-y-2">
@@ -256,7 +282,15 @@ const AdminPage = () => {
                     type="number"
                     className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 outline-none focus:border-[#d3ad57]"
                     value={currentCar.priceUAH}
-                    onChange={(e) => setCurrentCar({ ...currentCar, priceUAH: Number(e.target.value) })}
+                    onChange={(e) => {
+                      const val = Number(e.target.value);
+                      setCurrentCar({ 
+                        ...currentCar, 
+                        priceUAH: val, 
+                        priceUSD: Math.round(val / exchangeRate),
+                        price: Math.round(val / exchangeRate)
+                      });
+                    }}
                   />
                 </div>
                 <div className="space-y-2">
@@ -306,21 +340,53 @@ const AdminPage = () => {
                 </div>
               </div>
 
-              <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 p-4">
-                <button
-                  type="button"
-                  onClick={() => setCurrentCar({ ...currentCar, isFeatured: !currentCar.isFeatured })}
-                  className={`flex h-10 w-10 items-center justify-center rounded-full transition ${
-                    currentCar.isFeatured ? "bg-[#d3ad57] text-black" : "bg-white/10 text-white/40"
-                  }`}
-                >
-                  <Star className={`h-5 w-5 ${currentCar.isFeatured ? "fill-current" : ""}`} />
-                </button>
-                <div>
-                  <p className="text-sm font-bold">{t("admin.featured_section")}</p>
-                  <p className="text-xs text-white/40">{t("admin.featured_hint")}</p>
+              <div className="grid gap-4 md:grid-cols-3">
+                <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 p-4">
+                  <button
+                    type="button"
+                    onClick={() => setCurrentCar({ ...currentCar, isFeatured: !currentCar.isFeatured })}
+                    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition ${
+                      currentCar.isFeatured ? "bg-[#d3ad57] text-black" : "bg-white/10 text-white/40"
+                    }`}
+                  >
+                    <Star className={`h-5 w-5 ${currentCar.isFeatured ? "fill-current" : ""}`} />
+                  </button>
+                  <div>
+                    <p className="text-[10px] font-bold uppercase tracking-wider">{t("admin.featured_section")}</p>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 p-4">
+                  <button
+                    type="button"
+                    onClick={() => setCurrentCar({ ...currentCar, isLuxurySection: !currentCar.isLuxurySection })}
+                    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition ${
+                      currentCar.isLuxurySection ? "bg-[#d3ad57] text-black" : "bg-white/10 text-white/40"
+                    }`}
+                  >
+                    <Star className={`h-5 w-5 ${currentCar.isLuxurySection ? "fill-current" : ""}`} />
+                  </button>
+                  <div>
+                    <p className="text-[10px] font-bold uppercase tracking-wider">{t("admin.luxury_section")}</p>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 p-4">
+                  <button
+                    type="button"
+                    onClick={() => setCurrentCar({ ...currentCar, isSuvSection: !currentCar.isSuvSection })}
+                    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition ${
+                      currentCar.isSuvSection ? "bg-[#d3ad57] text-black" : "bg-white/10 text-white/40"
+                    }`}
+                  >
+                    <Star className={`h-5 w-5 ${currentCar.isSuvSection ? "fill-current" : ""}`} />
+                  </button>
+                  <div>
+                    <p className="text-[10px] font-bold uppercase tracking-wider">{t("admin.suv_section")}</p>
+                  </div>
                 </div>
               </div>
+              <p className="text-center text-xs text-white/40">{t("admin.featured_hint")}</p>
 
               <div className="space-y-2">
                 <label className="text-sm font-medium text-white/60">{t("admin.image_label")}</label>

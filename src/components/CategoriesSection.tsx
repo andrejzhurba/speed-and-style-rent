@@ -1,67 +1,76 @@
-import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import sportsImg from "@/assets/Categories/sports.jpg";
+import convertibleImg from "@/assets/Categories/convertible.jpg";
+import luxuryImg from "@/assets/Categories/luxury.jpg";
+import suvImg from "@/assets/Categories/suv.jpg";
+import electricImg from "@/assets/Categories/electric.jpg";
+
+const categories = [
+  { 
+    id: "sports", 
+    image: sportsImg, 
+    labelKey: "categories.sports",
+    subLabelKey: "Sports car rental in Kyiv"
+  },
+  { 
+    id: "convertible", 
+    image: convertibleImg, 
+    labelKey: "categories.convertible",
+    subLabelKey: "Convertible car rental in Kyiv"
+  },
+  { 
+    id: "luxury", 
+    image: luxuryImg, 
+    labelKey: "categories.luxury",
+    subLabelKey: "Luxury car rental in Kyiv"
+  },
+  { 
+    id: "suv", 
+    image: suvImg, 
+    labelKey: "categories.suv",
+    subLabelKey: "rent Luxury car in Kyiv"
+  },
+  { 
+    id: "electric", 
+    image: electricImg, 
+    labelKey: "categories.electric",
+    subLabelKey: "Electric car rental in Kyiv"
+  },
+];
 
 const CategoriesSection = () => {
   const { t } = useTranslation();
 
-  const categoryData = [
-    {
-      id: "sports",
-      name: t("categories.sports"),
-      image:
-        "https://firstsupercarrental.com/wp-content/uploads/elementor/thumbs/rent-Luxury-car-in-dubai-rkqjbofylaagmkd7z21d9h50bbgxqc8y7i5v4n20ts.webp",
-    },
-    {
-      id: "convertible",
-      name: t("categories.convertible"),
-      image:
-        "https://firstsupercarrental.com/wp-content/uploads/elementor/thumbs/2024_24-3-rkqj967gd6uxo00alz16m3wrabtp7eapv3j922rtf4.webp",
-    },
-    {
-      id: "luxury",
-      name: t("categories.luxury"),
-      image:
-        "https://firstsupercarrental.com/wp-content/uploads/elementor/thumbs/2024_24-2-rkqj7f89nagq24jrtpt6h1svhig3vocpaftpwjd700.webp",
-    },
-    {
-      id: "suv",
-      name: t("categories.suv"),
-      image:
-        "https://firstsupercarrental.com/wp-content/uploads/elementor/thumbs/2024_24-1-1-1-rl6e35kee48i4rj6dljbdpe5wqxjq4gmp9rc9ipdqm.webp",
-    },
-    {
-      id: "electric",
-      name: t("categories.electric"),
-      image:
-        "https://firstsupercarrental.com/wp-content/uploads/elementor/thumbs/cybertruck-r0yd49j6dij2ftni4utb23ukoft119tyvcnz4zwib4.webp",
-    },
-  ];
-
   return (
-    <section className="bg-[#efefef] px-4 py-24 text-[#1f1f1f] md:px-6 xl:px-10">
+    <section className="bg-white px-4 py-20 md:px-6 xl:px-10">
       <div className="container mx-auto">
-        <div className="text-center">
-          <h2 className="text-3xl font-medium tracking-[-0.03em] md:text-5xl">{t("categories.title")}</h2>
-          <p className="mx-auto mt-3 max-w-2xl text-sm text-black/60 md:text-base">
+        <div className="mb-12 text-center">
+          <h2 className="text-3xl font-black uppercase tracking-tighter md:text-5xl">
+            {t("categories.title")}
+          </h2>
+          <p className="mt-4 text-[#7a7a7a]">
             {t("categories.subtitle")}
           </p>
         </div>
 
-        <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
-          {categoryData.map((cat) => (
-            <Link key={cat.id} to={`/fleet?category=${cat.id === "electric" ? "luxury" : cat.id}`} className="group text-center">
-              <div className="flex h-[130px] items-end justify-center overflow-hidden rounded-[24px] bg-transparent px-3">
+        <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5">
+          {categories.map((cat) => (
+            <div key={cat.id} className="group cursor-pointer">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-[22px] bg-[#f5f5f5]">
                 <img
                   src={cat.image}
-                  alt={`${cat.name} cars for rent`}
-                  loading="lazy"
-                  className="h-auto max-h-[105px] w-auto max-w-full object-contain drop-shadow-[0_18px_20px_rgba(0,0,0,0.16)] transition duration-300 group-hover:scale-105"
+                  alt={t(cat.labelKey)}
+                  className="h-full w-full object-cover transition duration-500 group-hover:scale-110"
                 />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60 transition duration-500 group-hover:opacity-80" />
+                <div className="absolute inset-x-0 bottom-0 p-6 text-center">
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-[#d3ad57]">
+                    {cat.subLabelKey.replace("Dubai", "Kyiv")}
+                  </p>
+                  <h3 className="mt-2 text-xl font-bold text-white uppercase">{t(cat.labelKey)}</h3>
+                </div>
               </div>
-              <h3 className="mt-5 text-[32px] font-normal tracking-[-0.04em] text-[#2c2c2c] md:text-[36px]">
-                {cat.name}
-              </h3>
-            </Link>
+            </div>
           ))}
         </div>
       </div>

@@ -31,7 +31,7 @@ const Footer = () => {
             <div className="mt-8 space-y-4">
               <h4 className="font-bold">First Supercar Rental</h4>
               <p className="max-w-xs text-sm leading-relaxed text-white/60">
-                Luxury, sports, SUV, and supercar rental in Dubai with fast booking, free delivery, and premium customer support.
+                Luxury, sports, SUV, and supercar rental in Kyiv with fast booking, free delivery, and premium customer support.
               </p>
             </div>
           </div>
@@ -40,9 +40,9 @@ const Footer = () => {
           <div className="space-y-8 text-center lg:text-left">
             <div>
               <h4 className="text-sm font-bold uppercase tracking-widest text-white/50">Contact</h4>
-              <p className="mt-4 text-xl font-bold">+971 54 519 9543</p>
+              <p className="mt-4 text-xl font-bold">+38 000 000 0000</p>
               <p className="mt-2 text-sm text-white/60">
-                Azizi Riviera 46 Shop 26 - Dubai - <br /> United Arab Emirates
+                Maidan Nezalezhnosti, 1 - Kyiv - <br /> Ukraine
               </p>
             </div>
             

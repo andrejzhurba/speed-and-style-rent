@@ -36,9 +36,12 @@ const AdminPage = () => {
       category: "sports",
       image: "",
       price: 0,
+      priceUSD: 0,
+      priceUAH: 0,
       seats: 2,
       fuel: "Petrol",
       transmission: "Automatic",
+      gears: 7,
       deposit: false,
       description: "",
       isFeatured: false,
@@ -178,9 +181,12 @@ const AdminPage = () => {
               <div className="p-5">
                 <h3 className="font-bold">{car.name}</h3>
                 <p className="text-sm text-white/60">{car.brand} • {car.category}</p>
-                <div className="mt-4 flex items-center justify-between">
-                  <span className="text-[#d3ad57] font-bold">{car.price} AED</span>
-                  <div className="flex gap-2">
+                <div className="mt-4 flex flex-col gap-1">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[#d3ad57] font-bold">{car.priceUSD}$</span>
+                    <span className="text-white/40 text-sm">{car.priceUAH} грн</span>
+                  </div>
+                  <div className="flex justify-end gap-2 mt-2">
                     <button
                       onClick={() => handleEdit(car)}
                       className="rounded-full bg-white/5 p-2 transition hover:bg-white/10 hover:text-[#d3ad57]"
@@ -232,19 +238,29 @@ const AdminPage = () => {
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-sm font-medium text-white/60">Price (AED/Day)</label>
+                  <label className="text-sm font-medium text-white/60">Price (USD/Day)</label>
                   <input
                     required
                     type="number"
                     className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 outline-none focus:border-[#d3ad57]"
-                    value={currentCar.price}
-                    onChange={(e) => setCurrentCar({ ...currentCar, price: Number(e.target.value) })}
+                    value={currentCar.priceUSD}
+                    onChange={(e) => setCurrentCar({ ...currentCar, priceUSD: Number(e.target.value), price: Number(e.target.value) })}
+                  />
+                </div>
+                <div className="space-y-2">
+                  <label className="text-sm font-medium text-white/60">Price (UAH/Day)</label>
+                  <input
+                    required
+                    type="number"
+                    className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 outline-none focus:border-[#d3ad57]"
+                    value={currentCar.priceUAH}
+                    onChange={(e) => setCurrentCar({ ...currentCar, priceUAH: Number(e.target.value) })}
                   />
                 </div>
                 <div className="space-y-2">
                   <label className="text-sm font-medium text-white/60">Category</label>
                   <select
-                    className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 outline-none focus:border-[#d3ad57]"
+                    className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 outline-none focus:border-[#d3ad57] [&>option]:bg-[#111]"
                     value={currentCar.category}
                     onChange={(e) => setCurrentCar({ ...currentCar, category: e.target.value as any })}
                   >
@@ -253,6 +269,38 @@ const AdminPage = () => {
                     <option value="suv">SUV</option>
                     <option value="convertible">Convertible</option>
                   </select>
+                </div>
+                <div className="space-y-2">
+                  <label className="text-sm font-medium text-white/60">Fuel Type</label>
+                  <select
+                    className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 outline-none focus:border-[#d3ad57] [&>option]:bg-[#111]"
+                    value={currentCar.fuel}
+                    onChange={(e) => setCurrentCar({ ...currentCar, fuel: e.target.value as any })}
+                  >
+                    <option value="Petrol">Petrol</option>
+                    <option value="Hybrid">Hybrid</option>
+                  </select>
+                </div>
+                <div className="space-y-2">
+                  <label className="text-sm font-medium text-white/60">Transmission</label>
+                  <select
+                    className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 outline-none focus:border-[#d3ad57] [&>option]:bg-[#111]"
+                    value={currentCar.transmission}
+                    onChange={(e) => setCurrentCar({ ...currentCar, transmission: e.target.value as any })}
+                  >
+                    <option value="Automatic">Automatic</option>
+                    <option value="Manual">Manual</option>
+                  </select>
+                </div>
+                <div className="space-y-2">
+                  <label className="text-sm font-medium text-white/60">Seats</label>
+                  <input
+                    required
+                    type="number"
+                    className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 outline-none focus:border-[#d3ad57]"
+                    value={currentCar.seats}
+                    onChange={(e) => setCurrentCar({ ...currentCar, seats: Number(e.target.value) })}
+                  />
                 </div>
               </div>
 

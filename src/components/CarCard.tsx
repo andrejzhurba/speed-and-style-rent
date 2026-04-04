@@ -1,12 +1,18 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Fuel, Gauge, Phone, Users, MessageCircle } from "lucide-react";
+import { Phone, MessageCircle } from "lucide-react";
 import { type Car } from "@/data/cars";
+import seatsIcon from "@/assets/Seats.png";
+import petrolIcon from "@/assets/Petrol.png";
+import automaticIcon from "@/assets/Automatic.png";
 
 interface CarCardProps {
   car: Car;
 }
 
 const CarCard = ({ car }: CarCardProps) => {
+  const [currency, setCurrency] = useState<"USD" | "UAH">("USD");
+
   return (
     <div 
       className="group flex h-100 flex-col justify-between overflow-hidden bg-white transition-all duration-350 ease-in-out"
@@ -36,32 +42,50 @@ const CarCard = ({ car }: CarCardProps) => {
             {car.description}
           </p>
 
-          <div className="mt-6 flex items-center justify-between text-[#7a7a7a]">
+          <div className="mt-6 flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Users className="h-4 w-4 text-[#d0ad65]" />
-              <span className="text-[12px] font-medium">{car.seats} Seats</span>
+              <img src={seatsIcon} alt="Seats" className="h-4 w-4 object-contain" />
+              <span className="text-[13px] font-normal text-[#3b3b3b]">{car.seats} Seats</span>
             </div>
             <div className="flex items-center gap-2">
-              <Fuel className="h-4 w-4 text-[#d0ad65]" />
-              <span className="text-[12px] font-medium">{car.fuel}</span>
+              <img src={petrolIcon} alt="Fuel" className="h-4 w-4 object-contain" />
+              <span className="text-[13px] font-normal text-[#3b3b3b]">{car.fuel}</span>
             </div>
             <div className="flex items-center gap-2">
-              <Gauge className="h-4 w-4 text-[#d0ad65]" />
-              <span className="text-[12px] font-medium">{car.transmission}</span>
+              <img src={automaticIcon} alt="Transmission" className="h-4 w-4 object-contain" />
+              <span className="text-[13px] font-normal text-[#3b3b3b]">{car.transmission}</span>
             </div>
           </div>
 
           <div className="mt-6 flex items-end justify-between border-t border-[#eee] pt-5">
             <div>
               <div className="flex items-baseline gap-1 text-[#d0ad65]">
-                <span className="text-2xl font-bold leading-none">{car.price} AED</span>
+                <span className="text-2xl font-bold leading-none">
+                  {currency === "USD" ? `${car.priceUSD} $` : `${car.priceUAH} грн`}
+                </span>
                 <span className="text-[11px] font-medium text-[#7a7a7a]">Per Day</span>
               </div>
               {!car.deposit && <p className="mt-1 text-[11px] font-medium text-[#7a7a7a]">No Deposit Required</p>}
             </div>
-            <button className="flex items-center gap-1 rounded-md border border-[#e6e6e6] px-3 py-1.5 text-[11px] font-bold text-[#b3b2b2] transition hover:bg-[#fafafa]">
-              AED ▾
-            </button>
+            <div className="relative group/currency">
+              <button className="flex items-center gap-1 rounded-md border border-[#e6e6e6] px-3 py-1.5 text-[11px] font-bold text-[#b3b2b2] transition hover:bg-[#fafafa]">
+                {currency} ▾
+              </button>
+              <div className="absolute bottom-full right-0 mb-1 hidden w-20 flex-col rounded-md border border-[#e6e6e6] bg-white shadow-lg group-hover/currency:flex">
+                <button 
+                  onClick={() => setCurrency("USD")}
+                  className="px-4 py-2 text-[11px] font-bold text-[#b3b2b2] hover:bg-[#fafafa] hover:text-[#d0ad65]"
+                >
+                  USD
+                </button>
+                <button 
+                  onClick={() => setCurrency("UAH")}
+                  className="px-4 py-2 text-[11px] font-bold text-[#b3b2b2] hover:bg-[#fafafa] hover:text-[#d0ad65]"
+                >
+                  UAH
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       </div>

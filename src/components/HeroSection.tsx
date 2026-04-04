@@ -1,6 +1,5 @@
 import { Calendar } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import heroFallback from "@/assets/photo_2026-04-03_22-18-01.jpg";
 import heroVideo from "@/assets/CarPresentation.mp4";
 
 const HeroSection = () => {
@@ -9,7 +8,7 @@ const HeroSection = () => {
   return (
     <section className="relative overflow-hidden bg-[#050505] pt-24 text-white md:pt-28 xl:pt-32">
       <div className="absolute inset-0">
-        <video className="h-full w-full object-cover" autoPlay muted loop playsInline poster={heroFallback}>
+        <video className="h-full w-full object-cover" autoPlay muted loop playsInline>
           <source src={heroVideo} type="video/mp4" />
         </video>
         <div className="absolute inset-0 bg-black/50" />

@@ -1,11 +1,8 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Phone, MessageCircle } from "lucide-react";
+import { Phone, MessageCircle, Users, Fuel, Settings } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { type Car } from "@/data/cars";
-import seatsIcon from "@/assets/Seats.png";
-import petrolIcon from "@/assets/Petrol.png";
-import automaticIcon from "@/assets/Automatic.png";
 
 interface CarCardProps {
   car: Car;
@@ -46,15 +43,15 @@ const CarCard = ({ car }: CarCardProps) => {
 
           <div className="mt-6 flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <img src={seatsIcon} alt="Seats" className="h-4 w-4 object-contain" />
+              <Users className="h-4 w-4 text-[#d0ad65]" />
               <span className="text-[13px] font-normal text-[#3b3b3b]">{car.seats} {t("car.seats")}</span>
             </div>
             <div className="flex items-center gap-2">
-              <img src={petrolIcon} alt="Fuel" className="h-4 w-4 object-contain" />
+              <Fuel className="h-4 w-4 text-[#d0ad65]" />
               <span className="text-[13px] font-normal text-[#3b3b3b]">{car.fuel === "Petrol" ? t("admin.petrol") : t("admin.hybrid")}</span>
             </div>
             <div className="flex items-center gap-2">
-              <img src={automaticIcon} alt="Transmission" className="h-4 w-4 object-contain" />
+              <Settings className="h-4 w-4 text-[#d0ad65]" />
               <span className="text-[13px] font-normal text-[#3b3b3b]">{car.transmission === "Automatic" ? t("admin.automatic") : t("admin.manual")}</span>
             </div>
           </div>

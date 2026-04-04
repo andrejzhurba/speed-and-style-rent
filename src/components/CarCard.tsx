@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Fuel, Gauge, Phone, Users } from "lucide-react";
+import { Fuel, Gauge, Phone, Users, MessageCircle } from "lucide-react";
 import { type Car } from "@/data/cars";
 
 interface CarCardProps {
@@ -8,53 +8,68 @@ interface CarCardProps {
 
 const CarCard = ({ car }: CarCardProps) => {
   return (
-    <div className="group overflow-hidden rounded-[22px] border border-[#e8dfd1] bg-white shadow-[0_8px_30px_rgba(0,0,0,0.05)] transition duration-300 hover:-translate-y-1">
-      <Link to={`/car/${car.id}`} className="block p-3 pb-0">
-        <div className="overflow-hidden rounded-[18px] border border-[#eee7db] bg-[#faf8f4]">
-          <img
-            src={car.image}
-            alt={car.name}
-            loading="lazy"
-            className="h-[220px] w-full object-cover transition duration-700 group-hover:scale-105"
-          />
-        </div>
-      </Link>
-
-      <div className="px-5 pb-4 pt-4 text-[#2f2b28]">
-        <h3 className="text-[24px] font-semibold tracking-[-0.03em]">{car.name}</h3>
-        <p className="mt-3 line-clamp-3 text-sm leading-6 text-[#6e675f]">{car.description}</p>
-
-        <div className="mt-5 grid grid-cols-3 gap-3 border-t border-[#efe8dc] pt-4 text-[#8f846f]">
-          <div className="text-center">
-            <Users className="mx-auto h-4 w-4 text-[#caa24e]" />
-            <p className="mt-1 text-xs">{car.seats} Seats</p>
+    <div 
+      className="group flex h-100 flex-col justify-between overflow-hidden bg-white transition-all duration-350 ease-in-out"
+      style={{
+        borderRadius: '22px',
+        border: '1px solid #e6e6e6',
+        boxShadow: '0px 0px 9px -2px rgba(0,0,0,.5)',
+        height: '100%',
+        minHeight: '600px'
+      }}
+    >
+      <div className="flex flex-col">
+        <Link to={`/car/${car.id}`} className="block p-4 pb-0">
+          <div className="overflow-hidden rounded-[11px]">
+            <img
+              src={car.image}
+              alt={car.name}
+              loading="lazy"
+              className="h-[200px] w-full object-cover transition duration-700 group-hover:scale-105 md:h-[220px]"
+            />
           </div>
-          <div className="text-center">
-            <Fuel className="mx-auto h-4 w-4 text-[#caa24e]" />
-            <p className="mt-1 text-xs">{car.fuel}</p>
-          </div>
-          <div className="text-center">
-            <Gauge className="mx-auto h-4 w-4 text-[#caa24e]" />
-            <p className="mt-1 text-xs">{car.transmission}</p>
-          </div>
-        </div>
+        </Link>
 
-        <div className="mt-5 flex items-end justify-between gap-4 border-t border-[#efe8dc] pt-4">
-          <div>
-            <div className="flex items-end gap-1 text-[#caa24e]">
-              <span className="text-3xl font-bold leading-none">{car.price} AED</span>
-              <span className="pb-1 text-xs text-[#7a7267]">Per Day</span>
+        <div className="px-5 pb-4 pt-5 text-[#333]">
+          <h3 className="text-[20px] font-bold tracking-tight md:text-[22px]">{car.name}</h3>
+          <p className="mt-3 line-clamp-2 text-[13px] leading-relaxed text-[#7a7a7a]">
+            {car.description}
+          </p>
+
+          <div className="mt-6 flex items-center justify-between text-[#7a7a7a]">
+            <div className="flex items-center gap-2">
+              <Users className="h-4 w-4 text-[#d0ad65]" />
+              <span className="text-[12px] font-medium">{car.seats} Seats</span>
             </div>
-            {!car.deposit && <p className="mt-1 text-xs text-[#9b9287]">No Deposit Required</p>}
+            <div className="flex items-center gap-2">
+              <Fuel className="h-4 w-4 text-[#d0ad65]" />
+              <span className="text-[12px] font-medium">{car.fuel}</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <Gauge className="h-4 w-4 text-[#d0ad65]" />
+              <span className="text-[12px] font-medium">{car.transmission}</span>
+            </div>
           </div>
-          <div className="rounded-full border border-[#e6dccf] px-3 py-1 text-xs text-[#a89e92]">AED ▾</div>
+
+          <div className="mt-6 flex items-end justify-between border-t border-[#eee] pt-5">
+            <div>
+              <div className="flex items-baseline gap-1 text-[#d0ad65]">
+                <span className="text-2xl font-bold leading-none">{car.price} AED</span>
+                <span className="text-[11px] font-medium text-[#7a7a7a]">Per Day</span>
+              </div>
+              {!car.deposit && <p className="mt-1 text-[11px] font-medium text-[#7a7a7a]">No Deposit Required</p>}
+            </div>
+            <button className="flex items-center gap-1 rounded-md border border-[#e6e6e6] px-3 py-1.5 text-[11px] font-bold text-[#b3b2b2] transition hover:bg-[#fafafa]">
+              AED ▾
+            </button>
+          </div>
         </div>
       </div>
 
-      <div className="grid grid-cols-2 overflow-hidden border-t border-[#e8dfd1]">
+      <div className="grid grid-cols-2">
         <a
           href="tel:+380000000000"
-          className="flex items-center justify-center gap-2 bg-[#caa24e] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#d8b15c]"
+          className="flex items-center justify-center gap-2 bg-[#d0ad65] py-4 text-[14px] font-bold text-white transition hover:bg-[#c49b46]"
         >
           <Phone className="h-4 w-4" />
           Call
@@ -63,8 +78,9 @@ const CarCard = ({ car }: CarCardProps) => {
           href={`https://api.whatsapp.com/send?phone=380000000000&text=${encodeURIComponent(`Hi, I'd like to rent the ${car.name}.`)}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center justify-center gap-2 bg-[#25D366] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#20ba5a]"
+          className="flex items-center justify-center gap-2 bg-[#25D366] py-4 text-[14px] font-bold text-white transition hover:bg-[#20ba5a]"
         >
+          <MessageCircle className="h-4 w-4" />
           WhatsApp
         </a>
       </div>

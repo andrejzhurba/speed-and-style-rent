@@ -1,34 +1,50 @@
-import { Link } from "react-router-dom";
 import { cars } from "@/data/cars";
 import CarCard from "./CarCard";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel";
 
 const FeaturedCars = () => {
-  const featured = cars.slice(0, 4);
+  const lamborghinis = cars.filter((car) => car.brand === "Lamborghini");
+  // If we don't have enough Lambos, let's just show all cars for now to populate the carousel
+  const displayCars = lamborghinis.length > 0 ? lamborghinis : cars;
 
   return (
-    <section className="bg-[#f4f1ec] px-4 py-24 text-[#2f2b28] md:px-6 xl:px-10">
-      <div className="container mx-auto">
+    <section className="bg-white px-4 py-20 text-[#333] md:px-6 xl:px-10">
+      <div className="w-full">
         <div className="mx-auto max-w-4xl text-center">
-          <h2 className="text-3xl font-semibold tracking-[-0.03em] text-[#caa24e] md:text-5xl">Luxury Car in Kyiv</h2>
-          <p className="mx-auto mt-4 max-w-3xl text-sm leading-7 text-[#655f58] md:text-base">
-            Drive a high-performance car that feels as good as it looks. Our fleet is all about luxury cars,
-            power, and making memories behind the wheel.
+          <h2 className="text-3xl font-bold tracking-[-0.03em] text-[#d3ad57] md:text-[42px] lg:text-[48px]">
+            Rent Lamborghini In Kyiv
+          </h2>
+          <p className="mx-auto mt-5 max-w-3xl text-[15px] leading-relaxed text-[#655f58] md:text-[16px]">
+            Discover power and luxury combined when you <span className="font-bold">rent supercars in Kyiv</span>. Perfect for city drives or desert adventures, Our cars offer space, comfort, and commanding performance on every road.
           </p>
         </div>
 
-        <div className="mt-14 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
-          {featured.map((car) => (
-            <CarCard key={car.id} car={car} />
-          ))}
-        </div>
-
-        <div className="mt-12 flex justify-center">
-          <Link
-            to="/fleet"
-            className="rounded-full bg-[#caa24e] px-8 py-3 text-sm font-semibold text-white transition hover:bg-[#d8b15c]"
+        <div className="mt-16 px-2 md:px-4 lg:px-6">
+          <Carousel
+            opts={{
+              align: "start",
+              loop: true,
+            }}
+            className="w-full"
           >
-            View All Car Listings
-          </Link>
+            <CarouselContent className="-ml-4">
+              {displayCars.map((car) => (
+                <CarouselItem key={car.id} className="pl-4 sm:basis-1/2 lg:basis-1/3 xl:basis-1/4">
+                  <CarCard car={car} />
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+            <div className="hidden xl:block">
+              <CarouselPrevious className="-left-4 h-12 w-12 border-[#e8dfd1] bg-white/80 text-[#caa24e] backdrop-blur-sm hover:bg-white hover:text-[#caa24e]" />
+              <CarouselNext className="-right-4 h-12 w-12 border-[#e8dfd1] bg-white/80 text-[#caa24e] backdrop-blur-sm hover:bg-white hover:text-[#caa24e]" />
+            </div>
+          </Carousel>
         </div>
       </div>
     </section>

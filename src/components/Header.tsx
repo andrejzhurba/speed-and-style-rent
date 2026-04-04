@@ -17,14 +17,14 @@ const Header = () => {
   const leftLinks = [
     { href: "/", label: t("nav.home") },
     { href: "/fleet", label: t("nav.fleet"), disabled: true },
-    { href: "/fleet", label: "Brands" },
+    { href: "/fleet", label: "Brands", disabled: true },
   ];
 
   const rightLinks = [
     { href: "/about", label: "Services", disabled: true },
-    { href: "/about", label: "Blog" },
+    { href: "/about", label: "Blog", disabled: true },
     { href: "/contact", label: "FAQs", disabled: true },
-    { href: "/contact", label: t("nav.contact") },
+    { href: "/contact", label: t("nav.contact"), disabled: true },
   ];
 
   useEffect(() => {

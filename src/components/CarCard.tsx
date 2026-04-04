@@ -21,7 +21,7 @@ const CarCard = ({ car }: CarCardProps) => {
         border: '1px solid #e6e6e6',
         boxShadow: '0px 0px 9px -2px rgba(0,0,0,.5)',
         height: '100%',
-        minHeight: '600px'
+        minHeight: '520px'
       }}
     >
       <div className="flex flex-col">

@@ -8,30 +8,46 @@
       "book_now": "Book Now"
     },
     "hero": {
-      "premium_service": "Premium Rental Service",
-      "drive": "DRIVE THE",
-      "extraordinary": "EXTRAORDINARY",
-      "subtitle": "Dubai's most exclusive luxury car collection. Experience the ultimate power and prestige on the road.",
-      "explore_fleet": "Explore Our Fleet",
-      "book_whatsapp": "Book via WhatsApp",
-      "quick_booking": "Quick Booking",
-      "select_supercar": "Select Supercar",
-      "pick_up_date": "Pick-up Date",
-      "return_date": "Return Date",
-      "location": "Location",
-      "find_supercar": "Find My Supercar"
+      "title": "Luxury Car Rental in Kyiv",
+      "subtitle": "Kyiv’s Most Trusted Luxury Car Rental. Premium Service, 24/7 Support, and Free Delivery Across Kyiv.",
+      "features": {
+        "delivery": "Free Delivery in Kyiv",
+        "tourist": "Tourist Friendly",
+        "deposit": "Selected Cars Without Deposit",
+        "support": "24/7 Support"
+      },
+      "cta": {
+        "rent": "Rent A Car",
+        "contact": "Contact Us"
+      },
+      "booking": {
+        "title": "Need To Rent a Luxury Supercar?",
+        "name": "Full Name",
+        "name_placeholder": "Your Name",
+        "email": "Email",
+        "email_placeholder": "Your Email",
+        "phone": "Phone Number",
+        "phone_placeholder": "Phone Number",
+        "date_from": "Date From",
+        "date_to": "Date To",
+        "button": "Book Now"
+      }
     },
-    "brands": {
-      "title": "Our Premium Brands"
+    "categories": {
+      "title": "Choose Your Drive",
+      "subtitle": "Explore our collection and select the category that suits your style.",
+      "sports": "Sports",
+      "convertible": "Convertible",
+      "luxury": "Luxury",
+      "suv": "SUV",
+      "electric": "Electric"
     },
     "featured": {
-      "title": "The Collection",
-      "discover": "Discover Our",
-      "premium_fleet": "Premium Fleet",
-      "view_all": "View Full Fleet"
+      "title": "Rent Lamborghini In Kyiv",
+      "subtitle": "Discover power and luxury combined when you rent supercars in Kyiv. Perfect for city drives or desert adventures, Our cars offer space, comfort, and commanding performance on every road."
     },
     "car": {
-      "dubai_fleet": "Dubai Luxury Fleet",
+      "dubai_fleet": "Kyiv Luxury Fleet",
       "seats": "Seats",
       "auto": "Auto",
       "manual": "Manual",
@@ -42,7 +58,7 @@
       "details": "Details"
     },
     "footer": {
-      "description": "Experience the pinnacle of luxury and performance with Dubai's most exclusive car rental service. We deliver excellence to your doorstep.",
+      "description": "Experience the pinnacle of luxury and performance with Kyiv's most exclusive car rental service. We deliver excellence to your doorstep.",
       "quick_links": "Quick Links",
       "categories": "Categories",
       "contact_info": "Contact Info",

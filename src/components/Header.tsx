@@ -1,15 +1,22 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Facebook, Globe, Instagram, Menu, Phone, Search, X } from "lucide-react";
+import { Facebook, Globe, Instagram, Menu, Phone, X } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 const Header = () => {
+  const { t, i18n } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const location = useLocation();
 
+  const toggleLanguage = () => {
+    const newLang = i18n.language === "en" ? "uk" : "en";
+    i18n.changeLanguage(newLang);
+  };
+
   const leftLinks = [
-    { href: "/", label: "Home" },
-    { href: "/fleet", label: "Our Fleet" },
+    { href: "/", label: t("nav.home") },
+    { href: "/fleet", label: t("nav.fleet") },
     { href: "/fleet", label: "Brands" },
   ];
 
@@ -17,7 +24,7 @@ const Header = () => {
     { href: "/about", label: "Services" },
     { href: "/about", label: "Blog" },
     { href: "/contact", label: "FAQs" },
-    { href: "/contact", label: "Contact Us" },
+    { href: "/contact", label: t("nav.contact") },
   ];
 
   useEffect(() => {
@@ -36,15 +43,21 @@ const Header = () => {
         <div className="hidden items-center justify-between xl:flex">
           <div className="flex items-center gap-8">
             <div className="flex items-center gap-2 text-[#d3ad57]">
-              {[Facebook, Instagram, Globe, Phone].map((Icon, i) => (
-                <a
-                  key={i}
-                  href="#"
-                  className="flex h-7 w-7 items-center justify-center rounded-full border border-[#d3ad57]/50 text-[#d3ad57] transition hover:bg-[#d3ad57] hover:text-black"
-                >
-                  <Icon className="h-3.5 w-3.5" />
-                </a>
-              ))}
+              <a href="#" className="flex h-7 w-7 items-center justify-center rounded-full border border-[#d3ad57]/50 text-[#d3ad57] transition hover:bg-[#d3ad57] hover:text-black">
+                <Facebook className="h-3.5 w-3.5" />
+              </a>
+              <a href="#" className="flex h-7 w-7 items-center justify-center rounded-full border border-[#d3ad57]/50 text-[#d3ad57] transition hover:bg-[#d3ad57] hover:text-black">
+                <Instagram className="h-3.5 w-3.5" />
+              </a>
+              <button
+                onClick={toggleLanguage}
+                className="flex h-7 w-12 items-center justify-center rounded-full border border-[#d3ad57]/50 text-[10px] font-bold uppercase text-[#d3ad57] transition hover:bg-[#d3ad57] hover:text-black"
+              >
+                {i18n.language === "en" ? "UK" : "EN"}
+              </button>
+              <a href="tel:+380000000000" className="flex h-7 w-7 items-center justify-center rounded-full border border-[#d3ad57]/50 text-[#d3ad57] transition hover:bg-[#d3ad57] hover:text-black">
+                <Phone className="h-3.5 w-3.5" />
+              </a>
             </div>
 
             <nav className="flex items-center gap-7">

@@ -39,6 +39,7 @@ const Index = () => {
         <HeroSection />
         <CategoriesSection />
         <FeaturedCars />
+        {/* 
         <BrandMarquee />
         <HowItWorks />
         <WhyChooseUs />
@@ -70,6 +71,7 @@ const Index = () => {
 
         <ReviewsSection />
         <FAQSection />
+        */}
       </main>
       <Footer />
     </div>

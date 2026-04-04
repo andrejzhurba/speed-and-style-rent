@@ -1,5 +1,6 @@
 import { useFleet } from "@/hooks/use-fleet";
 import CarCard from "./CarCard";
+import { useTranslation } from "react-i18next";
 import {
   Carousel,
   CarouselContent,
@@ -9,6 +10,7 @@ import {
 } from "@/components/ui/carousel";
 
 const FeaturedCars = () => {
+  const { t } = useTranslation();
   const { cars } = useFleet();
   const featuredCars = cars.filter((car) => car.isFeatured);
   // If no cars are marked as featured, show all cars as a fallback
@@ -19,10 +21,10 @@ const FeaturedCars = () => {
       <div className="w-full">
         <div className="mx-auto max-w-4xl text-center">
           <h2 className="text-3xl font-bold tracking-[-0.03em] text-[#d3ad57] md:text-[42px] lg:text-[48px]">
-            Rent Lamborghini In Kyiv
+            {t("featured.title")}
           </h2>
           <p className="mx-auto mt-5 max-w-3xl text-[15px] leading-relaxed text-[#655f58] md:text-[16px]">
-            Discover power and luxury combined when you <span className="font-bold">rent supercars in Kyiv</span>. Perfect for city drives or desert adventures, Our cars offer space, comfort, and commanding performance on every road.
+            {t("featured.subtitle")}
           </p>
         </div>
 

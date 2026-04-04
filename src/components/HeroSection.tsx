@@ -1,9 +1,12 @@
 import { Calendar } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 const heroVideo = "/hero-video.mp4";
 const heroFallback = "https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=2000&auto=format&fit=crop";
 
 const HeroSection = () => {
+  const { t } = useTranslation();
+
   return (
     <section className="relative overflow-hidden bg-[#050505] pt-24 text-white md:pt-28 xl:pt-32">
       <div className="absolute inset-0">
@@ -15,22 +18,22 @@ const HeroSection = () => {
         <div className="absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-[#050505] to-transparent" />
       </div>
 
-      <div className="relative w-full max-w-[1400px] px-4 pb-20 md:px-6 xl:ml-0 xl:mr-auto xl:px-10 xl:pb-24">
+      <div className="relative w-full max-w-[1400px] px-4 pb-20 md:px-6 xl:mx-auto xl:px-10 xl:pb-24">
         <div className="min-h-[72vh] pt-20 xl:pt-24">
-          <div className="max-w-4xl">
+          <div className="mx-auto max-w-4xl text-center">
             <h1 className="text-4xl font-bold tracking-[-0.04em] text-white md:text-6xl xl:text-[64px]">
-              Luxury Car Rental in Kyiv
+              {t("hero.title")}
             </h1>
-            <p className="mt-4 max-w-3xl text-base text-white/90 md:text-lg">
-              Kyiv’s Most Trusted Luxury Car Rental. Premium Service, 24/7 Support, and Free Delivery Across Kyiv.
+            <p className="mx-auto mt-4 max-w-3xl text-base text-white/90 md:text-lg">
+              {t("hero.subtitle")}
             </p>
 
-            <div className="mt-6 flex flex-wrap items-center gap-4 text-sm text-white/92">
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-4 text-sm text-white/92">
               {[
-                "Free Delivery in Kyiv",
-                "Tourist Friendly",
-                "Selected Cars Without Deposit",
-                "24/7 Support",
+                t("hero.features.delivery"),
+                t("hero.features.tourist"),
+                t("hero.features.deposit"),
+                t("hero.features.support"),
               ].map((item) => (
                 <div key={item} className="flex items-center gap-3">
                   <span className="h-2 w-2 rounded-full bg-[#d3ad57]" />
@@ -39,12 +42,12 @@ const HeroSection = () => {
               ))}
             </div>
 
-            <div className="mt-8 flex flex-col gap-4 sm:flex-row">
+            <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
               <button className="rounded-full bg-[#d3ad57] px-8 py-4 text-sm font-bold text-white transition hover:bg-[#e3bf70]">
-                Rent A Car
+                {t("hero.cta.rent")}
               </button>
               <button className="rounded-full border border-white/35 bg-transparent px-8 py-4 text-sm font-bold text-white transition hover:bg-white/10">
-                Contact Us
+                {t("hero.cta.contact")}
               </button>
             </div>
           </div>
@@ -54,27 +57,27 @@ const HeroSection = () => {
           <div className="grid gap-5 xl:grid-cols-[240px_repeat(5,minmax(0,1fr))_140px] xl:items-end xl:gap-4">
             <div>
               <p className="text-[17px] font-bold leading-[1.35] text-white md:text-[20px]">
-                Need To Rent a Luxury Supercar?
+                {t("hero.booking.title")}
               </p>
             </div>
 
             <label className="block space-y-2">
-              <span className="text-[13px] font-medium text-white/92">Full Name <span className="text-[#d3ad57]">*</span></span>
-              <input type="text" placeholder="Your Name" className="h-12 w-full rounded-full border border-white/18 bg-[#322f2e] px-5 text-sm text-white placeholder:text-white/45 outline-none" />
+              <span className="text-[13px] font-medium text-white/92">{t("hero.booking.name")} <span className="text-[#d3ad57]">*</span></span>
+              <input type="text" placeholder={t("hero.booking.name_placeholder")} className="h-12 w-full rounded-full border border-white/18 bg-[#322f2e] px-5 text-sm text-white placeholder:text-white/45 outline-none" />
             </label>
 
             <label className="block space-y-2">
-              <span className="text-[13px] font-medium text-white/92">Email <span className="text-[#d3ad57]">*</span></span>
-              <input type="email" placeholder="Your Email" className="h-12 w-full rounded-full border border-white/18 bg-[#322f2e] px-5 text-sm text-white placeholder:text-white/45 outline-none" />
+              <span className="text-[13px] font-medium text-white/92">{t("hero.booking.email")} <span className="text-[#d3ad57]">*</span></span>
+              <input type="email" placeholder={t("hero.booking.email_placeholder")} className="h-12 w-full rounded-full border border-white/18 bg-[#322f2e] px-5 text-sm text-white placeholder:text-white/45 outline-none" />
             </label>
 
             <label className="block space-y-2">
-              <span className="text-[13px] font-medium text-white/92">Phone Number</span>
-              <input type="tel" placeholder="Phone Number" className="h-12 w-full rounded-full border border-white/18 bg-[#322f2e] px-5 text-sm text-white placeholder:text-white/45 outline-none" />
+              <span className="text-[13px] font-medium text-white/92">{t("hero.booking.phone")}</span>
+              <input type="tel" placeholder={t("hero.booking.phone_placeholder")} className="h-12 w-full rounded-full border border-white/18 bg-[#322f2e] px-5 text-sm text-white placeholder:text-white/45 outline-none" />
             </label>
 
             <label className="block space-y-2">
-              <span className="text-[13px] font-medium text-white/92">Date From</span>
+              <span className="text-[13px] font-medium text-white/92">{t("hero.booking.date_from")}</span>
               <div className="flex h-12 items-center rounded-full border border-white/18 bg-[#322f2e] px-5 text-sm text-white/65">
                 <Calendar className="mr-2 h-4 w-4" />
                 MM/DD/YY
@@ -82,7 +85,7 @@ const HeroSection = () => {
             </label>
 
             <label className="block space-y-2">
-              <span className="text-[13px] font-medium text-white/92">Date To</span>
+              <span className="text-[13px] font-medium text-white/92">{t("hero.booking.date_to")}</span>
               <div className="flex h-12 items-center rounded-full border border-white/18 bg-[#322f2e] px-5 text-sm text-white/65">
                 <Calendar className="mr-2 h-4 w-4" />
                 MM/DD/YY
@@ -90,7 +93,7 @@ const HeroSection = () => {
             </label>
 
             <button className="h-12 rounded-full bg-[#d3ad57] px-7 text-sm font-bold text-white transition hover:bg-[#e3bf70] xl:mb-0.5">
-              Book Now
+              {t("hero.booking.button")}
             </button>
           </div>
         </div>

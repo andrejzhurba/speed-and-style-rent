@@ -1,46 +1,49 @@
 import { Link } from "react-router-dom";
-
-const categoryData = [
-  {
-    id: "sports",
-    name: "Sports",
-    image:
-      "https://firstsupercarrental.com/wp-content/uploads/elementor/thumbs/rent-Luxury-car-in-dubai-rkqjbofylaagmkd7z21d9h50bbgxqc8y7i5v4n20ts.webp",
-  },
-  {
-    id: "convertible",
-    name: "Convertible",
-    image:
-      "https://firstsupercarrental.com/wp-content/uploads/elementor/thumbs/2024_24-3-rkqj967gd6uxo00alz16m3wrabtp7eapv3j922rtf4.webp",
-  },
-  {
-    id: "luxury",
-    name: "Luxury",
-    image:
-      "https://firstsupercarrental.com/wp-content/uploads/elementor/thumbs/2024_24-2-rkqj7f89nagq24jrtpt6h1svhig3vocpaftpwjd700.webp",
-  },
-  {
-    id: "suv",
-    name: "SUV",
-    image:
-      "https://firstsupercarrental.com/wp-content/uploads/elementor/thumbs/2024_24-1-1-1-rl6e35kee48i4rj6dljbdpe5wqxjq4gmp9rc9ipdqm.webp",
-  },
-  {
-    id: "electric",
-    name: "Electric",
-    image:
-      "https://firstsupercarrental.com/wp-content/uploads/elementor/thumbs/cybertruck-r0yd49j6dij2ftni4utb23ukoft119tyvcnz4zwib4.webp",
-  },
-];
+import { useTranslation } from "react-i18next";
 
 const CategoriesSection = () => {
+  const { t } = useTranslation();
+
+  const categoryData = [
+    {
+      id: "sports",
+      name: t("categories.sports"),
+      image:
+        "https://firstsupercarrental.com/wp-content/uploads/elementor/thumbs/rent-Luxury-car-in-dubai-rkqjbofylaagmkd7z21d9h50bbgxqc8y7i5v4n20ts.webp",
+    },
+    {
+      id: "convertible",
+      name: t("categories.convertible"),
+      image:
+        "https://firstsupercarrental.com/wp-content/uploads/elementor/thumbs/2024_24-3-rkqj967gd6uxo00alz16m3wrabtp7eapv3j922rtf4.webp",
+    },
+    {
+      id: "luxury",
+      name: t("categories.luxury"),
+      image:
+        "https://firstsupercarrental.com/wp-content/uploads/elementor/thumbs/2024_24-2-rkqj7f89nagq24jrtpt6h1svhig3vocpaftpwjd700.webp",
+    },
+    {
+      id: "suv",
+      name: t("categories.suv"),
+      image:
+        "https://firstsupercarrental.com/wp-content/uploads/elementor/thumbs/2024_24-1-1-1-rl6e35kee48i4rj6dljbdpe5wqxjq4gmp9rc9ipdqm.webp",
+    },
+    {
+      id: "electric",
+      name: t("categories.electric"),
+      image:
+        "https://firstsupercarrental.com/wp-content/uploads/elementor/thumbs/cybertruck-r0yd49j6dij2ftni4utb23ukoft119tyvcnz4zwib4.webp",
+    },
+  ];
+
   return (
     <section className="bg-[#efefef] px-4 py-24 text-[#1f1f1f] md:px-6 xl:px-10">
       <div className="container mx-auto">
         <div className="text-center">
-          <h2 className="text-3xl font-medium tracking-[-0.03em] md:text-5xl">Choose Your Drive</h2>
+          <h2 className="text-3xl font-medium tracking-[-0.03em] md:text-5xl">{t("categories.title")}</h2>
           <p className="mx-auto mt-3 max-w-2xl text-sm text-black/60 md:text-base">
-            Explore our collection and select the category that suits your style.
+            {t("categories.subtitle")}
           </p>
         </div>
 

@@ -19,6 +19,7 @@ export interface Car {
   transmission: string;
   deposit: boolean;
   description: string;
+  isFeatured?: boolean;
   specs: { label: string; value: string }[];
 }
 

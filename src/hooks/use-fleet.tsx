@@ -6,6 +6,7 @@ interface FleetContextType {
   addCar: (car: Car) => void;
   updateCar: (car: Car) => void;
   deleteCar: (id: string) => void;
+  reorderCars: (newCars: Car[]) => void;
 }
 
 const FleetContext = createContext<FleetContextType | undefined>(undefined);
@@ -32,8 +33,12 @@ export const FleetProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     setCars((prev) => prev.filter((car) => car.id !== id));
   };
 
+  const reorderCars = (newCars: Car[]) => {
+    setCars(newCars);
+  };
+
   return (
-    <FleetContext.Provider value={{ cars, addCar, updateCar, deleteCar }}>
+    <FleetContext.Provider value={{ cars, addCar, updateCar, deleteCar, reorderCars }}>
       {children}
     </FleetContext.Provider>
   );

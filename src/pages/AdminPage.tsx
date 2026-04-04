@@ -1,16 +1,17 @@
 import React, { useState, useCallback } from "react";
 import { useFleet } from "@/hooks/use-fleet";
 import { type Car } from "@/data/cars";
-import { Edit2, Plus, Trash2, X, Check, Image as ImageIcon, Upload, Info } from "lucide-react";
+import { Edit2, Plus, Trash2, X, Check, Image as ImageIcon, Upload, Info, GripVertical, Star } from "lucide-react";
 import { toast } from "sonner";
 
 const AdminPage = () => {
-  const { cars, addCar, updateCar, deleteCar } = useFleet();
+  const { cars, addCar, updateCar, deleteCar, reorderCars } = useFleet();
   const [isEditing, setIsEditing] = useState(false);
   const [currentCar, setCurrentCar] = useState<Partial<Car> | null>(null);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [password, setPassword] = useState("");
-  const [isDragging, setIsDragging] = useState(false);
+  const [isDraggingFile, setIsDraggingFile] = useState(false);
+  const [draggedItemIndex, setDraggedItemIndex] = useState<number | null>(null);
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
@@ -40,6 +41,7 @@ const AdminPage = () => {
       transmission: "Automatic",
       deposit: false,
       description: "",
+      isFeatured: false,
       specs: [],
     });
     setIsEditing(true);
@@ -70,9 +72,32 @@ const AdminPage = () => {
     setCurrentCar(null);
   };
 
+  // Reordering Logic
+  const onDragStart = (index: number) => {
+    setDraggedItemIndex(index);
+  };
+
+  const onDragOver = (e: React.DragEvent, index: number) => {
+    e.preventDefault();
+    if (draggedItemIndex === null || draggedItemIndex === index) return;
+
+    const newCars = [...cars];
+    const draggedItem = newCars[draggedItemIndex];
+    newCars.splice(draggedItemIndex, 1);
+    newCars.splice(index, 0, draggedItem);
+    
+    setDraggedItemIndex(index);
+    reorderCars(newCars);
+  };
+
+  const onDragEnd = () => {
+    setDraggedItemIndex(null);
+  };
+
+  // File Upload Logic
   const handleFileDrop = useCallback((e: React.DragEvent) => {
     e.preventDefault();
-    setIsDragging(false);
+    setIsDraggingFile(false);
     const file = e.dataTransfer.files[0];
     if (file && file.type.startsWith('image/')) {
       const reader = new FileReader();
@@ -83,24 +108,8 @@ const AdminPage = () => {
         }
       };
       reader.readAsDataURL(file);
-    } else {
-      toast.error("Please drop a valid image file");
     }
   }, []);
-
-  const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (file) {
-      const reader = new FileReader();
-      reader.onload = (event) => {
-        if (event.target?.result) {
-          setCurrentCar(prev => ({ ...prev, image: event.target?.result as string }));
-          toast.success("Image selected!");
-        }
-      };
-      reader.readAsDataURL(file);
-    }
-  };
 
   if (!isLoggedIn) {
     return (
@@ -130,7 +139,7 @@ const AdminPage = () => {
         <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-center">
           <div>
             <h1 className="text-3xl font-bold">Fleet Management</h1>
-            <p className="text-white/60">Manage your luxury car catalog</p>
+            <p className="text-white/60">Drag handles to reorder cards</p>
           </div>
           <button
             onClick={handleAddNew}
@@ -142,19 +151,33 @@ const AdminPage = () => {
         </div>
 
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {cars.map((car) => (
-            <div key={car.id} className="group relative overflow-hidden rounded-[22px] border border-white/10 bg-[#111]">
+          {cars.map((car, index) => (
+            <div 
+              key={car.id} 
+              draggable
+              onDragStart={() => onDragStart(index)}
+              onDragOver={(e) => onDragOver(e, index)}
+              onDragEnd={onDragEnd}
+              className={`group relative overflow-hidden rounded-[22px] border border-white/10 bg-[#111] transition-all ${
+                draggedItemIndex === index ? "opacity-50 scale-95" : "opacity-100"
+              }`}
+            >
+              <div className="absolute left-3 top-3 z-10 cursor-grab active:cursor-grabbing rounded-lg bg-black/50 p-1.5 text-white/50 backdrop-blur-sm transition hover:text-white">
+                <GripVertical className="h-5 w-5" />
+              </div>
+              
+              {car.isFeatured && (
+                <div className="absolute right-3 top-3 z-10 rounded-full bg-[#d3ad57] p-1.5 text-black shadow-lg">
+                  <Star className="h-4 w-4 fill-current" />
+                </div>
+              )}
+
               <div className="h-48 overflow-hidden">
                 <img src={car.image || 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&q=80&w=800'} alt={car.name} className="h-full w-full object-cover" />
               </div>
               <div className="p-5">
                 <h3 className="font-bold">{car.name}</h3>
                 <p className="text-sm text-white/60">{car.brand} • {car.category}</p>
-                {car.brand.toLowerCase() === 'lamborghini' && (
-                  <span className="mt-1 inline-block rounded-full bg-[#d3ad57]/10 px-2 py-0.5 text-[10px] font-bold text-[#d3ad57] uppercase">
-                    Featured: Lambo Kyiv
-                  </span>
-                )}
                 <div className="mt-4 flex items-center justify-between">
                   <span className="text-[#d3ad57] font-bold">{car.price} AED</span>
                   <div className="flex gap-2">
@@ -194,7 +217,6 @@ const AdminPage = () => {
                   <label className="text-sm font-medium text-white/60">Car Name</label>
                   <input
                     required
-                    placeholder="e.g. Aventador SV"
                     className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 outline-none focus:border-[#d3ad57]"
                     value={currentCar.name}
                     onChange={(e) => setCurrentCar({ ...currentCar, name: e.target.value })}
@@ -204,17 +226,10 @@ const AdminPage = () => {
                   <label className="text-sm font-medium text-white/60">Brand</label>
                   <input
                     required
-                    placeholder="Enter 'Lamborghini' to feature in main section"
                     className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 outline-none focus:border-[#d3ad57]"
                     value={currentCar.brand}
                     onChange={(e) => setCurrentCar({ ...currentCar, brand: e.target.value })}
                   />
-                  {currentCar.brand?.toLowerCase() === 'lamborghini' && (
-                    <p className="flex items-center gap-1.5 text-[10px] text-[#d3ad57]">
-                      <Info className="h-3 w-3" />
-                      This car will appear in "Rent Lamborghini In Kyiv" section.
-                    </p>
-                  )}
                 </div>
                 <div className="space-y-2">
                   <label className="text-sm font-medium text-white/60">Price (AED/Day)</label>
@@ -239,62 +254,51 @@ const AdminPage = () => {
                     <option value="convertible">Convertible</option>
                   </select>
                 </div>
-                <div className="space-y-2">
-                  <label className="text-sm font-medium text-white/60">Seats</label>
-                  <input
-                    type="number"
-                    className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 outline-none focus:border-[#d3ad57]"
-                    value={currentCar.seats}
-                    onChange={(e) => setCurrentCar({ ...currentCar, seats: Number(e.target.value) })}
-                  />
-                </div>
-                <div className="space-y-2">
-                  <label className="text-sm font-medium text-white/60">Transmission</label>
-                  <input
-                    className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 outline-none focus:border-[#d3ad57]"
-                    value={currentCar.transmission}
-                    onChange={(e) => setCurrentCar({ ...currentCar, transmission: e.target.value })}
-                  />
+              </div>
+
+              <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 p-4">
+                <button
+                  type="button"
+                  onClick={() => setCurrentCar({ ...currentCar, isFeatured: !currentCar.isFeatured })}
+                  className={`flex h-10 w-10 items-center justify-center rounded-full transition ${
+                    currentCar.isFeatured ? "bg-[#d3ad57] text-black" : "bg-white/10 text-white/40"
+                  }`}
+                >
+                  <Star className={`h-5 w-5 ${currentCar.isFeatured ? "fill-current" : ""}`} />
+                </button>
+                <div>
+                  <p className="text-sm font-bold">Show in "Rent Lamborghini In Kyiv" section</p>
+                  <p className="text-xs text-white/40">This car will appear in the main carousel on the home page.</p>
                 </div>
               </div>
 
               <div className="space-y-2">
                 <label className="text-sm font-medium text-white/60">Image (Drag & Drop or Enter URL)</label>
                 <div 
-                  onDragOver={(e) => { e.preventDefault(); setIsDragging(true); }}
-                  onDragLeave={() => setIsDragging(false)}
+                  onDragOver={(e) => { e.preventDefault(); setIsDraggingFile(true); }}
+                  onDragLeave={() => setIsDraggingFile(false)}
                   onDrop={handleFileDrop}
                   className={`relative flex h-40 w-full flex-col items-center justify-center rounded-2xl border-2 border-dashed transition-all ${
-                    isDragging ? "border-[#d3ad57] bg-[#d3ad57]/10" : "border-white/10 bg-white/5 hover:border-white/20"
+                    isDraggingFile ? "border-[#d3ad57] bg-[#d3ad57]/10" : "border-white/10 bg-white/5 hover:border-white/20"
                   }`}
                 >
                   {currentCar.image ? (
-                    <div className="group relative h-full w-full overflow-hidden rounded-xl">
-                      <img src={currentCar.image} className="h-full w-full object-cover" />
-                      <div className="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 transition group-hover:opacity-100">
-                        <Upload className="h-8 w-8 text-white" />
-                        <p className="ml-2 font-bold text-white">Drop to replace</p>
-                      </div>
-                    </div>
+                    <img src={currentCar.image} className="h-full w-full object-contain rounded-xl" />
                   ) : (
                     <>
-                      <Upload className={`h-10 w-10 ${isDragging ? "text-[#d3ad57]" : "text-white/20"}`} />
-                      <p className="mt-2 text-sm text-white/40">Drop your image here or click below</p>
+                      <Upload className="h-10 w-10 text-white/20" />
+                      <p className="mt-2 text-sm text-white/40">Drop your image here</p>
                     </>
                   )}
-                  <input
-                    type="file"
-                    accept="image/*"
-                    onChange={handleFileSelect}
-                    className="absolute inset-0 cursor-pointer opacity-0"
-                  />
+                  <input type="file" accept="image/*" onChange={(e) => {
+                    const file = e.target.files?.[0];
+                    if (file) {
+                      const reader = new FileReader();
+                      reader.onload = (ev) => setCurrentCar(prev => ({ ...prev, image: ev.target?.result as string }));
+                      reader.readAsDataURL(file);
+                    }
+                  }} className="absolute inset-0 cursor-pointer opacity-0" />
                 </div>
-                <input
-                  placeholder="Or paste image URL here"
-                  className="mt-2 w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 outline-none focus:border-[#d3ad57] text-xs"
-                  value={currentCar.image}
-                  onChange={(e) => setCurrentCar({ ...currentCar, image: e.target.value })}
-                />
               </div>
 
               <div className="space-y-2">
@@ -308,19 +312,8 @@ const AdminPage = () => {
               </div>
 
               <div className="flex gap-4 pt-4">
-                <button
-                  type="button"
-                  onClick={() => setIsEditing(false)}
-                  className="flex-1 rounded-full bg-white/5 py-4 font-bold transition hover:bg-white/10"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  className="flex-1 rounded-full bg-[#d3ad57] py-4 font-bold transition hover:bg-[#c49b46]"
-                >
-                  Save Changes
-                </button>
+                <button type="button" onClick={() => setIsEditing(false)} className="flex-1 rounded-full bg-white/5 py-4 font-bold">Cancel</button>
+                <button type="submit" className="flex-1 rounded-full bg-[#d3ad57] py-4 font-bold">Save Changes</button>
               </div>
             </form>
           </div>

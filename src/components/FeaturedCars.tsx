@@ -10,9 +10,9 @@ import {
 
 const FeaturedCars = () => {
   const { cars } = useFleet();
-  const lamborghinis = cars.filter((car) => car.brand === "Lamborghini");
-  // If we don't have enough Lambos, let's just show all cars for now to populate the carousel
-  const displayCars = lamborghinis.length > 0 ? lamborghinis : cars;
+  const featuredCars = cars.filter((car) => car.isFeatured);
+  // If no cars are marked as featured, show all cars as a fallback
+  const displayCars = featuredCars.length > 0 ? featuredCars : cars;
 
   return (
     <section className="bg-white px-4 py-20 text-[#333] md:px-6 xl:px-10">

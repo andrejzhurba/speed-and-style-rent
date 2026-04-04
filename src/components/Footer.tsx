@@ -12,8 +12,8 @@ const Footer = () => {
     { label: t("footer.links.suv"), to: "#" },
     { label: t("footer.links.airport"), to: "#" },
     { label: t("footer.links.pay_later"), to: "#" },
-    { label: t("footer.links.about"), to: "/about" },
-    { label: t("footer.links.contact"), to: "/contact" },
+    { label: t("footer.links.about"), to: "/about", disabled: true },
+    { label: t("footer.links.contact"), to: "/contact", disabled: true },
   ];
 
   return (
@@ -74,9 +74,15 @@ const Footer = () => {
             <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-1">
               {usefulLinks.map((link) => (
                 <li key={link.label}>
-                  <Link to={link.to} className="text-sm text-white/70 transition hover:text-[#d3ad57]">
-                    {link.label}
-                  </Link>
+                  {(link as any).disabled ? (
+                    <span className="text-sm text-white/30 cursor-not-allowed">
+                      {link.label}
+                    </span>
+                  ) : (
+                    <Link to={link.to} className="text-sm text-white/70 transition hover:text-[#d3ad57]">
+                      {link.label}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>

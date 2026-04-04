@@ -1,8 +1,7 @@
 import { Calendar } from "lucide-react";
 import { useTranslation } from "react-i18next";
-
-const heroVideo = "/hero-video.mp4";
-const heroFallback = "https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=2000&auto=format&fit=crop";
+import heroFallback from "@/assets/photo_2026-04-03_22-18-01.jpg";
+import heroVideo from "@/assets/CarPresentation.mp4";
 
 const HeroSection = () => {
   const { t } = useTranslation();
@@ -13,22 +12,22 @@ const HeroSection = () => {
         <video className="h-full w-full object-cover" autoPlay muted loop playsInline poster={heroFallback}>
           <source src={heroVideo} type="video/mp4" />
         </video>
-        <div className="absolute inset-0 bg-[#8f8a83]/58" />
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(137,131,123,0.58)_0%,rgba(121,116,109,0.32)_38%,rgba(25,22,20,0.50)_100%)]" />
+        <div className="absolute inset-0 bg-black/50" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.6)_0%,rgba(0,0,0,0.3)_38%,rgba(0,0,0,0.7)_100%)]" />
         <div className="absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-[#050505] to-transparent" />
       </div>
 
       <div className="relative w-full max-w-[1400px] px-4 pb-20 md:px-6 xl:mx-auto xl:px-10 xl:pb-24">
         <div className="min-h-[72vh] pt-20 xl:pt-24">
-          <div className="mx-auto max-w-4xl text-center">
+          <div className="max-w-4xl text-left">
             <h1 className="text-4xl font-bold tracking-[-0.04em] text-white md:text-6xl xl:text-[64px]">
               {t("hero.title")}
             </h1>
-            <p className="mx-auto mt-4 max-w-3xl text-base text-white/90 md:text-lg">
+            <p className="mt-4 max-w-3xl text-base text-white/90 md:text-lg">
               {t("hero.subtitle")}
             </p>
 
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-4 text-sm text-white/92">
+            <div className="mt-6 flex flex-wrap items-center justify-start gap-4 text-sm text-white/92">
               {[
                 t("hero.features.delivery"),
                 t("hero.features.tourist"),
@@ -42,7 +41,7 @@ const HeroSection = () => {
               ))}
             </div>
 
-            <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
+            <div className="mt-8 flex flex-col items-start justify-start gap-4 sm:flex-row">
               <button className="rounded-full bg-[#d3ad57] px-8 py-4 text-sm font-bold text-white transition hover:bg-[#e3bf70]">
                 {t("hero.cta.rent")}
               </button>

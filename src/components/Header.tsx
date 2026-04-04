@@ -16,15 +16,15 @@ const Header = () => {
 
   const leftLinks = [
     { href: "/", label: t("nav.home") },
-    { href: "/fleet", label: t("nav.fleet") },
-    { href: "/fleet", label: t("nav.brands") },
+    { href: "/fleet", label: t("nav.fleet"), disabled: true },
+    { href: "/fleet", label: t("nav.brands"), disabled: true },
   ];
 
   const rightLinks = [
-    { href: "/about", label: t("nav.services") },
-    { href: "/about", label: t("nav.blog") },
-    { href: "/contact", label: t("nav.faqs") },
-    { href: "/contact", label: t("nav.contact") },
+    { href: "/about", label: t("nav.services"), disabled: true },
+    { href: "/about", label: t("nav.blog"), disabled: true },
+    { href: "/contact", label: t("nav.faqs"), disabled: true },
+    { href: "/contact", label: t("nav.contact"), disabled: true },
   ];
 
   useEffect(() => {
@@ -62,15 +62,24 @@ const Header = () => {
 
             <nav className="flex items-center gap-7">
               {leftLinks.map((link) => (
-                <Link
-                  key={link.label}
-                  to={link.href}
-                  className={`text-[12px] font-semibold ${
-                    location.pathname === link.href ? "text-[#d3ad57]" : "text-white"
-                  } transition hover:text-[#d3ad57]`}
-                >
-                  {link.label}
-                </Link>
+                link.disabled ? (
+                  <span
+                    key={link.label}
+                    className="text-[12px] font-semibold text-white/40 cursor-not-allowed"
+                  >
+                    {link.label}
+                  </span>
+                ) : (
+                  <Link
+                    key={link.label}
+                    to={link.href}
+                    className={`text-[12px] font-semibold ${
+                      location.pathname === link.href ? "text-[#d3ad57]" : "text-white"
+                    } transition hover:text-[#d3ad57]`}
+                  >
+                    {link.label}
+                  </Link>
+                )
               ))}
             </nav>
           </div>
@@ -84,15 +93,24 @@ const Header = () => {
           <div className="flex items-center gap-7">
             <nav className="flex items-center gap-7">
               {rightLinks.map((link) => (
-                <Link
-                  key={link.label}
-                  to={link.href}
-                  className={`text-[12px] font-semibold ${
-                    location.pathname === link.href ? "text-[#d3ad57]" : "text-white"
-                  } transition hover:text-[#d3ad57]`}
-                >
-                  {link.label}
-                </Link>
+                link.disabled ? (
+                  <span
+                    key={link.label}
+                    className="text-[12px] font-semibold text-white/40 cursor-not-allowed"
+                  >
+                    {link.label}
+                  </span>
+                ) : (
+                  <Link
+                    key={link.label}
+                    to={link.href}
+                    className={`text-[12px] font-semibold ${
+                      location.pathname === link.href ? "text-[#d3ad57]" : "text-white"
+                    } transition hover:text-[#d3ad57]`}
+                  >
+                    {link.label}
+                  </Link>
+                )
               ))}
             </nav>
             <a
@@ -125,14 +143,23 @@ const Header = () => {
           <div className="mt-4 rounded-[24px] border border-white/10 bg-[#2d2b2a]/95 p-6 xl:hidden">
             <nav className="flex flex-col gap-4">
               {[...leftLinks, ...rightLinks].map((link) => (
-                <Link 
-                  key={link.label} 
-                  to={link.href} 
-                  onClick={() => setIsOpen(false)} 
-                  className={`text-sm ${location.pathname === link.href ? "text-[#d3ad57]" : "text-white"}`}
-                >
-                  {link.label}
-                </Link>
+                link.disabled ? (
+                  <span
+                    key={link.label}
+                    className="text-sm text-white/40 cursor-not-allowed"
+                  >
+                    {link.label}
+                  </span>
+                ) : (
+                  <Link 
+                    key={link.label} 
+                    to={link.href} 
+                    onClick={() => setIsOpen(false)} 
+                    className={`text-sm ${location.pathname === link.href ? "text-[#d3ad57]" : "text-white"}`}
+                  >
+                    {link.label}
+                  </Link>
+                )
               ))}
             </nav>
             <a href="tel:+380000000000" className="mt-5 inline-flex rounded-full bg-[#d3ad57] px-5 py-3 text-sm font-bold text-white">

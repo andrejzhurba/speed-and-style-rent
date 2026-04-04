@@ -11,31 +11,31 @@ const categories = [
     id: "sports", 
     image: sportsImg, 
     labelKey: "categories.sports",
-    subLabelKey: "Sports car rental in Kyiv"
+    subLabelKey: "Sports car rental in Dubai"
   },
   { 
     id: "convertible", 
     image: convertibleImg, 
     labelKey: "categories.convertible",
-    subLabelKey: "Convertible car rental in Kyiv"
+    subLabelKey: "Convertible car rental in Dubai"
   },
   { 
     id: "luxury", 
     image: luxuryImg, 
     labelKey: "categories.luxury",
-    subLabelKey: "Luxury car rental in Kyiv"
+    subLabelKey: "Luxury car rental in Dubai"
   },
   { 
     id: "suv", 
     image: suvImg, 
     labelKey: "categories.suv",
-    subLabelKey: "rent Luxury car in Kyiv"
+    subLabelKey: "rent Luxury car in dubai"
   },
   { 
     id: "electric", 
     image: electricImg, 
     labelKey: "categories.electric",
-    subLabelKey: "Electric car rental in Kyiv"
+    subLabelKey: "Electric car rental in Dubai"
   },
 ];
 

@@ -109,7 +109,7 @@ const AdminPage = () => {
     const draggedItem = newCars[draggedItemIndex];
     newCars.splice(draggedItemIndex, 1);
     newCars.splice(index, 0, draggedItem);
-    
+
     setDraggedItemIndex(index);
     reorderCars(newCars);
   };
@@ -132,7 +132,7 @@ const AdminPage = () => {
       };
       reader.readAsDataURL(file);
     }
-  }, []);
+  }, [t]);
 
   if (!isLoggedIn) {
     return (
@@ -175,8 +175,8 @@ const AdminPage = () => {
 
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {cars.map((car, index) => (
-            <div 
-              key={car.id} 
+            <div
+              key={car.id}
               draggable
               onDragStart={() => onDragStart(index)}
               onDragOver={(e) => onDragOver(e, index)}
@@ -188,7 +188,7 @@ const AdminPage = () => {
               <div className="absolute left-3 top-3 z-10 cursor-grab active:cursor-grabbing rounded-lg bg-black/50 p-1.5 text-white/50 backdrop-blur-sm transition hover:text-white">
                 <GripVertical className="h-5 w-5" />
               </div>
-              
+
               {(car.isFeatured || car.isLuxurySection || car.isSuvSection) && (
                 <div className="absolute right-3 top-3 z-10 rounded-full bg-[#d3ad57] p-1.5 text-black shadow-lg">
                   <Star className="h-4 w-4 fill-current" />
@@ -266,11 +266,11 @@ const AdminPage = () => {
                     value={currentCar.priceUSD}
                     onChange={(e) => {
                       const val = Number(e.target.value);
-                      setCurrentCar({ 
-                        ...currentCar, 
-                        priceUSD: val, 
-                        price: val, 
-                        priceUAH: Math.round(val * exchangeRate) 
+                      setCurrentCar({
+                        ...currentCar,
+                        priceUSD: val,
+                        price: val,
+                        priceUAH: Math.round(val * exchangeRate)
                       });
                     }}
                   />
@@ -284,9 +284,9 @@ const AdminPage = () => {
                     value={currentCar.priceUAH}
                     onChange={(e) => {
                       const val = Number(e.target.value);
-                      setCurrentCar({ 
-                        ...currentCar, 
-                        priceUAH: val, 
+                      setCurrentCar({
+                        ...currentCar,
+                        priceUAH: val,
                         priceUSD: Math.round(val / exchangeRate),
                         price: Math.round(val / exchangeRate)
                       });
@@ -390,7 +390,7 @@ const AdminPage = () => {
 
               <div className="space-y-2">
                 <label className="text-sm font-medium text-white/60">{t("admin.image_label")}</label>
-                <div 
+                <div
                   onDragOver={(e) => { e.preventDefault(); setIsDraggingFile(true); }}
                   onDragLeave={() => setIsDraggingFile(false)}
                   onDrop={handleFileDrop}
@@ -399,7 +399,7 @@ const AdminPage = () => {
                   }`}
                 >
                   {currentCar.image ? (
-                    <img src={currentCar.image} className="h-full w-full object-contain rounded-xl" />
+                    <img src={currentCar.image} className="h-full w-full object-contain rounded-xl" alt="Preview" />
                   ) : (
                     <>
                       <Upload className="h-10 w-10 text-white/20" />

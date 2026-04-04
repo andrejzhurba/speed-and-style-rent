@@ -3,9 +3,10 @@ import { useSearchParams } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import CarCard from "@/components/CarCard";
-import { cars } from "@/data/cars";
+import { useFleet } from "@/hooks/use-fleet";
 
 const FleetPage = () => {
+  const { cars } = useFleet();
   const [searchParams] = useSearchParams();
   const initialCategory = searchParams.get("category") || "all";
   const [activeCategory, setActiveCategory] = useState(initialCategory);
@@ -17,9 +18,9 @@ const FleetPage = () => {
       const brandMatch = activeBrand === "all" || car.brand === activeBrand;
       return catMatch && brandMatch;
     });
-  }, [activeCategory, activeBrand]);
+  }, [activeCategory, activeBrand, cars]);
 
-  const allBrands = useMemo(() => [...new Set(cars.map((c) => c.brand))], []);
+  const allBrands = useMemo(() => [...new Set(cars.map((c) => c.brand))], [cars]);
   const categories = ["all", "sports", "convertible", "luxury", "suv"];
 
   return (
@@ -31,7 +32,7 @@ const FleetPage = () => {
             <p className="text-[11px] font-semibold uppercase tracking-[0.35em] text-[#c9a14a]">Our fleet</p>
             <h1 className="mt-4 text-4xl font-extrabold uppercase tracking-[-0.04em] md:text-6xl">
               Luxury, sports and SUV
-              <span className="block text-white/35">cars for rent in Dubai</span>
+              <span className="block text-white/35">cars for rent in Kyiv</span>
             </h1>
             <p className="mt-5 max-w-2xl text-sm leading-7 text-white/60 md:text-base">
               Explore our premium collection, filter by category or brand, and book the perfect car for business,

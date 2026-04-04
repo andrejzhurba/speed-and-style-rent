@@ -1,4 +1,4 @@
-import { cars } from "@/data/cars";
+import { useFleet } from "@/hooks/use-fleet";
 import CarCard from "./CarCard";
 import {
   Carousel,
@@ -9,6 +9,7 @@ import {
 } from "@/components/ui/carousel";
 
 const FeaturedCars = () => {
+  const { cars } = useFleet();
   const lamborghinis = cars.filter((car) => car.brand === "Lamborghini");
   // If we don't have enough Lambos, let's just show all cars for now to populate the carousel
   const displayCars = lamborghinis.length > 0 ? lamborghinis : cars;

@@ -1,0 +1,333 @@
+import React, { useState, useCallback } from "react";
+import { useFleet } from "@/hooks/use-fleet";
+import { type Car } from "@/data/cars";
+import { Edit2, Plus, Trash2, X, Check, Image as ImageIcon, Upload, Info } from "lucide-react";
+import { toast } from "sonner";
+
+const AdminPage = () => {
+  const { cars, addCar, updateCar, deleteCar } = useFleet();
+  const [isEditing, setIsEditing] = useState(false);
+  const [currentCar, setCurrentCar] = useState<Partial<Car> | null>(null);
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [password, setPassword] = useState("");
+  const [isDragging, setIsDragging] = useState(false);
+
+  const handleLogin = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (password === "admin") {
+      setIsLoggedIn(true);
+      toast.success("Logged in successfully");
+    } else {
+      toast.error("Incorrect password");
+    }
+  };
+
+  const handleEdit = (car: Car) => {
+    setCurrentCar(car);
+    setIsEditing(true);
+  };
+
+  const handleAddNew = () => {
+    setCurrentCar({
+      id: `car-${Date.now()}`,
+      name: "",
+      brand: "",
+      category: "sports",
+      image: "",
+      price: 0,
+      seats: 2,
+      fuel: "Petrol",
+      transmission: "Automatic",
+      deposit: false,
+      description: "",
+      specs: [],
+    });
+    setIsEditing(true);
+  };
+
+  const handleDelete = (id: string) => {
+    if (window.confirm("Are you sure you want to delete this car?")) {
+      deleteCar(id);
+      toast.success("Car deleted");
+    }
+  };
+
+  const handleSave = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!currentCar || !currentCar.name || !currentCar.brand) {
+      toast.error("Please fill in required fields");
+      return;
+    }
+
+    if (cars.find((c) => c.id === currentCar.id)) {
+      updateCar(currentCar as Car);
+      toast.success("Car updated");
+    } else {
+      addCar(currentCar as Car);
+      toast.success("Car added");
+    }
+    setIsEditing(false);
+    setCurrentCar(null);
+  };
+
+  const handleFileDrop = useCallback((e: React.DragEvent) => {
+    e.preventDefault();
+    setIsDragging(false);
+    const file = e.dataTransfer.files[0];
+    if (file && file.type.startsWith('image/')) {
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        if (event.target?.result) {
+          setCurrentCar(prev => ({ ...prev, image: event.target?.result as string }));
+          toast.success("Image uploaded!");
+        }
+      };
+      reader.readAsDataURL(file);
+    } else {
+      toast.error("Please drop a valid image file");
+    }
+  }, []);
+
+  const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        if (event.target?.result) {
+          setCurrentCar(prev => ({ ...prev, image: event.target?.result as string }));
+          toast.success("Image selected!");
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
+  if (!isLoggedIn) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-[#050505] p-4 text-white">
+        <div className="w-full max-w-md rounded-[24px] border border-white/10 bg-[#111] p-8">
+          <h1 className="mb-6 text-center text-2xl font-bold">Admin Login</h1>
+          <form onSubmit={handleLogin} className="space-y-4">
+            <input
+              type="password"
+              placeholder="Enter password (hint: admin)"
+              className="w-full rounded-full border border-white/10 bg-white/5 px-6 py-4 outline-none focus:border-[#d3ad57]"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+            />
+            <button className="w-full rounded-full bg-[#d3ad57] py-4 font-bold transition hover:bg-[#c49b46]">
+              Login
+            </button>
+          </form>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-[#050505] p-4 text-white md:p-8">
+      <div className="mx-auto max-w-7xl">
+        <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-center">
+          <div>
+            <h1 className="text-3xl font-bold">Fleet Management</h1>
+            <p className="text-white/60">Manage your luxury car catalog</p>
+          </div>
+          <button
+            onClick={handleAddNew}
+            className="flex items-center justify-center gap-2 rounded-full bg-[#d3ad57] px-6 py-3 font-bold transition hover:bg-[#c49b46]"
+          >
+            <Plus className="h-5 w-5" />
+            Add New Car
+          </button>
+        </div>
+
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          {cars.map((car) => (
+            <div key={car.id} className="group relative overflow-hidden rounded-[22px] border border-white/10 bg-[#111]">
+              <div className="h-48 overflow-hidden">
+                <img src={car.image || 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&q=80&w=800'} alt={car.name} className="h-full w-full object-cover" />
+              </div>
+              <div className="p-5">
+                <h3 className="font-bold">{car.name}</h3>
+                <p className="text-sm text-white/60">{car.brand} • {car.category}</p>
+                {car.brand.toLowerCase() === 'lamborghini' && (
+                  <span className="mt-1 inline-block rounded-full bg-[#d3ad57]/10 px-2 py-0.5 text-[10px] font-bold text-[#d3ad57] uppercase">
+                    Featured: Lambo Kyiv
+                  </span>
+                )}
+                <div className="mt-4 flex items-center justify-between">
+                  <span className="text-[#d3ad57] font-bold">{car.price} AED</span>
+                  <div className="flex gap-2">
+                    <button
+                      onClick={() => handleEdit(car)}
+                      className="rounded-full bg-white/5 p-2 transition hover:bg-white/10 hover:text-[#d3ad57]"
+                    >
+                      <Edit2 className="h-4 w-4" />
+                    </button>
+                    <button
+                      onClick={() => handleDelete(car.id)}
+                      className="rounded-full bg-white/5 p-2 transition hover:bg-red-500/10 hover:text-red-500"
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {isEditing && currentCar && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+          <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-[32px] border border-white/10 bg-[#111] p-8 shadow-2xl">
+            <div className="mb-6 flex items-center justify-between">
+              <h2 className="text-2xl font-bold">{cars.find(c => c.id === currentCar.id) ? 'Edit Car' : 'Add New Car'}</h2>
+              <button onClick={() => setIsEditing(false)} className="rounded-full bg-white/5 p-2 hover:bg-white/10">
+                <X className="h-6 w-6" />
+              </button>
+            </div>
+
+            <form onSubmit={handleSave} className="space-y-6">
+              <div className="grid gap-6 md:grid-cols-2">
+                <div className="space-y-2">
+                  <label className="text-sm font-medium text-white/60">Car Name</label>
+                  <input
+                    required
+                    placeholder="e.g. Aventador SV"
+                    className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 outline-none focus:border-[#d3ad57]"
+                    value={currentCar.name}
+                    onChange={(e) => setCurrentCar({ ...currentCar, name: e.target.value })}
+                  />
+                </div>
+                <div className="space-y-2">
+                  <label className="text-sm font-medium text-white/60">Brand</label>
+                  <input
+                    required
+                    placeholder="Enter 'Lamborghini' to feature in main section"
+                    className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 outline-none focus:border-[#d3ad57]"
+                    value={currentCar.brand}
+                    onChange={(e) => setCurrentCar({ ...currentCar, brand: e.target.value })}
+                  />
+                  {currentCar.brand?.toLowerCase() === 'lamborghini' && (
+                    <p className="flex items-center gap-1.5 text-[10px] text-[#d3ad57]">
+                      <Info className="h-3 w-3" />
+                      This car will appear in "Rent Lamborghini In Kyiv" section.
+                    </p>
+                  )}
+                </div>
+                <div className="space-y-2">
+                  <label className="text-sm font-medium text-white/60">Price (AED/Day)</label>
+                  <input
+                    required
+                    type="number"
+                    className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 outline-none focus:border-[#d3ad57]"
+                    value={currentCar.price}
+                    onChange={(e) => setCurrentCar({ ...currentCar, price: Number(e.target.value) })}
+                  />
+                </div>
+                <div className="space-y-2">
+                  <label className="text-sm font-medium text-white/60">Category</label>
+                  <select
+                    className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 outline-none focus:border-[#d3ad57]"
+                    value={currentCar.category}
+                    onChange={(e) => setCurrentCar({ ...currentCar, category: e.target.value as any })}
+                  >
+                    <option value="sports">Sports</option>
+                    <option value="luxury">Luxury</option>
+                    <option value="suv">SUV</option>
+                    <option value="convertible">Convertible</option>
+                  </select>
+                </div>
+                <div className="space-y-2">
+                  <label className="text-sm font-medium text-white/60">Seats</label>
+                  <input
+                    type="number"
+                    className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 outline-none focus:border-[#d3ad57]"
+                    value={currentCar.seats}
+                    onChange={(e) => setCurrentCar({ ...currentCar, seats: Number(e.target.value) })}
+                  />
+                </div>
+                <div className="space-y-2">
+                  <label className="text-sm font-medium text-white/60">Transmission</label>
+                  <input
+                    className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 outline-none focus:border-[#d3ad57]"
+                    value={currentCar.transmission}
+                    onChange={(e) => setCurrentCar({ ...currentCar, transmission: e.target.value })}
+                  />
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <label className="text-sm font-medium text-white/60">Image (Drag & Drop or Enter URL)</label>
+                <div 
+                  onDragOver={(e) => { e.preventDefault(); setIsDragging(true); }}
+                  onDragLeave={() => setIsDragging(false)}
+                  onDrop={handleFileDrop}
+                  className={`relative flex h-40 w-full flex-col items-center justify-center rounded-2xl border-2 border-dashed transition-all ${
+                    isDragging ? "border-[#d3ad57] bg-[#d3ad57]/10" : "border-white/10 bg-white/5 hover:border-white/20"
+                  }`}
+                >
+                  {currentCar.image ? (
+                    <div className="group relative h-full w-full overflow-hidden rounded-xl">
+                      <img src={currentCar.image} className="h-full w-full object-cover" />
+                      <div className="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 transition group-hover:opacity-100">
+                        <Upload className="h-8 w-8 text-white" />
+                        <p className="ml-2 font-bold text-white">Drop to replace</p>
+                      </div>
+                    </div>
+                  ) : (
+                    <>
+                      <Upload className={`h-10 w-10 ${isDragging ? "text-[#d3ad57]" : "text-white/20"}`} />
+                      <p className="mt-2 text-sm text-white/40">Drop your image here or click below</p>
+                    </>
+                  )}
+                  <input
+                    type="file"
+                    accept="image/*"
+                    onChange={handleFileSelect}
+                    className="absolute inset-0 cursor-pointer opacity-0"
+                  />
+                </div>
+                <input
+                  placeholder="Or paste image URL here"
+                  className="mt-2 w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 outline-none focus:border-[#d3ad57] text-xs"
+                  value={currentCar.image}
+                  onChange={(e) => setCurrentCar({ ...currentCar, image: e.target.value })}
+                />
+              </div>
+
+              <div className="space-y-2">
+                <label className="text-sm font-medium text-white/60">Description</label>
+                <textarea
+                  rows={4}
+                  className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 outline-none focus:border-[#d3ad57]"
+                  value={currentCar.description}
+                  onChange={(e) => setCurrentCar({ ...currentCar, description: e.target.value })}
+                />
+              </div>
+
+              <div className="flex gap-4 pt-4">
+                <button
+                  type="button"
+                  onClick={() => setIsEditing(false)}
+                  className="flex-1 rounded-full bg-white/5 py-4 font-bold transition hover:bg-white/10"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="flex-1 rounded-full bg-[#d3ad57] py-4 font-bold transition hover:bg-[#c49b46]"
+                >
+                  Save Changes
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default AdminPage;

@@ -1,4 +1,4 @@
-import React, { useState, useCallback } from "react";
+import React, { useState, useCallback, useEffect } from "react";
 import { useFleet } from "@/hooks/use-fleet";
 import { type Car } from "@/data/cars";
 import { Edit2, Plus, Trash2, X, Image as ImageIcon, Upload, GripVertical, Star } from "lucide-react";

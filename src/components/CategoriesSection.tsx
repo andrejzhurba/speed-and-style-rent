@@ -1,9 +1,10 @@
 import { useTranslation } from "react-i18next";
-import sportsImg from "@/assets/Categories/sports.jpg";
-import convertibleImg from "@/assets/Categories/convertible.jpg";
-import luxuryImg from "@/assets/Categories/luxury.jpg";
-import suvImg from "@/assets/Categories/suv.jpg";
-import electricImg from "@/assets/Categories/electric.jpg";
+import sportsImg from "@/assets/cat-sports.jpg";
+import convertibleImg from "@/assets/cat-convertible.jpg";
+import luxuryImg from "@/assets/cat-luxury.jpg";
+import suvImg from "@/assets/cat-suv.jpg";
+// Falling back to luxury image for electric as cat-electric.jpg was not found in listing
+import electricImg from "@/assets/cat-luxury.jpg";
 
 const categories = [
   { 
@@ -65,7 +66,7 @@ const CategoriesSection = () => {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60 transition duration-500 group-hover:opacity-80" />
                 <div className="absolute inset-x-0 bottom-0 p-6 text-center">
                   <p className="text-[10px] font-bold uppercase tracking-wider text-[#d3ad57]">
-                    {cat.subLabelKey.replace("Dubai", "Kyiv")}
+                    {cat.subLabelKey}
                   </p>
                   <h3 className="mt-2 text-xl font-bold text-white uppercase">{t(cat.labelKey)}</h3>
                 </div>

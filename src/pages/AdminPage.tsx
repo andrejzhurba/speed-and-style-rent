@@ -3,8 +3,10 @@ import { useFleet } from "@/hooks/use-fleet";
 import { type Car } from "@/data/cars";
 import { Edit2, Plus, Trash2, X, Check, Image as ImageIcon, Upload, Info, GripVertical, Star } from "lucide-react";
 import { toast } from "sonner";
+import { useTranslation } from "react-i18next";
 
 const AdminPage = () => {
+  const { t } = useTranslation();
   const { cars, addCar, updateCar, deleteCar, reorderCars } = useFleet();
   const [isEditing, setIsEditing] = useState(false);
   const [currentCar, setCurrentCar] = useState<Partial<Car> | null>(null);
@@ -17,9 +19,9 @@ const AdminPage = () => {
     e.preventDefault();
     if (password === "admin") {
       setIsLoggedIn(true);
-      toast.success("Logged in successfully");
+      toast.success(t("admin.login_success"));
     } else {
-      toast.error("Incorrect password");
+      toast.error(t("admin.login_error"));
     }
   };
 
@@ -51,25 +53,25 @@ const AdminPage = () => {
   };
 
   const handleDelete = (id: string) => {
-    if (window.confirm("Are you sure you want to delete this car?")) {
+    if (window.confirm(t("admin.delete_confirm"))) {
       deleteCar(id);
-      toast.success("Car deleted");
+      toast.success(t("admin.delete_success"));
     }
   };
 
   const handleSave = (e: React.FormEvent) => {
     e.preventDefault();
     if (!currentCar || !currentCar.name || !currentCar.brand) {
-      toast.error("Please fill in required fields");
+      toast.error(t("admin.required_fields"));
       return;
     }
 
     if (cars.find((c) => c.id === currentCar.id)) {
       updateCar(currentCar as Car);
-      toast.success("Car updated");
+      toast.success(t("admin.update_success"));
     } else {
       addCar(currentCar as Car);
-      toast.success("Car added");
+      toast.success(t("admin.add_success"));
     }
     setIsEditing(false);
     setCurrentCar(null);
@@ -107,7 +109,7 @@ const AdminPage = () => {
       reader.onload = (event) => {
         if (event.target?.result) {
           setCurrentCar(prev => ({ ...prev, image: event.target?.result as string }));
-          toast.success("Image uploaded!");
+          toast.success(t("admin.image_success"));
         }
       };
       reader.readAsDataURL(file);
@@ -118,17 +120,17 @@ const AdminPage = () => {
     return (
       <div className="flex min-h-screen items-center justify-center bg-[#050505] p-4 text-white">
         <div className="w-full max-w-md rounded-[24px] border border-white/10 bg-[#111] p-8">
-          <h1 className="mb-6 text-center text-2xl font-bold">Admin Login</h1>
+          <h1 className="mb-6 text-center text-2xl font-bold">{t("admin.login_title")}</h1>
           <form onSubmit={handleLogin} className="space-y-4">
             <input
               type="password"
-              placeholder="Enter password (hint: admin)"
+              placeholder={t("admin.password_placeholder")}
               className="w-full rounded-full border border-white/10 bg-white/5 px-6 py-4 outline-none focus:border-[#d3ad57]"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
             />
             <button className="w-full rounded-full bg-[#d3ad57] py-4 font-bold transition hover:bg-[#c49b46]">
-              Login
+              {t("admin.login_button")}
             </button>
           </form>
         </div>
@@ -141,15 +143,15 @@ const AdminPage = () => {
       <div className="mx-auto max-w-7xl">
         <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-center">
           <div>
-            <h1 className="text-3xl font-bold">Fleet Management</h1>
-            <p className="text-white/60">Drag handles to reorder cards</p>
+            <h1 className="text-3xl font-bold">{t("admin.fleet_management")}</h1>
+            <p className="text-white/60">{t("admin.reorder_hint")}</p>
           </div>
           <button
             onClick={handleAddNew}
             className="flex items-center justify-center gap-2 rounded-full bg-[#d3ad57] px-6 py-3 font-bold transition hover:bg-[#c49b46]"
           >
             <Plus className="h-5 w-5" />
-            Add New Car
+            {t("admin.add_new")}
           </button>
         </div>
 
@@ -211,7 +213,7 @@ const AdminPage = () => {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
           <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-[32px] border border-white/10 bg-[#111] p-8 shadow-2xl">
             <div className="mb-6 flex items-center justify-between">
-              <h2 className="text-2xl font-bold">{cars.find(c => c.id === currentCar.id) ? 'Edit Car' : 'Add New Car'}</h2>
+              <h2 className="text-2xl font-bold">{cars.find(c => c.id === currentCar.id) ? t("admin.edit_car") : t("admin.add_new")}</h2>
               <button onClick={() => setIsEditing(false)} className="rounded-full bg-white/5 p-2 hover:bg-white/10">
                 <X className="h-6 w-6" />
               </button>
@@ -220,7 +222,7 @@ const AdminPage = () => {
             <form onSubmit={handleSave} className="space-y-6">
               <div className="grid gap-6 md:grid-cols-2">
                 <div className="space-y-2">
-                  <label className="text-sm font-medium text-white/60">Car Name</label>
+                  <label className="text-sm font-medium text-white/60">{t("admin.car_name")}</label>
                   <input
                     required
                     className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 outline-none focus:border-[#d3ad57]"
@@ -229,7 +231,7 @@ const AdminPage = () => {
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-sm font-medium text-white/60">Brand</label>
+                  <label className="text-sm font-medium text-white/60">{t("admin.brand")}</label>
                   <input
                     required
                     className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 outline-none focus:border-[#d3ad57]"
@@ -238,7 +240,7 @@ const AdminPage = () => {
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-sm font-medium text-white/60">Price (USD/Day)</label>
+                  <label className="text-sm font-medium text-white/60">{t("admin.price_usd")}</label>
                   <input
                     required
                     type="number"
@@ -248,7 +250,7 @@ const AdminPage = () => {
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-sm font-medium text-white/60">Price (UAH/Day)</label>
+                  <label className="text-sm font-medium text-white/60">{t("admin.price_uah")}</label>
                   <input
                     required
                     type="number"
@@ -258,42 +260,42 @@ const AdminPage = () => {
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-sm font-medium text-white/60">Category</label>
+                  <label className="text-sm font-medium text-white/60">{t("admin.category")}</label>
                   <select
                     className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 outline-none focus:border-[#d3ad57] [&>option]:bg-[#111]"
                     value={currentCar.category}
                     onChange={(e) => setCurrentCar({ ...currentCar, category: e.target.value as any })}
                   >
-                    <option value="sports">Sports</option>
-                    <option value="luxury">Luxury</option>
-                    <option value="suv">SUV</option>
-                    <option value="convertible">Convertible</option>
+                    <option value="sports">{t("categories.sports")}</option>
+                    <option value="luxury">{t("categories.luxury")}</option>
+                    <option value="suv">{t("categories.suv")}</option>
+                    <option value="convertible">{t("categories.convertible")}</option>
                   </select>
                 </div>
                 <div className="space-y-2">
-                  <label className="text-sm font-medium text-white/60">Fuel Type</label>
+                  <label className="text-sm font-medium text-white/60">{t("admin.fuel_type")}</label>
                   <select
                     className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 outline-none focus:border-[#d3ad57] [&>option]:bg-[#111]"
                     value={currentCar.fuel}
                     onChange={(e) => setCurrentCar({ ...currentCar, fuel: e.target.value as any })}
                   >
-                    <option value="Petrol">Petrol</option>
-                    <option value="Hybrid">Hybrid</option>
+                    <option value="Petrol">{t("admin.petrol")}</option>
+                    <option value="Hybrid">{t("admin.hybrid")}</option>
                   </select>
                 </div>
                 <div className="space-y-2">
-                  <label className="text-sm font-medium text-white/60">Transmission</label>
+                  <label className="text-sm font-medium text-white/60">{t("admin.transmission")}</label>
                   <select
                     className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 outline-none focus:border-[#d3ad57] [&>option]:bg-[#111]"
                     value={currentCar.transmission}
                     onChange={(e) => setCurrentCar({ ...currentCar, transmission: e.target.value as any })}
                   >
-                    <option value="Automatic">Automatic</option>
-                    <option value="Manual">Manual</option>
+                    <option value="Automatic">{t("admin.automatic")}</option>
+                    <option value="Manual">{t("admin.manual")}</option>
                   </select>
                 </div>
                 <div className="space-y-2">
-                  <label className="text-sm font-medium text-white/60">Seats</label>
+                  <label className="text-sm font-medium text-white/60">{t("admin.seats")}</label>
                   <input
                     required
                     type="number"
@@ -315,13 +317,13 @@ const AdminPage = () => {
                   <Star className={`h-5 w-5 ${currentCar.isFeatured ? "fill-current" : ""}`} />
                 </button>
                 <div>
-                  <p className="text-sm font-bold">Show in "Rent Lamborghini In Kyiv" section</p>
-                  <p className="text-xs text-white/40">This car will appear in the main carousel on the home page.</p>
+                  <p className="text-sm font-bold">{t("admin.featured_section")}</p>
+                  <p className="text-xs text-white/40">{t("admin.featured_hint")}</p>
                 </div>
               </div>
 
               <div className="space-y-2">
-                <label className="text-sm font-medium text-white/60">Image (Drag & Drop or Enter URL)</label>
+                <label className="text-sm font-medium text-white/60">{t("admin.image_label")}</label>
                 <div 
                   onDragOver={(e) => { e.preventDefault(); setIsDraggingFile(true); }}
                   onDragLeave={() => setIsDraggingFile(false)}
@@ -335,7 +337,7 @@ const AdminPage = () => {
                   ) : (
                     <>
                       <Upload className="h-10 w-10 text-white/20" />
-                      <p className="mt-2 text-sm text-white/40">Drop your image here</p>
+                      <p className="mt-2 text-sm text-white/40">{t("admin.image_hint")}</p>
                     </>
                   )}
                   <input type="file" accept="image/*" onChange={(e) => {
@@ -350,7 +352,7 @@ const AdminPage = () => {
               </div>
 
               <div className="space-y-2">
-                <label className="text-sm font-medium text-white/60">Description</label>
+                <label className="text-sm font-medium text-white/60">{t("admin.description")}</label>
                 <textarea
                   rows={4}
                   className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 outline-none focus:border-[#d3ad57]"
@@ -360,8 +362,8 @@ const AdminPage = () => {
               </div>
 
               <div className="flex gap-4 pt-4">
-                <button type="button" onClick={() => setIsEditing(false)} className="flex-1 rounded-full bg-white/5 py-4 font-bold">Cancel</button>
-                <button type="submit" className="flex-1 rounded-full bg-[#d3ad57] py-4 font-bold">Save Changes</button>
+                <button type="button" onClick={() => setIsEditing(false)} className="flex-1 rounded-full bg-white/5 py-4 font-bold">{t("admin.cancel")}</button>
+                <button type="submit" className="flex-1 rounded-full bg-[#d3ad57] py-4 font-bold">{t("admin.save_changes")}</button>
               </div>
             </form>
           </div>

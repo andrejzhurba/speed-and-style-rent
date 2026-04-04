@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Phone, MessageCircle } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { type Car } from "@/data/cars";
 import seatsIcon from "@/assets/Seats.png";
 import petrolIcon from "@/assets/Petrol.png";
@@ -11,6 +12,7 @@ interface CarCardProps {
 }
 
 const CarCard = ({ car }: CarCardProps) => {
+  const { t } = useTranslation();
   const [currency, setCurrency] = useState<"USD" | "UAH">("USD");
 
   return (
@@ -45,15 +47,15 @@ const CarCard = ({ car }: CarCardProps) => {
           <div className="mt-6 flex items-center justify-between">
             <div className="flex items-center gap-2">
               <img src={seatsIcon} alt="Seats" className="h-4 w-4 object-contain" />
-              <span className="text-[13px] font-normal text-[#3b3b3b]">{car.seats} Seats</span>
+              <span className="text-[13px] font-normal text-[#3b3b3b]">{car.seats} {t("car.seats")}</span>
             </div>
             <div className="flex items-center gap-2">
               <img src={petrolIcon} alt="Fuel" className="h-4 w-4 object-contain" />
-              <span className="text-[13px] font-normal text-[#3b3b3b]">{car.fuel}</span>
+              <span className="text-[13px] font-normal text-[#3b3b3b]">{car.fuel === "Petrol" ? t("admin.petrol") : t("admin.hybrid")}</span>
             </div>
             <div className="flex items-center gap-2">
               <img src={automaticIcon} alt="Transmission" className="h-4 w-4 object-contain" />
-              <span className="text-[13px] font-normal text-[#3b3b3b]">{car.transmission}</span>
+              <span className="text-[13px] font-normal text-[#3b3b3b]">{car.transmission === "Automatic" ? t("admin.automatic") : t("admin.manual")}</span>
             </div>
           </div>
 
@@ -63,9 +65,9 @@ const CarCard = ({ car }: CarCardProps) => {
                 <span className="text-2xl font-bold leading-none">
                   {currency === "USD" ? `${car.priceUSD} $` : `${car.priceUAH} грн`}
                 </span>
-                <span className="text-[11px] font-medium text-[#7a7a7a]">Per Day</span>
+                <span className="text-[11px] font-medium text-[#7a7a7a]">{t("car.per_day")}</span>
               </div>
-              {!car.deposit && <p className="mt-1 text-[11px] font-medium text-[#7a7a7a]">No Deposit Required</p>}
+              {!car.deposit && <p className="mt-1 text-[11px] font-medium text-[#7a7a7a]">{t("car.no_deposit")}</p>}
             </div>
             <div className="relative group/currency">
               <button className="flex items-center gap-1 rounded-md border border-[#e6e6e6] px-3 py-1.5 text-[11px] font-bold text-[#b3b2b2] transition hover:bg-[#fafafa]">
@@ -96,7 +98,7 @@ const CarCard = ({ car }: CarCardProps) => {
           className="flex items-center justify-center gap-2 bg-[#d0ad65] py-4 text-[14px] font-bold text-white transition hover:bg-[#c49b46]"
         >
           <Phone className="h-4 w-4" />
-          Call
+          {t("nav.call_now")}
         </a>
         <a
           href={`https://api.whatsapp.com/send?phone=380000000000&text=${encodeURIComponent(`Hi, I'd like to rent the ${car.name}.`)}`}
@@ -105,7 +107,7 @@ const CarCard = ({ car }: CarCardProps) => {
           className="flex items-center justify-center gap-2 bg-[#25D366] py-4 text-[14px] font-bold text-white transition hover:bg-[#20ba5a]"
         >
           <MessageCircle className="h-4 w-4" />
-          WhatsApp
+          {t("car.whatsapp")}
         </a>
       </div>
     </div>

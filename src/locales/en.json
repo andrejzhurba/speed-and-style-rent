@@ -3,9 +3,14 @@
     "nav": {
       "home": "Home",
       "fleet": "Fleet",
+      "brands": "Brands",
+      "services": "Services",
+      "blog": "Blog",
+      "faqs": "FAQs",
       "about": "About",
       "contact": "Contact",
-      "book_now": "Book Now"
+      "book_now": "Book Now",
+      "call_now": "Call Now"
     },
     "hero": {
       "title": "Luxury Car Rental in Kyiv",
@@ -55,19 +60,104 @@
       "day": "Day",
       "no_deposit": "No Deposit",
       "whatsapp": "WhatsApp",
-      "details": "Details"
+      "details": "Details",
+      "per_day": "Per Day"
     },
     "footer": {
-      "description": "Experience the pinnacle of luxury and performance with Kyiv's most exclusive car rental service. We deliver excellence to your doorstep.",
+      "description": "Experience the pinnacle of luxury and performance with the most exclusive car rental service in Kyiv. We deliver excellence to your doorstep.",
       "quick_links": "Quick Links",
       "categories": "Categories",
-      "contact_info": "Contact Info",
+      "contact_info": "Contact Information",
       "phone": "Phone",
       "email": "Email",
       "address": "Address",
+      "address_line1": "Ukraine, Kyiv",
+      "address_line2": "Stolychne Hwy, 103",
+      "address_line3": "Atmosfera Mall",
       "rights": "All rights reserved.",
-      "terms": "Terms of Service",
-      "privacy": "Privacy Policy"
+      "terms": "Terms & Conditions",
+      "privacy": "Privacy Policy",
+      "links": {
+        "ferrari": "Ferrari Hire",
+        "monthly": "Monthly Rental",
+        "no_deposit": "Car Without a Deposit",
+        "suv": "SUV Car Rental",
+        "airport": "Airport Transfer",
+        "pay_later": "Drive Now, Pay Later",
+        "about": "About Us",
+        "contact": "Contact Us"
+      }
+    },
+    "about": {
+      "title": "About Us",
+      "heading_main": "Premium luxury car",
+      "heading_sub": "rental in Kyiv",
+      "description1": "Speed & Style is built for clients who want more than just a car. We focus on fast response, premium presentation, straightforward booking, and a fleet chosen for status, comfort, and driving experience.",
+      "description2": "Whether you need an executive sedan, a supercar for an event, or an SUV for family travel, our team helps you rent with confidence and get the vehicle delivered where you need it in Kyiv.",
+      "why_choose_us": "Why clients choose us",
+      "stats": {
+        "cars": "Cars delivered",
+        "clients": "Happy clients",
+        "fleet": "Premium fleet",
+        "support": "Support"
+      },
+      "mission_title": "Our mission",
+      "mission_heading": "Make luxury rental feel",
+      "mission_sub": "easy, fast and reliable",
+      "mission_description": "We aim to deliver a premium rental experience without friction: clear communication, trusted support, flexible booking, and cars that look as strong on arrival as they do in the photos."
+    },
+    "contact": {
+      "title": "Contact Us",
+      "heading_main": "Book your car",
+      "heading_sub": "with our team",
+      "description": "Ready to reserve a luxury car in Kyiv? Contact us any time — we will help with availability, pricing, documents, and delivery details.",
+      "whatsapp": "Chat on WhatsApp",
+      "send_request": "Send a request",
+      "form": {
+        "name": "Your name *",
+        "email": "Your email *",
+        "phone": "Phone number",
+        "message": "Tell us what car you want, dates, and location *",
+        "submit": "Send message",
+        "required_error": "Please fill in all required fields",
+        "success": "Message sent! We'll get back to you shortly."
+      }
+    },
+    "admin": {
+      "login_title": "Admin Login",
+      "password_placeholder": "Enter password",
+      "login_button": "Login",
+      "login_success": "Logged in successfully",
+      "login_error": "Incorrect password",
+      "fleet_management": "Fleet Management",
+      "reorder_hint": "Drag handles to reorder cards",
+      "add_new": "Add New Car",
+      "edit_car": "Edit Car",
+      "cancel": "Cancel",
+      "save_changes": "Save Changes",
+      "car_name": "Car Name",
+      "brand": "Brand",
+      "price_usd": "Price (USD/Day)",
+      "price_uah": "Price (UAH/Day)",
+      "category": "Category",
+      "fuel_type": "Fuel Type",
+      "transmission": "Transmission",
+      "seats": "Seats",
+      "featured_section": "Show in \"Rent Lamborghini In Kyiv\" section",
+      "featured_hint": "This car will appear in the main carousel on the home page.",
+      "image_label": "Image (Drag & Drop or Enter URL)",
+      "image_hint": "Drop your image here",
+      "image_success": "Image uploaded!",
+      "description": "Description",
+      "delete_confirm": "Are you sure you want to delete this car?",
+      "delete_success": "Car deleted",
+      "update_success": "Car updated",
+      "add_success": "Car added",
+      "required_fields": "Please fill in required fields",
+      "petrol": "Petrol",
+      "hybrid": "Hybrid",
+      "automatic": "Automatic",
+      "manual": "Manual"
     }
   }
 }

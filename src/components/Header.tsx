@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Facebook, Globe, Instagram, Menu, Phone, X } from "lucide-react";
+import { Facebook, Instagram, Menu, Phone, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 const Header = () => {
@@ -16,15 +16,15 @@ const Header = () => {
 
   const leftLinks = [
     { href: "/", label: t("nav.home") },
-    { href: "/fleet", label: t("nav.fleet"), disabled: true },
-    { href: "/fleet", label: "Brands", disabled: true },
+    { href: "/fleet", label: t("nav.fleet") },
+    { href: "/fleet", label: t("nav.brands") },
   ];
 
   const rightLinks = [
-    { href: "/about", label: "Services", disabled: true },
-    { href: "/about", label: "Blog", disabled: true },
-    { href: "/contact", label: "FAQs", disabled: true },
-    { href: "/contact", label: t("nav.contact"), disabled: true },
+    { href: "/about", label: t("nav.services") },
+    { href: "/about", label: t("nav.blog") },
+    { href: "/contact", label: t("nav.faqs") },
+    { href: "/contact", label: t("nav.contact") },
   ];
 
   useEffect(() => {
@@ -53,7 +53,7 @@ const Header = () => {
                 onClick={toggleLanguage}
                 className="flex h-7 w-12 items-center justify-center rounded-full border border-[#d3ad57]/50 text-[10px] font-bold uppercase text-[#d3ad57] transition hover:bg-[#d3ad57] hover:text-black"
               >
-                {i18n.language === "en" ? "UK" : "EN"}
+                {i18n.language === "en" ? "UA" : "EN"}
               </button>
               <a href="tel:+380000000000" className="flex h-7 w-7 items-center justify-center rounded-full border border-[#d3ad57]/50 text-[#d3ad57] transition hover:bg-[#d3ad57] hover:text-black">
                 <Phone className="h-3.5 w-3.5" />
@@ -62,24 +62,15 @@ const Header = () => {
 
             <nav className="flex items-center gap-7">
               {leftLinks.map((link) => (
-                link.disabled ? (
-                  <span
-                    key={link.label}
-                    className="text-[12px] font-semibold text-white/30 cursor-not-allowed"
-                  >
-                    {link.label}
-                  </span>
-                ) : (
-                  <Link
-                    key={link.label}
-                    to={link.href}
-                    className={`text-[12px] font-semibold ${
-                      location.pathname === link.href ? "text-[#d3ad57]" : "text-white"
-                    } transition hover:text-[#d3ad57]`}
-                  >
-                    {link.label}
-                  </Link>
-                )
+                <Link
+                  key={link.label}
+                  to={link.href}
+                  className={`text-[12px] font-semibold ${
+                    location.pathname === link.href ? "text-[#d3ad57]" : "text-white"
+                  } transition hover:text-[#d3ad57]`}
+                >
+                  {link.label}
+                </Link>
               ))}
             </nav>
           </div>
@@ -93,29 +84,22 @@ const Header = () => {
           <div className="flex items-center gap-7">
             <nav className="flex items-center gap-7">
               {rightLinks.map((link) => (
-                link.disabled ? (
-                  <span
-                    key={link.label}
-                    className="text-[12px] font-semibold text-white/30 cursor-not-allowed"
-                  >
-                    {link.label}
-                  </span>
-                ) : (
-                  <Link
-                    key={link.label}
-                    to={link.href}
-                    className="text-[12px] font-semibold text-white transition hover:text-[#d3ad57]"
-                  >
-                    {link.label}
-                  </Link>
-                )
+                <Link
+                  key={link.label}
+                  to={link.href}
+                  className={`text-[12px] font-semibold ${
+                    location.pathname === link.href ? "text-[#d3ad57]" : "text-white"
+                  } transition hover:text-[#d3ad57]`}
+                >
+                  {link.label}
+                </Link>
               ))}
             </nav>
             <a
               href="tel:+380000000000"
               className="rounded-full bg-[#d3ad57] px-6 py-3 text-[12px] font-bold text-white transition hover:bg-[#e3bf70]"
             >
-              Call Now
+              {t("nav.call_now")}
             </a>
           </div>
         </div>
@@ -124,31 +108,35 @@ const Header = () => {
           <Link to="/" className="rounded-[10px] border border-white/25 px-3 py-2 text-lg font-extrabold tracking-[0.35em] text-white">
             FIRST
           </Link>
-          <button onClick={() => setIsOpen(!isOpen)} className="text-white" aria-label="Toggle menu">
-            {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-          </button>
+          <div className="flex items-center gap-4">
+            <button
+              onClick={toggleLanguage}
+              className="flex h-7 w-12 items-center justify-center rounded-full border border-white/25 text-[10px] font-bold uppercase text-white transition hover:bg-white hover:text-black"
+            >
+              {i18n.language === "en" ? "UA" : "EN"}
+            </button>
+            <button onClick={() => setIsOpen(!isOpen)} className="text-white" aria-label="Toggle menu">
+              {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            </button>
+          </div>
         </div>
 
         {isOpen && (
           <div className="mt-4 rounded-[24px] border border-white/10 bg-[#2d2b2a]/95 p-6 xl:hidden">
             <nav className="flex flex-col gap-4">
               {[...leftLinks, ...rightLinks].map((link) => (
-                link.disabled ? (
-                  <span
-                    key={link.label}
-                    className="text-sm text-white/30 cursor-not-allowed"
-                  >
-                    {link.label}
-                  </span>
-                ) : (
-                  <Link key={link.label} to={link.href} onClick={() => setIsOpen(false)} className="text-sm text-white">
-                    {link.label}
-                  </Link>
-                )
+                <Link 
+                  key={link.label} 
+                  to={link.href} 
+                  onClick={() => setIsOpen(false)} 
+                  className={`text-sm ${location.pathname === link.href ? "text-[#d3ad57]" : "text-white"}`}
+                >
+                  {link.label}
+                </Link>
               ))}
             </nav>
             <a href="tel:+380000000000" className="mt-5 inline-flex rounded-full bg-[#d3ad57] px-5 py-3 text-sm font-bold text-white">
-              Call Now
+              {t("nav.call_now")}
             </a>
           </div>
         )}

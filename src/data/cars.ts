@@ -23,6 +23,8 @@ export interface Car {
   deposit: boolean;
   description: string;
   isFeatured?: boolean;
+  isLuxurySection?: boolean;
+  isSuvSection?: boolean;
   specs: { label: string; value: string }[];
 }
 

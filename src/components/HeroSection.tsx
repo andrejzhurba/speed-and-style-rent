@@ -15,7 +15,7 @@ const HeroSection = () => {
         <div className="absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-[#050505] to-transparent" />
       </div>
 
-      <div className="relative container mx-auto px-4 pb-20 md:px-6 xl:px-10 xl:pb-24">
+      <div className="relative w-full max-w-[1400px] px-4 pb-20 md:px-6 xl:ml-0 xl:mr-auto xl:px-10 xl:pb-24">
         <div className="min-h-[72vh] pt-20 xl:pt-24">
           <div className="max-w-4xl">
             <h1 className="text-4xl font-bold tracking-[-0.04em] text-white md:text-6xl xl:text-[64px]">

@@ -1,8 +1,7 @@
 import { Calendar } from "lucide-react";
 import { useTranslation } from "react-i18next";
-
-const heroVideo = "/hero-video.mp4";
-const heroFallback = "https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=2000&auto=format&fit=crop";
+import heroFallback from "@/assets/photo_2026-04-03_22-18-01.jpg";
+import heroVideo from "@/assets/CarPresentation.mp4";
 
 const HeroSection = () => {
   const { t } = useTranslation();
@@ -42,7 +41,7 @@ const HeroSection = () => {
               ))}
             </div>
 
-            <div className="mt-8 flex flex-col items-start justify-start gap-4 sm:flex-row">
+            <div className="mt-8 flex flex-col items-center justify-start gap-4 sm:flex-row">
               <button className="rounded-full bg-[#d3ad57] px-8 py-4 text-sm font-bold text-white transition hover:bg-[#e3bf70]">
                 {t("hero.cta.rent")}
               </button>

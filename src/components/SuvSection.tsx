@@ -1,4 +1,4 @@
-import { useFleet } from "@/hooks/use-fleet";
+import { useData } from "@/hooks/use-data";
 import CarCard from "./CarCard";
 import { useTranslation } from "react-i18next";
 import {
@@ -11,12 +11,8 @@ import {
 
 const SuvSection = () => {
   const { t } = useTranslation();
-  const { cars } = useFleet();
-  const suvCars = cars.filter((car) => car.isSuvSection);
-  
-  const displayCars = suvCars.length > 0 
-    ? suvCars 
-    : cars.filter(car => car.category === "suv");
+  const { cars } = useData();
+  const displayCars = cars.filter((car) => car.is_suv);
 
   if (displayCars.length === 0) return null;
 
@@ -35,10 +31,7 @@ const SuvSection = () => {
 
           <div className="mt-16 px-2 md:px-4 lg:px-6">
             <Carousel
-              opts={{
-                align: "start",
-                loop: true,
-              }}
+              opts={{ align: "start", loop: true }}
               className="w-full"
             >
               <CarouselContent className="-ml-4">

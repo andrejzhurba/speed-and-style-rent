@@ -8,9 +8,10 @@ export const useData = () => {
   const refreshCars = async () => {
     try {
       const data = await dataService.fetchCars();
+      console.log("Данные из Supabase (все машины):", data);
       setCars(data || []);
     } catch (e) {
-      console.error("Error fetching cars:", e);
+      console.error("Ошибка загрузки из БД:", e);
     } finally {
       setLoading(false);
     }

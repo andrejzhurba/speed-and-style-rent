@@ -2,41 +2,44 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Phone, MessageCircle, Users, Fuel, Settings } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { type Car } from "@/data/cars";
 
 interface CarCardProps {
-  car: Car;
+  car: any;
 }
 
 const CarCard = ({ car }: CarCardProps) => {
   const { t } = useTranslation();
   const [currency, setCurrency] = useState<"USD" | "UAH">("USD");
 
+  // Отладка: смотрим, что приходит в карточку
+  console.log("Car card data:", car);
+
   return (
     <div 
-      className="group flex h-100 flex-col justify-between overflow-hidden bg-white transition-all duration-350 ease-in-out"
+      className="group flex flex-col justify-between overflow-hidden bg-white transition-all duration-350 ease-in-out"
       style={{
         borderRadius: '22px',
         border: '1px solid #e6e6e6',
         boxShadow: '0px 0px 9px -2px rgba(0,0,0,.5)',
-        height: '100%',
-        minHeight: '520px'
+        width: '386.38px',
+        height: '600px'
       }}
     >
       <div className="flex flex-col">
         <Link to={`/car/${car.id}`} className="block p-4 pb-0">
           <div className="overflow-hidden rounded-[11px]">
             <img
-              src={car.image}
+              src={car.image_url || car.image || 'https://images.unsplash.com/photo-1503376780353-7e6692767b70'}
               alt={car.name}
               loading="lazy"
-              className="h-[200px] w-full object-cover transition duration-700 group-hover:scale-105 md:h-[220px]"
+              style={{ width: '363.38px', height: '242.91px' }}
+              className="object-cover transition duration-700 group-hover:scale-105"
             />
           </div>
         </Link>
 
         <div className="px-5 pb-4 pt-5 text-[#333]">
-          <h3 className="text-[20px] font-bold tracking-tight md:text-[22px]">{car.name}</h3>
+          <h3 className="text-[22px] font-bold tracking-tight">{car.name}</h3>
           <p className="mt-3 line-clamp-2 text-[13px] leading-relaxed text-[#7a7a7a]">
             {car.description}
           </p>
@@ -48,11 +51,11 @@ const CarCard = ({ car }: CarCardProps) => {
             </div>
             <div className="flex items-center gap-2">
               <Fuel className="h-4 w-4 text-[#d0ad65]" />
-              <span className="text-[13px] font-normal text-[#3b3b3b]">{car.fuel === "Petrol" ? t("admin.petrol") : t("admin.hybrid")}</span>
+              <span className="text-[13px] font-normal text-[#3b3b3b]">{car.fuel}</span>
             </div>
             <div className="flex items-center gap-2">
               <Settings className="h-4 w-4 text-[#d0ad65]" />
-              <span className="text-[13px] font-normal text-[#3b3b3b]">{car.transmission === "Automatic" ? t("admin.automatic") : t("admin.manual")}</span>
+              <span className="text-[13px] font-normal text-[#3b3b3b]">{car.transmission}</span>
             </div>
           </div>
 
@@ -60,31 +63,17 @@ const CarCard = ({ car }: CarCardProps) => {
             <div>
               <div className="flex items-baseline gap-1 text-[#d0ad65]">
                 <span className="text-2xl font-bold leading-none">
-                  {currency === "USD" ? `${car.priceUSD} $` : `${car.priceUAH} грн`}
+                  {currency === "USD" ? `${car.price_usd || car.price || 0} $` : `${car.price_uah || 0} грн`}
                 </span>
                 <span className="text-[11px] font-medium text-[#7a7a7a]">{t("car.per_day")}</span>
               </div>
-              {!car.deposit && <p className="mt-1 text-[11px] font-medium text-[#7a7a7a]">{t("car.no_deposit")}</p>}
             </div>
-            <div className="relative group/currency">
-              <button className="flex items-center gap-1 rounded-md border border-[#e6e6e6] px-3 py-1.5 text-[11px] font-bold text-[#b3b2b2] transition hover:bg-[#fafafa]">
-                {currency} ▾
-              </button>
-              <div className="absolute bottom-full right-0 mb-1 hidden w-20 flex-col rounded-md border border-[#e6e6e6] bg-white shadow-lg group-hover/currency:flex">
-                <button 
-                  onClick={() => setCurrency("USD")}
-                  className="px-4 py-2 text-[11px] font-bold text-[#b3b2b2] hover:bg-[#fafafa] hover:text-[#d0ad65]"
-                >
-                  USD
-                </button>
-                <button 
-                  onClick={() => setCurrency("UAH")}
-                  className="px-4 py-2 text-[11px] font-bold text-[#b3b2b2] hover:bg-[#fafafa] hover:text-[#d0ad65]"
-                >
-                  UAH
-                </button>
-              </div>
-            </div>
+            <button 
+              onClick={() => setCurrency(currency === "USD" ? "UAH" : "USD")}
+              className="rounded-md border border-[#e6e6e6] px-3 py-1.5 text-[11px] font-bold text-[#b3b2b2] transition hover:bg-[#fafafa]"
+            >
+              {currency} ▾
+            </button>
           </div>
         </div>
       </div>
@@ -98,7 +87,7 @@ const CarCard = ({ car }: CarCardProps) => {
           {t("nav.call_now")}
         </a>
         <a
-          href={`https://api.whatsapp.com/send?phone=380000000000&text=${encodeURIComponent(`Hi, I'd like to rent the ${car.name}.`)}`}
+          href={`https://api.whatsapp.com/send?phone=380000000000&text=Hi, I'd like to rent the ${car.name}.`}
           target="_blank"
           rel="noopener noreferrer"
           className="flex items-center justify-center gap-2 bg-[#25D366] py-4 text-[14px] font-bold text-white transition hover:bg-[#20ba5a]"

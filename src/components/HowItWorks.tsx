@@ -11,11 +11,15 @@ import icon5 from "@/assets/Значки автомобилей/imgi_16_0d229f24
 import icon6 from "@/assets/Значки автомобилей/imgi_17_0d229f24-af55-4854-a9aa-8558be6bf034-12-1.webp";
 import icon7 from "@/assets/Значки автомобилей/imgi_2_0d229f24-af55-4854-a9aa-8558be6bf034-4-1.webp";
 import icon8 from "@/assets/Значки автомобилей/imgi_3_0d229f24-af55-4854-a9aa-8558be6bf034-13-1.webp";
-import icon9 from "@/assets/Значки автомобилей/imgi_6_0d229f24-af55-4854-a9aa-8558be6bf034-20-e1773313235695.webp";
-import icon10 from "@/assets/Значки автомобилей/imgi_8_0d229f24-af55-4854-a9aa-8558be6bf034-11-1.webp";
-import icon11 from "@/assets/Значки автомобилей/imgi_9_0d229f24-af55-4854-a9aa-8558be6bf034-19.webp";
+import icon9 from "@/assets/Значки автомобилей/imgi_35_Porshe-Logo.webp";
+import icon10 from "@/assets/Значки автомобилей/imgi_36_Rang-Rover-Logo-.webp";
+import icon11 from "@/assets/Значки автомобилей/imgi_37_0d229f24-af55-4854-a9aa-8558be6bf034-15-1.webp";
+import icon12 from "@/assets/Значки автомобилей/imgi_38_Bmw-logo.webp";
+import icon13 from "@/assets/Значки автомобилей/imgi_40_0d229f24-af55-4854-a9aa-8558be6bf034-5-1.webp";
+import icon14 from "@/assets/Значки автомобилей/imgi_8_0d229f24-af55-4854-a9aa-8558be6bf034-11-1.webp";
+import icon15 from "@/assets/Значки автомобилей/imgi_9_0d229f24-af55-4854-a9aa-8558be6bf034-19.webp";
 
-const brandIcons = [icon1, icon2, icon3, icon4, icon5, icon6, icon7, icon8, icon9, icon10, icon11];
+const brandIcons = [icon1, icon2, icon3, icon4, icon5, icon6, icon7, icon8, icon9, icon10, icon11, icon12, icon13, icon14, icon15];
 
 const HowItWorks = () => {
   const { t } = useTranslation();
@@ -37,8 +41,18 @@ const HowItWorks = () => {
 
   return (
     <section className="relative overflow-hidden bg-[#050505] text-white">
+      {/* Background Image for the whole section */}
+      <div className="absolute inset-0 z-0">
+        <img
+          src={promoImg}
+          alt="Background"
+          className="h-full w-full object-cover opacity-20"
+        />
+        <div className="absolute inset-0 bg-black/40" />
+      </div>
+
       {/* Main Content */}
-      <div className="container mx-auto px-4 py-24 md:px-6 xl:px-10">
+      <div className="container relative z-10 mx-auto px-4 py-24 md:px-6 xl:px-10">
         <div className="flex flex-col items-center justify-between gap-12 lg:flex-row">
           {/* Left Side: Text */}
           <div className="w-full text-left lg:w-1/2">
@@ -68,7 +82,7 @@ const HowItWorks = () => {
 
           {/* Right Side: Image */}
           <div className="relative flex w-full items-center justify-center lg:w-1/2 lg:justify-end">
-            <div className="overflow-hidden rounded-[32px] border border-white/10">
+            <div className="overflow-hidden rounded-[32px] border border-white/10 shadow-2xl">
               <img
                 src={promoImg}
                 alt="How It Works"
@@ -81,9 +95,9 @@ const HowItWorks = () => {
       </div>
 
       {/* Brand Icon Bar at the bottom */}
-      <div className="relative border-y border-white/10 bg-black py-8 overflow-hidden">
+      <div className="relative z-10 border-y border-white/10 bg-black py-8 overflow-hidden">
         <div className="brand-marquee flex items-center gap-12 whitespace-nowrap px-8 md:gap-20">
-          {[...brandIcons, ...brandIcons, ...brandIcons, ...brandIcons].map((icon, i) => (
+          {[...brandIcons, ...brandIcons, ...brandIcons].map((icon, i) => (
             <img
               key={i}
               src={icon}

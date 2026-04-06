@@ -45,9 +45,9 @@ const Footer = () => {
               <h4 className="text-sm font-bold uppercase tracking-widest text-white/50">{t("footer.contact_info")}</h4>
               <p className="mt-4 text-xl font-bold">+38 000 000 0000</p>
               <div className="mt-2 text-sm text-white/60">
-                <p>{t("footer.address_line1")}</p>
-                <p>{t("footer.address_line2")}</p>
-                <p>{t("footer.address_line3")}</p>
+                <p>Україна, Київ</p>
+                <p>Столичне шосе, 103</p>
+                <p>ТРЦ Атмосфера</p>
               </div>
             </div>
 

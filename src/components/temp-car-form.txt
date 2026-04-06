@@ -1,0 +1,161 @@
+// Временное хранилище формы CarForm из AdminPage.tsx
+// Этот код будет смержен с логикой Supabase после переключения ветки.
+
+<div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+  <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-[32px] border border-white/10 bg-[#111] p-8 shadow-2xl">
+    <div className="mb-6 flex items-center justify-between">
+      <h2 className="text-2xl font-bold">{currentCar.id ? t("admin.edit_car") : t("admin.add_new")}</h2>
+      <button onClick={() => setIsEditing(false)} className="rounded-full bg-white/5 p-2 hover:bg-white/10"><X className="h-6 w-6" /></button>
+    </div>
+
+    <form onSubmit={handleSave} className="space-y-6">
+      <div className="grid gap-6 md:grid-cols-2">
+        <div className="space-y-2">
+          <label className="text-sm font-medium text-white/60">{t("admin.car_name")}</label>
+          <input
+            required
+            className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 outline-none focus:border-[#d3ad57]"
+            value={currentCar.name}
+            onChange={(e) => setCurrentCar({ ...currentCar, name: e.target.value })}
+          />
+        </div>
+        <div className="space-y-2">
+          <label className="text-sm font-medium text-white/60">{t("admin.brand")}</label>
+          <input
+            required
+            className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 outline-none focus:border-[#d3ad57]"
+            value={currentCar.brand}
+            onChange={(e) => setCurrentCar({ ...currentCar, brand: e.target.value })}
+          />
+        </div>
+        <div className="space-y-2">
+          <label className="text-sm font-medium text-white/60">{t("admin.price_usd")}</label>
+          <input
+            required
+            type="number"
+            className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 outline-none focus:border-[#d3ad57]"
+            value={currentCar.price_usd}
+            onChange={(e) => {
+              const val = Number(e.target.value);
+              setCurrentCar({
+                ...currentCar,
+                price_usd: val,
+                price_uah: Math.round(val * exchangeRate)
+              });
+            }}
+          />
+        </div>
+        <div className="space-y-2">
+          <label className="text-sm font-medium text-white/60">{t("admin.price_uah")}</label>
+          <input
+            required
+            type="number"
+            className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 outline-none focus:border-[#d3ad57]"
+            value={currentCar.price_uah}
+            onChange={(e) => setCurrentCar({ ...currentCar, price_uah: Number(e.target.value) })}
+          />
+        </div>
+        <div className="space-y-2">
+          <label className="text-sm font-medium text-white/60">{t("admin.category")}</label>
+          <select
+            className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 outline-none focus:border-[#d3ad57] [&>option]:bg-[#111]"
+            value={currentCar.category}
+            onChange={(e) => setCurrentCar({ ...currentCar, category: e.target.value as any })}
+          >
+            <option value="sports">{t("categories.sports")}</option>
+            <option value="luxury">{t("categories.luxury")}</option>
+            <option value="suv">{t("categories.suv")}</option>
+            <option value="convertible">{t("categories.convertible")}</option>
+          </select>
+        </div>
+        <div className="space-y-2">
+          <label className="text-sm font-medium text-white/60">{t("admin.fuel_type")}</label>
+          <select
+            className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 outline-none focus:border-[#d3ad57] [&>option]:bg-[#111]"
+            value={currentCar.fuel}
+            onChange={(e) => setCurrentCar({ ...currentCar, fuel: e.target.value as any })}
+          >
+            <option value="Petrol">{t("admin.petrol")}</option>
+            <option value="Hybrid">{t("admin.hybrid")}</option>
+          </select>
+        </div>
+      </div>
+
+      <div className="grid gap-4 md:grid-cols-3">
+        <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 p-4">
+          <button
+            type="button"
+            onClick={() => setCurrentCar({ ...currentCar, is_featured: !currentCar.is_featured })}
+            className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition ${
+              currentCar.is_featured ? "bg-[#d3ad57] text-black" : "bg-white/10 text-white/40"
+            }`}
+          >
+            <Star className={`h-5 w-5 ${currentCar.is_featured ? "fill-current" : ""}`} />
+          </button>
+          <p className="text-[10px] font-bold uppercase tracking-wider">{t("admin.featured_section")}</p>
+        </div>
+
+        <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 p-4">
+          <button
+            type="button"
+            onClick={() => setCurrentCar({ ...currentCar, is_luxury: !currentCar.is_luxury })}
+            className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition ${
+              currentCar.is_luxury ? "bg-[#d3ad57] text-black" : "bg-white/10 text-white/40"
+            }`}
+          >
+            <Star className={`h-5 w-5 ${currentCar.is_luxury ? "fill-current" : ""}`} />
+          </button>
+          <p className="text-[10px] font-bold uppercase tracking-wider">{t("admin.luxury_section")}</p>
+        </div>
+
+        <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 p-4">
+          <button
+            type="button"
+            onClick={() => setCurrentCar({ ...currentCar, is_suv: !currentCar.is_suv })}
+            className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition ${
+              currentCar.is_suv ? "bg-[#d3ad57] text-black" : "bg-white/10 text-white/40"
+            }`}
+          >
+            <Star className={`h-5 w-5 ${currentCar.is_suv ? "fill-current" : ""}`} />
+          </button>
+          <p className="text-[10px] font-bold uppercase tracking-wider">{t("admin.suv_section")}</p>
+        </div>
+      </div>
+
+      <div className="space-y-2">
+        <label className="text-sm font-medium text-white/60">{t("admin.image_label")}</label>
+        <div
+          onDragOver={(e) => { e.preventDefault(); setIsDraggingFile(true); }}
+          onDragLeave={() => setIsDraggingFile(false)}
+          onDrop={handleFileDrop}
+          className={`relative flex h-40 w-full flex-col items-center justify-center rounded-2xl border-2 border-dashed transition-all ${
+            isDraggingFile ? "border-[#d3ad57] bg-[#d3ad57]/10" : "border-white/10 bg-white/5 hover:border-white/20"
+          }`}
+        >
+          {currentCar.image_url ? (
+            <img src={currentCar.image_url} className="h-full w-full object-contain rounded-xl" alt="Preview" />
+          ) : (
+            <>
+              <Upload className="h-10 w-10 text-white/20" />
+              <p className="mt-2 text-sm text-white/40">{t("admin.image_hint")}</p>
+            </>
+          )}
+          <input type="file" accept="image/*" onChange={(e) => e.target.files?.[0] && handleFileChange(e.target.files[0])} className="absolute inset-0 cursor-pointer opacity-0" />
+        </div>
+      </div>
+
+      <textarea
+        rows={4}
+        className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 outline-none focus:border-[#d3ad57]"
+        placeholder={t("admin.description")}
+        value={currentCar.description || ""}
+        onChange={(e) => setCurrentCar({ ...currentCar, description: e.target.value })}
+      />
+
+      <div className="flex gap-4 pt-4">
+        <button type="button" onClick={() => setIsEditing(false)} className="flex-1 rounded-full bg-white/5 py-4 font-bold">{t("admin.cancel")}</button>
+        <button type="submit" className="flex-1 rounded-full bg-[#d3ad57] py-4 font-bold">{t("admin.save_changes")}</button>
+      </div>
+    </form>
+  </div>
+</div>

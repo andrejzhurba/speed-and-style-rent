@@ -190,10 +190,49 @@ const AdminPage = () => {
 
             <form onSubmit={handleSave} className="space-y-6">
               <div className="grid gap-6 md:grid-cols-2">
-                <input required className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 outline-none focus:border-[#d3ad57]" placeholder={t("admin.car_name")} value={currentCar.name} onChange={(e) => setCurrentCar({...currentCar, name: e.target.value})} />
-                <input required className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 outline-none focus:border-[#d3ad57]" placeholder={t("admin.brand")} value={currentCar.brand} onChange={(e) => setCurrentCar({...currentCar, brand: e.target.value})} />
-                <input required type="number" className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 outline-none focus:border-[#d3ad57]" placeholder={t("admin.price_usd")} value={currentCar.price_usd} onChange={(e) => setCurrentCar({...currentCar, price_usd: Number(e.target.value), price_uah: Math.round(Number(e.target.value) * exchangeRate)})} />
-                <input required type="number" className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 outline-none focus:border-[#d3ad57]" placeholder={t("admin.price_uah")} value={currentCar.price_uah} onChange={(e) => setCurrentCar({...currentCar, price_uah: Number(e.target.value)})} />
+                <div className="space-y-2">
+                  <label className="text-sm font-medium text-white/60">{t("admin.car_name")}</label>
+                  <input required className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 outline-none focus:border-[#d3ad57]" placeholder={t("admin.car_name")} value={currentCar.name} onChange={(e) => setCurrentCar({...currentCar, name: e.target.value})} />
+                </div>
+                <div className="space-y-2">
+                  <label className="text-sm font-medium text-white/60">{t("admin.brand")}</label>
+                  <input required className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 outline-none focus:border-[#d3ad57]" placeholder={t("admin.brand")} value={currentCar.brand} onChange={(e) => setCurrentCar({...currentCar, brand: e.target.value})} />
+                </div>
+                <div className="space-y-2">
+                  <label className="text-sm font-medium text-white/60">{t("admin.price_usd")}</label>
+                  <input required type="number" className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 outline-none focus:border-[#d3ad57]" placeholder={t("admin.price_usd")} value={currentCar.price_usd} onChange={(e) => setCurrentCar({...currentCar, price_usd: Number(e.target.value), price_uah: Math.round(Number(e.target.value) * exchangeRate)})} />
+                </div>
+                <div className="space-y-2">
+                  <label className="text-sm font-medium text-white/60">{t("admin.price_uah")}</label>
+                  <input required type="number" className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 outline-none focus:border-[#d3ad57]" placeholder={t("admin.price_uah")} value={currentCar.price_uah} onChange={(e) => setCurrentCar({...currentCar, price_uah: Number(e.target.value)})} />
+                </div>
+                <div className="space-y-2">
+                  <label className="text-sm font-medium text-white/60">{t("admin.fuel_type")}</label>
+                  <select className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 outline-none focus:border-[#d3ad57]" value={currentCar.fuel} onChange={(e) => setCurrentCar({...currentCar, fuel: e.target.value})}>
+                    <option value="Petrol">{t("admin.petrol")}</option>
+                    <option value="Hybrid">{t("admin.hybrid")}</option>
+                  </select>
+                </div>
+                <div className="space-y-2">
+                  <label className="text-sm font-medium text-white/60">{t("admin.transmission")}</label>
+                  <select className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 outline-none focus:border-[#d3ad57]" value={currentCar.transmission} onChange={(e) => setCurrentCar({...currentCar, transmission: e.target.value})}>
+                    <option value="Automatic">{t("admin.automatic")}</option>
+                    <option value="Manual">{t("admin.manual")}</option>
+                  </select>
+                </div>
+                <div className="space-y-2">
+                  <label className="text-sm font-medium text-white/60">{t("admin.seats")}</label>
+                  <input required type="number" className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 outline-none focus:border-[#d3ad57]" placeholder={t("admin.seats")} value={currentCar.seats} onChange={(e) => setCurrentCar({...currentCar, seats: Number(e.target.value)})} />
+                </div>
+                <div className="space-y-2">
+                  <label className="text-sm font-medium text-white/60">{t("admin.category")}</label>
+                  <select className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 outline-none focus:border-[#d3ad57]" value={currentCar.category} onChange={(e) => setCurrentCar({...currentCar, category: e.target.value})}>
+                    <option value="sports">{t("categories.sports")}</option>
+                    <option value="luxury">{t("categories.luxury")}</option>
+                    <option value="suv">{t("categories.suv")}</option>
+                    <option value="convertible">{t("categories.convertible")}</option>
+                  </select>
+                </div>
               </div>
 
               <div className="grid gap-4 md:grid-cols-3">

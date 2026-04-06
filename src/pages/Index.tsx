@@ -8,6 +8,7 @@ import HowItWorks from "@/components/HowItWorks";
 import SuvSection from "@/components/SuvSection";
 import WhyChooseUs from "@/components/WhyChooseUs";
 import RentalInfo from "@/components/RentalInfo";
+import DocumentsNeeded from "@/components/DocumentsNeeded";
 import FAQSection from "@/components/FAQSection";
 import ReviewsSection from "@/components/ReviewsSection";
 import Footer from "@/components/Footer";
@@ -47,6 +48,7 @@ const Index = () => {
         <FeaturedCars />
         <WhyChooseUs />
         <RentalInfo />
+        <DocumentsNeeded />
         {/* 
         <BrandMarquee />
         <HowItWorks />

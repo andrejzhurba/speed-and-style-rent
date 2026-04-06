@@ -35,16 +35,16 @@ export const CarForm = ({ currentCar, setCurrentCar, onClose, onSave, onFileChan
             </div>
             <div>
               <label className="block text-xs uppercase text-white/50">{t("admin.fuel_type")}</label>
-              <select className="w-full rounded-full bg-white/5 px-6 py-3 border border-white/10" value={currentCar.fuel} onChange={(e) => setCurrentCar({...currentCar, fuel: e.target.value})}>
-                <option value="Petrol">{t("admin.petrol")}</option>
-                <option value="Hybrid">{t("admin.hybrid")}</option>
+              <select className="w-full rounded-full bg-[#111] px-6 py-3 text-white border border-white/10" value={currentCar.fuel} onChange={(e) => setCurrentCar({...currentCar, fuel: e.target.value})}>
+                <option className="bg-[#111] text-white" value="Petrol">{t("admin.petrol")}</option>
+                <option className="bg-[#111] text-white" value="Hybrid">{t("admin.hybrid")}</option>
               </select>
             </div>
             <div>
               <label className="block text-xs uppercase text-white/50">{t("admin.transmission")}</label>
-              <select className="w-full rounded-full bg-white/5 px-6 py-3 border border-white/10" value={currentCar.transmission} onChange={(e) => setCurrentCar({...currentCar, transmission: e.target.value})}>
-                <option value="Automatic">{t("admin.automatic")}</option>
-                <option value="Manual">{t("admin.manual")}</option>
+              <select className="w-full rounded-full bg-[#111] px-6 py-3 text-white border border-white/10" value={currentCar.transmission} onChange={(e) => setCurrentCar({...currentCar, transmission: e.target.value})}>
+                <option className="bg-[#111] text-white" value="Automatic">{t("admin.automatic")}</option>
+                <option className="bg-[#111] text-white" value="Manual">{t("admin.manual")}</option>
               </select>
             </div>
           </div>

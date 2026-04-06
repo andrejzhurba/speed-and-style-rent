@@ -28,11 +28,11 @@
       "booking": {
         "title": "Need To Rent a Luxury Supercar?",
         "name": "Full Name",
-        "name_placeholder": "Your Name",
+        "name_placeholder": "Name",
         "email": "Email",
-        "email_placeholder": "Your Email",
+        "email_placeholder": "Email",
         "phone": "Phone Number",
-        "phone_placeholder": "Phone Number",
+        "phone_placeholder": "Phone",
         "date_from": "Date From",
         "date_to": "Date To",
         "button": "Book Now"
@@ -69,7 +69,11 @@
       "no_deposit": "No Deposit",
       "whatsapp": "WhatsApp",
       "details": "Details",
-      "per_day": "Per Day"
+      "per_day": "Per Day",
+      "petrol": "Petrol",
+      "hybrid": "Hybrid",
+      "automatic": "Automatic",
+      "manual_trans": "Manual"
     },
     "footer": {
       "description": "Experience the pinnacle of luxury and performance with the most exclusive car rental service in Kyiv. We deliver excellence to your doorstep.",
@@ -86,7 +90,18 @@
       "terms": "Terms & Conditions",
       "privacy": "Privacy Policy",
       "links": {
-        "ferrari": "Ferrari Hire",
+        "ferrari": "Ferrari Rental in Kyiv",
+        "audi": "Audi Rental in Kyiv",
+        "aston_martin": "Aston Martin Rental in Kyiv",
+        "bentley": "Bentley Rental in Kyiv",
+        "bmw": "BMW Rental in Kyiv",
+        "cadillac": "Cadillac Rental in Kyiv",
+        "lamborghini": "Lamborghini Rental in Kyiv",
+        "mclaren": "McLaren Rental in Kyiv",
+        "mercedes": "Mercedes-Benz Rental in Kyiv",
+        "range_rover": "Range Rover Rental in Kyiv",
+        "rolls_royce": "Rolls-Royce Rental in Kyiv",
+        "maserati": "Maserati Rental in Kyiv",
         "monthly": "Monthly Rental",
         "no_deposit": "Car Without a Deposit",
         "suv": "SUV Car Rental",
@@ -181,7 +196,11 @@
     },
     "reviews": {
       "title": "What our customers say",
-      "subtitle": "Trusted by clients across Kyiv"
+      "subtitle": "Trusted by clients across Kyiv",
+      "r1": "Incredible service! Rented a Lamborghini for a special event, and the car was in perfect condition. Delivered right to the hotel on time.",
+      "r2": "Best rental in Kyiv. Documents were processed very quickly, with no deposit required for selected models. Highly recommend to all my friends.",
+      "r3": "Professional team. Always available on WhatsApp. Took a Bentley for the weekend — had a blast driving around the city.",
+      "r4": "Everything went great. Free delivery and pick-up are very convenient. I will definitely come back!"
     },
     "instagram": {
       "title": "Follow Us on Instagram",

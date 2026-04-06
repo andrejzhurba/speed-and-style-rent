@@ -1,9 +1,50 @@
 import { Calendar } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import heroVideo from "@/assets/CarPresentation.mp4";
+import { useState } from "react";
+import { toast } from "sonner";
 
 const HeroSection = () => {
   const { t } = useTranslation();
+  const [loading, setLoading] = useState(false);
+  const [form, setForm] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    date_from: "",
+    date_to: ""
+  });
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!form.name || !form.email) {
+      toast.error(t("admin.required_fields"));
+      return;
+    }
+
+    setLoading(true);
+    try {
+      // Replace with your actual Google Apps Script Web App URL
+      const GOOGLE_SHEETS_URL = "https://script.google.com/macros/s/AKfycby-placeholder/exec";
+      
+      // We'll use fetch with no-cors if it's a simple redirect, 
+      // but for better reliability, we use a service or properly configured CORS
+      await fetch(GOOGLE_SHEETS_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form)
+      });
+
+      toast.success(t("contact.form.success"));
+      setForm({ name: "", email: "", phone: "", date_from: "", date_to: "" });
+    } catch (error) {
+      console.error("Submission error:", error);
+      toast.error("Error sending request. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <section className="relative overflow-hidden bg-[#050505] pt-24 text-white md:pt-28 xl:pt-32">
@@ -52,7 +93,7 @@ const HeroSection = () => {
         </div>
 
         <div className="relative z-10 -mt-8 rounded-[30px] border border-white/10 bg-[#2b2a29] p-6 shadow-[0_24px_90px_rgba(0,0,0,0.45)] md:p-8 xl:px-10 xl:py-8">
-          <div className="grid gap-5 xl:grid-cols-[240px_repeat(5,minmax(0,1fr))_140px] xl:items-end xl:gap-4">
+          <form onSubmit={handleSubmit} className="grid gap-5 xl:grid-cols-[240px_repeat(5,minmax(0,1fr))_140px] xl:items-end xl:gap-4">
             <div>
               <p className="text-[17px] font-bold leading-[1.35] text-white md:text-[20px]">
                 {t("hero.booking.title")}
@@ -61,39 +102,39 @@ const HeroSection = () => {
 
             <label className="block space-y-2">
               <span className="text-[13px] font-medium text-white/92">{t("hero.booking.name")} <span className="text-[#d3ad57]">*</span></span>
-              <input type="text" placeholder={t("hero.booking.name_placeholder")} className="h-12 w-full rounded-full border border-white/18 bg-[#322f2e] px-5 text-sm text-white placeholder:text-white/45 outline-none" />
+              <input required type="text" placeholder={t("hero.booking.name_placeholder")} className="h-12 w-full rounded-full border border-white/18 bg-[#322f2e] px-5 text-sm text-white placeholder:text-white/45 outline-none" value={form.name} onChange={(e) => setForm({...form, name: e.target.value})} />
             </label>
 
             <label className="block space-y-2">
               <span className="text-[13px] font-medium text-white/92">{t("hero.booking.email")} <span className="text-[#d3ad57]">*</span></span>
-              <input type="email" placeholder={t("hero.booking.email_placeholder")} className="h-12 w-full rounded-full border border-white/18 bg-[#322f2e] px-5 text-sm text-white placeholder:text-white/45 outline-none" />
+              <input required type="email" placeholder={t("hero.booking.email_placeholder")} className="h-12 w-full rounded-full border border-white/18 bg-[#322f2e] px-5 text-sm text-white placeholder:text-white/45 outline-none" value={form.email} onChange={(e) => setForm({...form, email: e.target.value})} />
             </label>
 
             <label className="block space-y-2">
               <span className="text-[13px] font-medium text-white/92">{t("hero.booking.phone")}</span>
-              <input type="tel" placeholder={t("hero.booking.phone_placeholder")} className="h-12 w-full rounded-full border border-white/18 bg-[#322f2e] px-5 text-sm text-white placeholder:text-white/45 outline-none" />
+              <input required type="tel" placeholder={t("hero.booking.phone_placeholder")} className="h-12 w-full rounded-full border border-white/18 bg-[#322f2e] px-3 text-[13px] text-white placeholder:text-white/45 outline-none" value={form.phone} onChange={(e) => setForm({...form, phone: e.target.value})} />
             </label>
 
             <label className="block space-y-2">
               <span className="text-[13px] font-medium text-white/92">{t("hero.booking.date_from")}</span>
-              <div className="flex h-12 items-center rounded-full border border-white/18 bg-[#322f2e] px-5 text-sm text-white/65">
-                <Calendar className="mr-2 h-4 w-4" />
-                MM/DD/YY
+              <div className="relative flex h-12 items-center rounded-full border border-white/18 bg-[#322f2e] px-3 text-[13px] text-white/65">
+                <Calendar className="mr-1 h-4 w-4 shrink-0" />
+                <input type="date" className="w-full bg-transparent outline-none invert dark:invert-0 text-[12px]" value={form.date_from} onChange={(e) => setForm({...form, date_from: e.target.value})} />
               </div>
             </label>
 
             <label className="block space-y-2">
               <span className="text-[13px] font-medium text-white/92">{t("hero.booking.date_to")}</span>
-              <div className="flex h-12 items-center rounded-full border border-white/18 bg-[#322f2e] px-5 text-sm text-white/65">
-                <Calendar className="mr-2 h-4 w-4" />
-                MM/DD/YY
+              <div className="relative flex h-12 items-center rounded-full border border-white/18 bg-[#322f2e] px-3 text-[13px] text-white/65">
+                <Calendar className="mr-1 h-4 w-4 shrink-0" />
+                <input type="date" className="w-full bg-transparent outline-none invert dark:invert-0 text-[12px]" value={form.date_to} onChange={(e) => setForm({...form, date_to: e.target.value})} />
               </div>
             </label>
 
-            <button className="h-12 rounded-full bg-[#d3ad57] px-7 text-sm font-bold text-white transition hover:bg-[#e3bf70] xl:mb-0.5">
-              {t("hero.booking.button")}
+            <button disabled={loading} type="submit" className="h-12 rounded-full bg-[#d3ad57] px-7 text-sm font-bold text-white transition hover:bg-[#e3bf70] xl:mb-0.5 disabled:opacity-50">
+              {loading ? "..." : t("hero.booking.button")}
             </button>
-          </div>
+          </form>
         </div>
       </div>
     </section>

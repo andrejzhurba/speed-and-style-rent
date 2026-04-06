@@ -208,16 +208,16 @@ const AdminPage = () => {
                 </div>
                 <div className="space-y-2">
                   <label className="text-sm font-medium text-white/60">{t("admin.fuel_type")}</label>
-                  <select className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 outline-none focus:border-[#d3ad57]" value={currentCar.fuel} onChange={(e) => setCurrentCar({...currentCar, fuel: e.target.value})}>
-                    <option value="Petrol">{t("admin.petrol")}</option>
-                    <option value="Hybrid">{t("admin.hybrid")}</option>
+                  <select className="w-full rounded-xl border border-white/10 bg-[#111] px-4 py-3 text-white outline-none focus:border-[#d3ad57]" value={currentCar.fuel} onChange={(e) => setCurrentCar({...currentCar, fuel: e.target.value})}>
+                    <option className="bg-[#111] text-white" value="Petrol">{t("admin.petrol")}</option>
+                    <option className="bg-[#111] text-white" value="Hybrid">{t("admin.hybrid")}</option>
                   </select>
                 </div>
                 <div className="space-y-2">
                   <label className="text-sm font-medium text-white/60">{t("admin.transmission")}</label>
-                  <select className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 outline-none focus:border-[#d3ad57]" value={currentCar.transmission} onChange={(e) => setCurrentCar({...currentCar, transmission: e.target.value})}>
-                    <option value="Automatic">{t("admin.automatic")}</option>
-                    <option value="Manual">{t("admin.manual")}</option>
+                  <select className="w-full rounded-xl border border-white/10 bg-[#111] px-4 py-3 text-white outline-none focus:border-[#d3ad57]" value={currentCar.transmission} onChange={(e) => setCurrentCar({...currentCar, transmission: e.target.value})}>
+                    <option className="bg-[#111] text-white" value="Automatic">{t("admin.automatic")}</option>
+                    <option className="bg-[#111] text-white" value="Manual">{t("admin.manual")}</option>
                   </select>
                 </div>
                 <div className="space-y-2">
@@ -226,11 +226,11 @@ const AdminPage = () => {
                 </div>
                 <div className="space-y-2">
                   <label className="text-sm font-medium text-white/60">{t("admin.category")}</label>
-                  <select className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 outline-none focus:border-[#d3ad57]" value={currentCar.category} onChange={(e) => setCurrentCar({...currentCar, category: e.target.value})}>
-                    <option value="sports">{t("categories.sports")}</option>
-                    <option value="luxury">{t("categories.luxury")}</option>
-                    <option value="suv">{t("categories.suv")}</option>
-                    <option value="convertible">{t("categories.convertible")}</option>
+                  <select className="w-full rounded-xl border border-white/10 bg-[#111] px-4 py-3 text-white outline-none focus:border-[#d3ad57]" value={currentCar.category} onChange={(e) => setCurrentCar({...currentCar, category: e.target.value})}>
+                    <option className="bg-[#111] text-white" value="sports">{t("categories.sports")}</option>
+                    <option className="bg-[#111] text-white" value="luxury">{t("categories.luxury")}</option>
+                    <option className="bg-[#111] text-white" value="suv">{t("categories.suv")}</option>
+                    <option className="bg-[#111] text-white" value="convertible">{t("categories.convertible")}</option>
                   </select>
                 </div>
               </div>

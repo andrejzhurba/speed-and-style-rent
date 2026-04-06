@@ -48,11 +48,15 @@ const CarCard = ({ car }: CarCardProps) => {
             </div>
             <div className="flex items-center gap-2">
               <Fuel className="h-4 w-4 text-[#d0ad65]" />
-              <span className="text-[13px] font-normal text-[#3b3b3b]">{car.fuel}</span>
+              <span className="text-[13px] font-normal text-[#3b3b3b]">
+                {car.fuel === "Petrol" ? t("car.petrol") : car.fuel === "Hybrid" ? t("car.hybrid") : car.fuel}
+              </span>
             </div>
             <div className="flex items-center gap-2">
               <Settings className="h-4 w-4 text-[#d0ad65]" />
-              <span className="text-[13px] font-normal text-[#3b3b3b]">{car.transmission}</span>
+              <span className="text-[13px] font-normal text-[#3b3b3b]">
+                {car.transmission === "Automatic" ? t("car.automatic") : car.transmission === "Manual" ? t("car.manual_trans") : car.transmission}
+              </span>
             </div>
           </div>
 

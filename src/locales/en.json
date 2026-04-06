@@ -55,6 +55,10 @@
       "title": "Luxury Car in Kyiv",
       "subtitle": "Drive a high-performance car that feels as good as it looks. Our fleet is all about luxury Cars , power, and making memories behind the wheel."
     },
+    "suv_promo": {
+      "title": "Rent SUV in Dubai",
+      "subtitle": "Discover power, space, and luxury combined with our SUV rental cars in Dubai. Perfect for city drives, family trips, or desert adventures, our SUVs offer comfort, strong performance, and a commanding presence on every road."
+    },
     "car": {
       "dubai_fleet": "Kyiv Luxury Fleet",
       "seats": "Seats",
@@ -126,6 +130,16 @@
         "required_error": "Please fill in all required fields",
         "success": "Message sent! We'll get back to you shortly."
       }
+    },
+    "how_it_works": {
+      "title": "How it works",
+      "subtitle": "Renting a luxury car in Kyiv is simple, fast, and reliable with our team.",
+      "step1_title": "Select your car",
+      "step1_text": "Choose from top Luxury models like Ferrari, Lamborghini, and Porsche. Whether it's a convertible or SUV, find the perfect match for your journey.",
+      "step2_title": "Submit documents",
+      "step2_text": "Provide a valid driving license and passport. Tourists with international licenses are also welcome.",
+      "step3_title": "Confirm & Receive",
+      "step3_text": "Pick your dates and confirm your booking. Our rental packages are flexible and may not require a deposit."
     },
     "admin": {
       "login_title": "Admin Login",

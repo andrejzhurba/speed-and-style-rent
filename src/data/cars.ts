@@ -61,6 +61,7 @@ export const cars: Car[] = [
     gears: 8,
     deposit: false,
     description: "Mansory turns the Lamborghini Urus into an ultra-exclusive, 900-horsepower beast machine.",
+    isSuvSection: true,
     specs: [],
   },
   {
@@ -95,6 +96,7 @@ export const cars: Car[] = [
     gears: 8,
     deposit: false,
     description: "Experience super-SUV performance with the Lamborghini Urus, a powerful luxury SUV engineered for explosive...",
+    isSuvSection: true,
     specs: [],
   },
   {

@@ -5,6 +5,7 @@ import FeaturedCars from "@/components/FeaturedCars";
 import BrandMarquee from "@/components/BrandMarquee";
 import CategoriesSection from "@/components/CategoriesSection";
 import HowItWorks from "@/components/HowItWorks";
+import SuvSection from "@/components/SuvSection";
 import WhyChooseUs from "@/components/WhyChooseUs";
 import FAQSection from "@/components/FAQSection";
 import ReviewsSection from "@/components/ReviewsSection";
@@ -40,6 +41,8 @@ const Index = () => {
         <HeroSection />
         <CategoriesSection />
         <LuxurySection />
+        <HowItWorks />
+        <SuvSection />
         <FeaturedCars />
         {/* 
         <BrandMarquee />

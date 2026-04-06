@@ -21,26 +21,29 @@ const reviews = [
 
 const ReviewsSection = () => {
   return (
-    <section className="bg-[#050505] px-4 py-20 md:px-6 xl:px-10">
+    <section className="bg-white px-4 py-24 text-[#333] md:px-6 xl:px-10">
       <div className="container mx-auto">
-        <div className="mx-auto max-w-3xl text-center">
-          <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.35em] text-[#c9a14a]">What our customers say</p>
-          <h2 className="text-4xl font-extrabold uppercase tracking-[-0.04em] text-white md:text-6xl">
+        <div className="mx-auto max-w-4xl text-center">
+          <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.35em] text-[#d3ad57]">What our customers say</p>
+          <h2 className="text-4xl font-bold uppercase tracking-[-0.03em] text-[#333] md:text-5xl lg:text-6xl">
             Trusted by clients
-            <span className="block text-white/35">across Dubai</span>
+            <span className="block text-[#d3ad57]">across Kyiv</span>
           </h2>
         </div>
 
-        <div className="mt-14 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+        <div className="mt-16 grid gap-8 md:grid-cols-2 xl:grid-cols-4">
           {reviews.map((review) => (
-            <div key={review.name} className="rounded-[28px] border border-white/10 bg-[#0d0d0d] p-8">
-              <div className="flex gap-1 text-[#c9a14a]">
+            <div key={review.name} className="group rounded-[32px] border border-[#e8dfd1] bg-[#fdfaf3] p-8 transition-all hover:border-[#d3ad57] hover:bg-white hover:shadow-xl">
+              <div className="flex gap-1 text-[#d3ad57]">
                 {Array.from({ length: 5 }).map((_, i) => (
                   <Star key={i} className="h-4 w-4 fill-current" />
                 ))}
               </div>
-              <p className="mt-5 text-sm leading-7 text-white/68">“{review.text}”</p>
-              <p className="mt-6 text-sm font-semibold uppercase tracking-[0.16em] text-white">{review.name}</p>
+              <p className="mt-6 text-[15px] leading-relaxed text-[#655f58]">“{review.text}”</p>
+              <div className="mt-8 flex items-center justify-between">
+                <p className="text-sm font-bold uppercase tracking-[0.12em] text-[#333]">{review.name}</p>
+                <div className="h-px w-8 bg-[#d3ad57]/30"></div>
+              </div>
             </div>
           ))}
         </div>

@@ -4,8 +4,6 @@ import heroVideo from "@/assets/carpresentation_twBJsHGR.mp4";
 import { useState } from "react";
 import { toast } from "sonner";
 
-import heroBg from "@/assets/hero-bg.jpg";
-
 const HeroSection = () => {
   const { t } = useTranslation();
   const [loading, setLoading] = useState(false);
@@ -29,8 +27,6 @@ const HeroSection = () => {
       // Replace with your actual Google Apps Script Web App URL
       const GOOGLE_SHEETS_URL = "https://script.google.com/macros/s/AKfycby-placeholder/exec";
       
-      // We'll use fetch with no-cors if it's a simple redirect, 
-      // but for better reliability, we use a service or properly configured CORS
       await fetch(GOOGLE_SHEETS_URL, {
         method: "POST",
         mode: "no-cors",
@@ -57,7 +53,6 @@ const HeroSection = () => {
           muted 
           loop 
           playsInline 
-          poster={heroBg}
           preload="auto"
         >
           <source src={heroVideo} type="video/mp4" />

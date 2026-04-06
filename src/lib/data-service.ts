@@ -23,7 +23,25 @@ export const dataService = {
     return data?.data || {};
   },
   async updateContent(sectionKey: string, data: any) {
-    const { error } = await supabase.from('content').upsert({ section_key: sectionKey, data });
+    const { error } = await supabase.from('content').upsert({ section_key: section_key, data });
     if (error) throw error;
+  },
+
+  async uploadImage(file: File) {
+    const fileName = `${Date.now()}_${file.name.replace(/[^a-zA-Z0-9.]/g, '_')}`;
+    const { data, error } = await supabase.storage
+      .from('cars-images')
+      .upload(fileName, file);
+      
+    if (error) {
+      console.error("Supabase Storage Error:", error);
+      throw error;
+    }
+    
+    const { data: publicUrl } = supabase.storage
+      .from('cars-images')
+      .getPublicUrl(fileName);
+      
+    return publicUrl.publicUrl;
   }
 };

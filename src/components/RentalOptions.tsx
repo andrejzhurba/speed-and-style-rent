@@ -25,9 +25,9 @@ const RentalOptions = () => {
         <div className="mx-auto max-w-4xl text-center">
           <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.35em] text-[#d3ad57]">Rental Flexibility</p>
           <h2 className="text-4xl font-bold tracking-[-0.03em] text-[#333] md:text-[42px] lg:text-[48px]">
-            Rental Options We Have
+            {t("rental_options.title")}
           </h2>
-          <h3 className="mt-4 text-2xl font-bold text-[#d3ad57]">Daily, Weekly & Monthly Luxury Car Rental</h3>
+          <h3 className="mt-4 text-2xl font-bold text-[#d3ad57]">{t("rental_options.subtitle")}</h3>
         </div>
 
         <div className="mt-16 grid gap-4 grid-cols-2 md:grid-cols-3 lg:grid-cols-4">

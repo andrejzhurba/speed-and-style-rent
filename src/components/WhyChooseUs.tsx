@@ -4,41 +4,42 @@ import supportIcon from "@/assets/Why Choose First Luxury Car Rental/247 VIP Car
 import deliveryIcon from "@/assets/Why Choose First Luxury Car Rental/Free Delivery.svg";
 import touristIcon from "@/assets/Why Choose First Luxury Car Rental/Tourist Friendly Booking.svg";
 
-const features = [
-  {
-    icon: noDepositIcon,
-    title: "No deposit options",
-    description: "Selected cars are available without deposit, depending on approval and booking terms.",
-  },
-  {
-    icon: supportIcon,
-    title: "24/7 premium support",
-    description: "We stay available around the clock for booking help, handover updates, and quick assistance.",
-  },
-  {
-    icon: deliveryIcon,
-    title: "Free delivery in Kyiv",
-    description: "Airport, hotel, residence, Obolon, Pechersk, Podil — delivery is handled by our team.",
-  },
-  {
-    icon: touristIcon,
-    title: "Tourist friendly booking",
-    description: "Tourists can rent with passport, visit visa, driving license, and IDP where required.",
-  },
-];
-
 const WhyChooseUs = () => {
+  const { t } = useTranslation();
+
+  const features = [
+    {
+      icon: noDepositIcon,
+      title: t("why_choose_us.feature1"),
+      description: t("why_choose_us.feature1_desc"),
+    },
+    {
+      icon: supportIcon,
+      title: t("why_choose_us.feature2"),
+      description: t("why_choose_us.feature2_desc"),
+    },
+    {
+      icon: deliveryIcon,
+      title: t("why_choose_us.feature3"),
+      description: t("why_choose_us.feature3_desc"),
+    },
+    {
+      icon: touristIcon,
+      title: t("why_choose_us.feature4"),
+      description: t("why_choose_us.feature4_desc"),
+    },
+  ];
+
   return (
     <section className="bg-[#fdfaf3] px-4 py-24 text-[#333] md:px-6 xl:px-10">
       <div className="container mx-auto">
         <div className="mx-auto max-w-4xl text-center">
           <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.35em] text-[#d3ad57]">Why choose us</p>
           <h2 className="text-4xl font-bold uppercase tracking-[-0.03em] text-[#333] md:text-5xl lg:text-6xl">
-            Why Choose First Luxury 
-            <span className="block text-[#d3ad57]">Car Rental Kyiv</span>
+            {t("why_choose_us.title")}
           </h2>
           <p className="mx-auto mt-6 max-w-2xl text-[15px] leading-relaxed text-[#655f58] md:text-[16px]">
-            Experience premium service with top brands and no hassle. We deliver excellence to your doorstep across Kyiv.
+            {t("why_choose_us.subtitle")}
           </p>
         </div>
 

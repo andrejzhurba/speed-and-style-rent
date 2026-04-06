@@ -135,11 +135,68 @@
       "title": "How it works",
       "subtitle": "Renting a luxury car in Kyiv is simple, fast, and reliable with our team.",
       "step1_title": "Select your car",
-      "step1_text": "Choose from top Luxury models like Ferrari, Lamborghini, and Porsche. Whether it's a convertible or SUV, find the perfect match for your journey.",
+      "step1_text": "Choose from top Luxury models. Find the perfect match for your journey.",
       "step2_title": "Submit documents",
-      "step2_text": "Provide a valid driving license and passport. Tourists with international licenses are also welcome.",
+      "step2_text": "Provide a valid driving license and passport.",
       "step3_title": "Confirm & Receive",
-      "step3_text": "Pick your dates and confirm your booking. Our rental packages are flexible and may not require a deposit."
+      "step3_text": "Pick your dates and confirm your booking."
+    },
+    "why_choose_us": {
+      "title": "Why Choose First Luxury Car Rental Kyiv",
+      "subtitle": "Experience premium service with top brands and no hassle. We deliver excellence to your doorstep across Kyiv.",
+      "feature1": "No deposit options",
+      "feature1_desc": "Selected cars are available without deposit, depending on approval.",
+      "feature2": "24/7 premium support",
+      "feature2_desc": "We stay available around the clock for booking help.",
+      "feature3": "Free delivery in Kyiv",
+      "feature3_desc": "Airport, hotel, residence, Obolon, Pechersk — delivery is handled by our team.",
+      "feature4": "Tourist friendly booking",
+      "feature4_desc": "Tourists can rent with passport, visit visa, driving license."
+    },
+    "rental_info": {
+      "title": "Rental Information",
+      "subtitle": "Everything you need to know before booking your luxury car rental in Kyiv.",
+      "tourists": "For Tourists",
+      "tourists_desc": "Passport, visit visa, home country driving license, and IDP where required.",
+      "residents": "For Ukraine Residents",
+      "residents_desc": "Passport and a valid Ukraine driving license are required.",
+      "delivery": "Delivery Areas",
+      "delivery_desc": "Across Kyiv: Obolon, Pechersk, Podil, and airport delivery by request.",
+      "deposit": "Deposit Policy",
+      "deposit_desc": "Selected cars may be available without deposit, subject to approval.",
+      "mileage": "Mileage Policy",
+      "mileage_desc": "Daily mileage allowance may vary by vehicle category.",
+      "insurance": "Insurance",
+      "insurance_desc": "Standard insurance is included where applicable."
+    },
+    "documents": {
+      "title": "What Documents Are Needed to Rent a Car in Kyiv",
+      "subtitle": "To ensure a smooth booking process, please have these documents ready.",
+      "tourists": "For Tourists",
+      "residents": "For Ukraine Residents"
+    },
+    "faq": {
+      "title": "FAQs",
+      "subtitle": "Clear answers about documents, delivery, deposit, and insurance."
+    },
+    "reviews": {
+      "title": "What our customers say",
+      "subtitle": "Trusted by clients across Kyiv"
+    },
+    "instagram": {
+      "title": "Follow Us on Instagram",
+      "subtitle": "Get the latest updates and see our newest arrivals.",
+      "button": "Follow Now"
+    },
+    "rental_options": {
+      "title": "Rental Options We Have",
+      "subtitle": "Daily, Weekly & Monthly Luxury Car Rental"
+    },
+    "social": {
+      "title": "More ways to book, follow and contact us",
+      "updates": "Daily supercar updates",
+      "whatsapp": "Fast WhatsApp booking",
+      "call": "Direct call support"
     },
     "admin": {
       "login_title": "Admin Login",

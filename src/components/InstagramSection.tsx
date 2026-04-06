@@ -23,11 +23,10 @@ const InstagramSection = () => {
           <div className="max-w-xl text-left">
             <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.35em] text-[#d3ad57]">Stay connected</p>
             <h2 className="text-4xl font-bold uppercase tracking-tight text-[#333] md:text-5xl lg:text-6xl">
-              Follow Us on
-              <span className="block text-[#d3ad57]">Instagram</span>
+              {t("instagram.title")}
             </h2>
             <p className="mt-6 text-[15px] leading-relaxed text-[#655f58] md:text-base">
-              Get the latest updates, see our newest arrivals, and join the community of luxury car enthusiasts in Kyiv. Tag us for a chance to be featured!
+              {t("instagram.subtitle")}
             </p>
             <a 
               href="https://instagram.com" 
@@ -36,7 +35,7 @@ const InstagramSection = () => {
               className="mt-10 inline-flex items-center gap-3 rounded-full bg-[#d3ad57] px-8 py-4 text-[11px] font-bold uppercase tracking-[0.2em] text-white transition hover:bg-[#c49b46]"
             >
               <Instagram className="h-4 w-4" />
-              Follow Now
+              {t("instagram.button")}
             </a>
           </div>
 

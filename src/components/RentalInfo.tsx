@@ -1,35 +1,35 @@
 import { useTranslation } from "react-i18next";
-
-const infoItems = [
-  {
-    title: "For Tourists",
-    description: "Passport, visit visa, home country driving license, and IDP where required.",
-  },
-  {
-    title: "For Ukraine Residents",
-    description: "Passport and a valid Ukraine driving license are required to complete the booking.",
-  },
-  {
-    title: "Delivery Areas",
-    description: "We offer delivery across Kyiv, including hotels, residences, Obolon, Pechersk, Podil, Atmosfera Mall, and airport delivery by request.",
-  },
-  {
-    title: "Deposit Policy",
-    description: "Selected cars may be available without deposit, subject to vehicle type, rental period, and booking approval.",
-  },
-  {
-    icon: "Gauge",
-    title: "Mileage Policy",
-    description: "Daily mileage allowance may vary by vehicle category. Extra mileage charges may apply depending on the selected car and rental terms.",
-  },
-  {
-    title: "Insurance",
-    description: "Standard insurance is included where applicable. Additional coverage options may be available depending on the vehicle and rental package.",
-  },
-];
+import linesIcon from "@/assets/Черточки.png";
 
 const RentalInfo = () => {
   const { t } = useTranslation();
+
+  const infoItems = [
+    {
+      title: t("rental_info.tourists"),
+      description: t("rental_info.tourists_desc"),
+    },
+    {
+      title: t("rental_info.residents"),
+      description: t("rental_info.residents_desc"),
+    },
+    {
+      title: t("rental_info.delivery"),
+      description: t("rental_info.delivery_desc"),
+    },
+    {
+      title: t("rental_info.deposit"),
+      description: t("rental_info.deposit_desc"),
+    },
+    {
+      title: t("rental_info.mileage"),
+      description: t("rental_info.mileage_desc"),
+    },
+    {
+      title: t("rental_info.insurance"),
+      description: t("rental_info.insurance_desc"),
+    },
+  ];
 
   return (
     <section className="bg-white px-4 py-24 text-[#333] md:px-6 xl:px-10">
@@ -37,10 +37,10 @@ const RentalInfo = () => {
         <div className="mx-auto max-w-4xl text-center">
           <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.35em] text-[#d3ad57]">First Supercar Rental</p>
           <h2 className="text-4xl font-bold tracking-[-0.03em] text-[#d3ad57] md:text-[42px] lg:text-[48px]">
-            Rental Information
+            {t("rental_info.title")}
           </h2>
           <p className="mx-auto mt-6 max-w-3xl text-[15px] leading-relaxed text-[#655f58] md:text-[16px]">
-            Everything you need to know before booking your luxury car rental in Kyiv, from required documents to delivery, deposit, mileage, and insurance details.
+            {t("rental_info.subtitle")}
           </p>
         </div>
 
@@ -48,7 +48,7 @@ const RentalInfo = () => {
           {infoItems.map((item, index) => (
             <div key={index} className="group rounded-[32px] border border-[#e8dfd1] bg-white p-8 transition-all hover:border-[#d3ad57] hover:shadow-xl">
               <div className="mb-6">
-                <span className="fsr-rental-info-card-line"></span>
+                <img src={linesIcon} alt="Lines" className="h-6 w-auto" />
               </div>
               <h3 className="mt-6 text-xl font-bold text-[#333]">{item.title}</h3>
               <p className="mt-4 text-[15px] leading-relaxed text-[#655f58]">

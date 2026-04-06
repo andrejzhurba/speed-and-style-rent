@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 
 const Footer = () => {
   const { t } = useTranslation();
-  
+
   const usefulLinks = [
     { label: t("footer.links.ferrari"), to: "#" },
     { label: t("footer.links.monthly"), to: "#" },
@@ -50,7 +50,7 @@ const Footer = () => {
                 <p>{t("footer.address_line3")}</p>
               </div>
             </div>
-            
+
             <div className="flex flex-col items-center lg:items-start">
               <div className="flex items-center gap-2">
                 <span className="text-2xl font-bold text-[#4285F4]">G</span>

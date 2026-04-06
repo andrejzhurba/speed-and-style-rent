@@ -1,38 +1,40 @@
 import { Instagram, MessageCircle, Phone } from "lucide-react";
-
-const socialCards = [
-  {
-    title: "Daily supercar updates",
-    text: "Follow new arrivals, offers, and premium delivery moments from our fleet in Kyiv.",
-    icon: Instagram,
-    action: "Follow on Instagram",
-    link: "https://instagram.com",
-  },
-  {
-    title: "Fast WhatsApp booking",
-    text: "Get availability, pricing, and booking support directly with our team in minutes.",
-    icon: MessageCircle,
-    action: "Chat on WhatsApp",
-    link: "https://wa.me/yournumber",
-  },
-  {
-    title: "Direct call support",
-    text: "Need a car urgently? Call us directly and we will guide you through the fastest option.",
-    icon: Phone,
-    action: "Call now",
-    link: "tel:+yournumber",
-  },
-];
+import { useTranslation } from "react-i18next";
 
 const SocialSection = () => {
+  const { t } = useTranslation();
+
+  const socialCards = [
+    {
+      title: t("social.updates"),
+      text: t("social.updates_desc"),
+      icon: Instagram,
+      action: t("social.follow"),
+      link: "https://instagram.com",
+    },
+    {
+      title: t("social.whatsapp"),
+      text: t("social.whatsapp_desc"),
+      icon: MessageCircle,
+      action: t("social.chat"),
+      link: "https://wa.me/yournumber",
+    },
+    {
+      title: t("social.call"),
+      text: t("social.call_desc"),
+      icon: Phone,
+      action: t("social.call_now"),
+      link: "tel:+yournumber",
+    },
+  ];
+
   return (
     <section className="bg-white px-4 py-24 text-[#333] md:px-6 xl:px-10">
       <div className="container mx-auto rounded-[48px] border border-[#e8dfd1] bg-[#fdfaf3] p-10 md:p-16">
         <div className="mx-auto max-w-3xl text-center">
           <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.35em] text-[#d3ad57]">Stay connected</p>
           <h2 className="text-4xl font-bold uppercase tracking-tight text-[#333] md:text-5xl lg:text-6xl">
-            More ways to book,
-            <span className="block text-[#655f58]">follow and contact us</span>
+            {t("social.title")}
           </h2>
         </div>
 

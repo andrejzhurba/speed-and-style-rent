@@ -24,24 +24,8 @@ const brandIcons = [icon1, icon2, icon3, icon4, icon5, icon6, icon7, icon8, icon
 const HowItWorks = () => {
   const { t } = useTranslation();
 
-  const steps = [
-    {
-      title: t("how_it_works.step1_title"),
-      text: t("how_it_works.step1_text"),
-    },
-    {
-      title: t("how_it_works.step2_title"),
-      text: t("how_it_works.step2_text"),
-    },
-    {
-      title: t("how_it_works.step3_title"),
-      text: t("how_it_works.step3_text"),
-    },
-  ];
-
   return (
     <section className="relative overflow-hidden bg-[#050505] text-white">
-      {/* Background Image for the whole section */}
       <div className="absolute inset-0 z-0">
         <img
           src={promoImg}
@@ -51,10 +35,8 @@ const HowItWorks = () => {
         <div className="absolute inset-0 bg-black/40" />
       </div>
 
-      {/* Main Content */}
       <div className="container relative z-10 mx-auto px-4 py-24 md:px-6 xl:px-10">
         <div className="flex flex-col items-center justify-between gap-12 lg:flex-row">
-          {/* Left Side: Text */}
           <div className="w-full text-left lg:w-1/2">
             <h2 className="text-4xl font-black uppercase tracking-tight md:text-5xl lg:text-6xl">
               {t("how_it_works.title")}
@@ -64,23 +46,36 @@ const HowItWorks = () => {
             </p>
 
             <div className="mt-12 space-y-10">
-              {steps.map((step, index) => (
-                <div key={index} className="flex gap-6">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-[#d3ad57] bg-[#d3ad57]/10 text-[#d3ad57]">
-                    <ChevronRight className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-bold uppercase tracking-tight">{step.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-white/70">
-                      {step.text}
-                    </p>
-                  </div>
+              <div className="flex gap-6">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-[#d3ad57] bg-[#d3ad57]/10 text-[#d3ad57]">
+                  <ChevronRight className="h-5 w-5" />
                 </div>
-              ))}
+                <div>
+                  <h3 className="text-xl font-bold uppercase tracking-tight">{t("how_it_works.step1_title")}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-white/70">{t("how_it_works.step1_text")}</p>
+                </div>
+              </div>
+              <div className="flex gap-6">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-[#d3ad57] bg-[#d3ad57]/10 text-[#d3ad57]">
+                  <ChevronRight className="h-5 w-5" />
+                </div>
+                <div>
+                  <h3 className="text-xl font-bold uppercase tracking-tight">{t("how_it_works.step2_title")}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-white/70">{t("how_it_works.step2_text")}</p>
+                </div>
+              </div>
+              <div className="flex gap-6">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-[#d3ad57] bg-[#d3ad57]/10 text-[#d3ad57]">
+                  <ChevronRight className="h-5 w-5" />
+                </div>
+                <div>
+                  <h3 className="text-xl font-bold uppercase tracking-tight">{t("how_it_works.step3_title")}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-white/70">{t("how_it_works.step3_text")}</p>
+                </div>
+              </div>
             </div>
           </div>
 
-          {/* Right Side: Image */}
           <div className="relative flex w-full items-center justify-center lg:w-1/2 lg:justify-end">
             <div className="overflow-hidden rounded-[32px] border border-white/10 shadow-2xl">
               <img
@@ -94,7 +89,6 @@ const HowItWorks = () => {
         </div>
       </div>
 
-      {/* Brand Icon Bar at the bottom */}
       <div className="relative z-10 border-y border-white/10 bg-black py-8 overflow-hidden">
         <div className="brand-marquee flex items-center gap-12 whitespace-nowrap px-8 md:gap-20">
           {[...brandIcons, ...brandIcons, ...brandIcons].map((icon, i) => (
@@ -106,7 +100,6 @@ const HowItWorks = () => {
             />
           ))}
         </div>
-        {/* Gradients for smooth fade effect at edges */}
         <div className="pointer-events-none absolute inset-y-0 left-0 w-20 bg-gradient-to-r from-black to-transparent" />
         <div className="pointer-events-none absolute inset-y-0 right-0 w-20 bg-gradient-to-l from-black to-transparent" />
       </div>

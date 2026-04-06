@@ -119,7 +119,13 @@ const HeroSection = () => {
               <span className="text-[13px] font-medium text-white/92">{t("hero.booking.date_from")}</span>
               <div className="relative flex h-12 items-center rounded-full border border-white/18 bg-[#322f2e] px-3 text-[13px] text-white/65">
                 <Calendar className="mr-1 h-4 w-4 shrink-0" />
-                <input type="date" className="w-full bg-transparent outline-none invert dark:invert-0 text-[12px]" value={form.date_from} onChange={(e) => setForm({...form, date_from: e.target.value})} />
+                <input 
+                  type="date" 
+                  className="w-full bg-transparent outline-none invert dark:invert-0 text-[12px] cursor-pointer" 
+                  value={form.date_from} 
+                  onChange={(e) => setForm({...form, date_from: e.target.value})}
+                  onClick={(e) => e.currentTarget.showPicker()}
+                />
               </div>
             </label>
 
@@ -127,7 +133,13 @@ const HeroSection = () => {
               <span className="text-[13px] font-medium text-white/92">{t("hero.booking.date_to")}</span>
               <div className="relative flex h-12 items-center rounded-full border border-white/18 bg-[#322f2e] px-3 text-[13px] text-white/65">
                 <Calendar className="mr-1 h-4 w-4 shrink-0" />
-                <input type="date" className="w-full bg-transparent outline-none invert dark:invert-0 text-[12px]" value={form.date_to} onChange={(e) => setForm({...form, date_to: e.target.value})} />
+                <input 
+                  type="date" 
+                  className="w-full bg-transparent outline-none invert dark:invert-0 text-[12px] cursor-pointer" 
+                  value={form.date_to} 
+                  onChange={(e) => setForm({...form, date_to: e.target.value})}
+                  onClick={(e) => e.currentTarget.showPicker()}
+                />
               </div>
             </label>
 

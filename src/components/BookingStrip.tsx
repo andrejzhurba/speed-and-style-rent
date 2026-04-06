@@ -73,7 +73,8 @@ const BookingStrip = () => {
                 type="date"
                 value={form.dateFrom}
                 onChange={(e) => setForm({ ...form, dateFrom: e.target.value })}
-                className="rounded-full border border-white/18 bg-[#322f2e] px-2 py-3 text-[12px] text-white focus:border-[#d3ad57] focus:outline-none invert dark:invert-0"
+                onClick={(e) => e.currentTarget.showPicker()}
+                className="rounded-full border border-white/18 bg-[#322f2e] px-2 py-3 text-[12px] text-white focus:border-[#d3ad57] focus:outline-none invert dark:invert-0 cursor-pointer"
               />
               <button
                 disabled={loading}

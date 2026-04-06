@@ -7,6 +7,17 @@ const Footer = () => {
 
   const usefulLinks = [
     { label: t("footer.links.ferrari"), to: "#" },
+    { label: t("footer.links.audi"), to: "#" },
+    { label: t("footer.links.aston_martin"), to: "#" },
+    { label: t("footer.links.bentley"), to: "#" },
+    { label: t("footer.links.bmw"), to: "#" },
+    { label: t("footer.links.cadillac"), to: "#" },
+    { label: t("footer.links.lamborghini"), to: "#" },
+    { label: t("footer.links.mclaren"), to: "#" },
+    { label: t("footer.links.mercedes"), to: "#" },
+    { label: t("footer.links.range_rover"), to: "#" },
+    { label: t("footer.links.rolls_royce"), to: "#" },
+    { label: t("footer.links.maserati"), to: "#" },
     { label: t("footer.links.monthly"), to: "#" },
     { label: t("footer.links.no_deposit"), to: "#" },
     { label: t("footer.links.suv"), to: "#" },

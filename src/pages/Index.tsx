@@ -11,6 +11,9 @@ import RentalInfo from "@/components/RentalInfo";
 import DocumentsNeeded from "@/components/DocumentsNeeded";
 import FAQSection from "@/components/FAQSection";
 import ReviewsSection from "@/components/ReviewsSection";
+import InstagramSection from "@/components/InstagramSection";
+import RentalOptions from "@/components/RentalOptions";
+import SocialSection from "@/components/SocialSection";
 import Footer from "@/components/Footer";
 import { Instagram, MessageCircle, Phone } from "lucide-react";
 
@@ -51,6 +54,9 @@ const Index = () => {
         <DocumentsNeeded />
         <FAQSection />
         <ReviewsSection />
+        <InstagramSection />
+        <RentalOptions />
+        <SocialSection />
         {/* 
         <BrandMarquee />
         <HowItWorks />

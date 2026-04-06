@@ -1,5 +1,6 @@
-SUVs offer comfort, strong performance, and a commanding presence on
-   every road.
+по лентой размести раздел
+rent SUV in dubai
+Discover power, space, and luxury combined with our SUV rental cars in Dubai. Perfect for city drives, family trips, or desert adventures, our SUVs offer comfort, strong performance, and a commanding presence on every road.
    аналогичный разделам Luxury Car in Kyiv
    Drive a high-performance car that feels as good as it looks. Our fleet is
    all about luxury Cars , power, and making memories behind the wheel.
@@ -8,3 +9,15 @@ SUVs offer comfort, strong performance, and a commanding presence on
    Discover power and luxury combined when you rent supercars in Kyiv.
    Perfect for city drives or desert adventures, Our cars offer space,
    comfort, and commanding performance on every road.
+
+в карточках раздела
+   Rental Information
+   Everything you need to know before booking your luxury car rental in Kyiv, from
+   required documents to delivery, deposit, mileage, and insurance details.
+   над названием должны быть вот такие черточки
+   /d/gemini-cli-project/speed-and-style-rent-main/src/assets/Черточки.png
+
+   в разделе Trusted by clients
+   across Kyiv
+   добавь аватарки в отзывах
+

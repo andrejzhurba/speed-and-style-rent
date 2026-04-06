@@ -112,6 +112,7 @@ export const cars: Car[] = [
     gears: 8,
     deposit: false,
     description: "Rent the Bentley Bentayga and enjoy a perfect combination of luxury, power, and SUV comfort.",
+    isLuxurySection: true,
     specs: [],
   },
   {
@@ -129,6 +130,7 @@ export const cars: Car[] = [
     gears: 8,
     deposit: false,
     description: "The pinnacle of luxury SUVs. Exceptional comfort, elegance, and an unmistakable presence on every road.",
+    isLuxurySection: true,
     specs: [],
   },
   {

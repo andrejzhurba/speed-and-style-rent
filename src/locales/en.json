@@ -51,6 +51,10 @@
       "title": "Rent Lamborghini In Kyiv",
       "subtitle": "Discover power and luxury combined when you rent supercars in Kyiv. Perfect for city drives or desert adventures, Our cars offer space, comfort, and commanding performance on every road."
     },
+    "luxury_promo": {
+      "title": "Luxury Car in Kyiv",
+      "subtitle": "Drive a high-performance car that feels as good as it looks. Our fleet is all about luxury Cars , power, and making memories behind the wheel."
+    },
     "car": {
       "dubai_fleet": "Kyiv Luxury Fleet",
       "seats": "Seats",
@@ -157,7 +161,9 @@
       "petrol": "Petrol",
       "hybrid": "Hybrid",
       "automatic": "Automatic",
-      "manual": "Manual"
+      "manual": "Manual",
+      "luxury_section": "Show in \"Luxury Car in Kyiv\" section",
+      "suv_section": "Show in \"SUV Car Rental\" section"
     }
   }
 }

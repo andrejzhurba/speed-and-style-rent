@@ -1,5 +1,6 @@
 import Header from "@/components/Header";
 import HeroSection from "@/components/HeroSection";
+import LuxurySection from "@/components/LuxurySection";
 import FeaturedCars from "@/components/FeaturedCars";
 import BrandMarquee from "@/components/BrandMarquee";
 import CategoriesSection from "@/components/CategoriesSection";
@@ -38,6 +39,7 @@ const Index = () => {
       <main>
         <HeroSection />
         <CategoriesSection />
+        <LuxurySection />
         <FeaturedCars />
         {/* 
         <BrandMarquee />

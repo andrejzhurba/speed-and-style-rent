@@ -1,6 +1,6 @@
 import { ChevronRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import backgroundImg from "@/assets/imgi_104_Screenshot-2026-03-26-at-10.18.14-AM-scaled-1.webp";
+import promoImg from "@/assets/imgi_104_Screenshot-2026-03-26-at-10.18.14-AM-scaled-1.webp";
 
 // Import brand icons
 import icon1 from "@/assets/Значки автомобилей/imgi_10_0d229f24-af55-4854-a9aa-8558be6bf034-14-1.webp";
@@ -36,21 +36,12 @@ const HowItWorks = () => {
   ];
 
   return (
-    <section className="relative overflow-hidden text-white">
-      {/* Main Content with Background */}
-      <div className="relative px-4 py-24 md:px-6 xl:px-10">
-        {/* Background Image with Overlay */}
-        <div className="absolute inset-0 z-0">
-          <img
-            src={backgroundImg}
-            alt="Background"
-            className="h-full w-full object-cover"
-          />
-          <div className="absolute inset-0 bg-black/70 backdrop-blur-[2px]" />
-        </div>
-
-        <div className="container relative z-10 mx-auto">
-          <div className="max-w-3xl">
+    <section className="relative overflow-hidden bg-[#050505] text-white">
+      {/* Main Content */}
+      <div className="container mx-auto px-4 py-24 md:px-6 xl:px-10">
+        <div className="flex flex-col items-center justify-between gap-12 lg:flex-row">
+          {/* Left Side: Text */}
+          <div className="w-full text-left lg:w-1/2">
             <h2 className="text-4xl font-black uppercase tracking-tight md:text-5xl lg:text-6xl">
               {t("how_it_works.title")}
             </h2>
@@ -72,6 +63,18 @@ const HowItWorks = () => {
                   </div>
                 </div>
               ))}
+            </div>
+          </div>
+
+          {/* Right Side: Image */}
+          <div className="relative flex w-full items-center justify-center lg:w-1/2 lg:justify-end">
+            <div className="overflow-hidden rounded-[32px] border border-white/10">
+              <img
+                src={promoImg}
+                alt="How It Works"
+                style={{ width: "637.17px", height: "520px" }}
+                className="max-w-full object-cover"
+              />
             </div>
           </div>
         </div>

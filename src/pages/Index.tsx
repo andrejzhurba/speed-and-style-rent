@@ -49,6 +49,7 @@ const Index = () => {
         <WhyChooseUs />
         <RentalInfo />
         <DocumentsNeeded />
+        <FAQSection />
         {/* 
         <BrandMarquee />
         <HowItWorks />

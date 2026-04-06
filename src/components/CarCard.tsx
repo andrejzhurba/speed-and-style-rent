@@ -11,9 +11,6 @@ const CarCard = ({ car }: CarCardProps) => {
   const { t } = useTranslation();
   const [currency, setCurrency] = useState<"USD" | "UAH">("USD");
 
-  // Отладка: смотрим, что приходит в карточку
-  console.log("Car card data:", car);
-
   return (
     <div 
       className="group flex flex-col justify-between overflow-hidden bg-white transition-all duration-350 ease-in-out"
@@ -21,7 +18,7 @@ const CarCard = ({ car }: CarCardProps) => {
         borderRadius: '22px',
         border: '1px solid #e6e6e6',
         boxShadow: '0px 0px 9px -2px rgba(0,0,0,.5)',
-        width: '386.38px',
+        width: '100%',
         height: '600px'
       }}
     >
@@ -29,10 +26,10 @@ const CarCard = ({ car }: CarCardProps) => {
         <Link to={`/car/${car.id}`} className="block p-4 pb-0">
           <div className="overflow-hidden rounded-[11px]">
             <img
-              src={car.image_url || car.image || 'https://images.unsplash.com/photo-1503376780353-7e6692767b70'}
+              src={car.image_url || 'https://images.unsplash.com/photo-1503376780353-7e6692767b70'}
               alt={car.name}
               loading="lazy"
-              style={{ width: '363.38px', height: '242.91px' }}
+              style={{ width: '100%', height: '242.91px' }}
               className="object-cover transition duration-700 group-hover:scale-105"
             />
           </div>

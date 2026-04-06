@@ -1,4 +1,4 @@
-import React, { useState, useCallback, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import { useData } from "@/hooks/use-data";
 import { dataService } from "@/lib/data-service";
 import { Edit2, Plus, Trash2, X, Upload, GripVertical, Star } from "lucide-react";
@@ -69,7 +69,7 @@ const AdminPage = () => {
         refreshCars();
         toast.success(t("admin.delete_success"));
       } catch {
-        toast.error("Failed to delete car");
+        toast.error("Помилка при видаленні");
       }
     }
   };
@@ -88,7 +88,7 @@ const AdminPage = () => {
       setCurrentCar(null);
       refreshCars();
     } catch (error) {
-      toast.error("Failed to save car");
+      toast.error("Помилка при збереженні в БД");
     }
   };
 
@@ -97,16 +97,19 @@ const AdminPage = () => {
     setIsDraggingFile(false);
     const file = e.dataTransfer.files[0];
     if (file && file.type.startsWith('image/')) {
-      const reader = new FileReader();
-      reader.onload = (event) => {
-        if (event.target?.result) {
-          setCurrentCar((prev: any) => ({ ...prev, image_url: event.target?.result as string }));
-          toast.success(t("admin.image_success"));
-        }
-      };
-      reader.readAsDataURL(file);
+        handleFileChange(file);
     }
-  }, [t]);
+  }, []);
+
+  const handleFileChange = async (file: File) => {
+    try {
+      const url = await dataService.uploadImage(file);
+      setCurrentCar((prev: any) => ({ ...prev, image_url: url }));
+      toast.success(t("admin.image_success"));
+    } catch (e) {
+      toast.error("Помилка завантаження зображення");
+    }
+  };
 
   if (!isLoggedIn) {
     return (
@@ -131,7 +134,7 @@ const AdminPage = () => {
   }
 
   return (
-    <div className="min-h-screen bg-[#050505] p-4 text-white md:p-8">
+    <div className="min-h-screen bg-[#050505] p-8 text-white">
       <div className="mx-auto max-w-7xl">
         <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-center">
           <div>
@@ -148,19 +151,15 @@ const AdminPage = () => {
         </div>
 
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {cars.map((car: any, index: number) => (
-            <div
-              key={car.id}
-              className="group relative overflow-hidden rounded-[22px] border border-white/10 bg-[#111] transition-all"
-            >
+          {cars.map((car: any) => (
+            <div key={car.id} className="group relative overflow-hidden rounded-[22px] border border-white/10 bg-[#111] transition-all">
               {(car.is_featured || car.is_luxury || car.is_suv) && (
                 <div className="absolute right-3 top-3 z-10 rounded-full bg-[#d3ad57] p-1.5 text-black shadow-lg">
                   <Star className="h-4 w-4 fill-current" />
                 </div>
               )}
-
               <div className="h-48 overflow-hidden">
-                <img src={car.image_url || 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&q=80&w=800'} alt={car.name} className="h-full w-full object-cover" />
+                <img src={car.image_url || 'https://images.unsplash.com/photo-1503376780353-7e6692767b70'} alt={car.name} className="h-full w-full object-cover" />
               </div>
               <div className="p-5">
                 <h3 className="font-bold">{car.name}</h3>
@@ -171,18 +170,8 @@ const AdminPage = () => {
                     <span className="text-white/40 text-sm">{car.price_uah} грн</span>
                   </div>
                   <div className="flex justify-end gap-2 mt-2">
-                    <button
-                      onClick={() => handleEdit(car)}
-                      className="rounded-full bg-white/5 p-2 transition hover:bg-white/10 hover:text-[#d3ad57]"
-                    >
-                      <Edit2 className="h-4 w-4" />
-                    </button>
-                    <button
-                      onClick={() => handleDelete(car.id)}
-                      className="rounded-full bg-white/5 p-2 transition hover:bg-red-500/10 hover:text-red-500"
-                    >
-                      <Trash2 className="h-4 w-4" />
-                    </button>
+                    <button onClick={() => handleEdit(car)} className="rounded-full bg-white/5 p-2 transition hover:bg-white/10 hover:text-[#d3ad57]"><Edit2 className="h-4 w-4" /></button>
+                    <button onClick={() => handleDelete(car.id)} className="rounded-full bg-white/5 p-2 transition hover:bg-red-500/10 hover:text-red-500"><Trash2 className="h-4 w-4" /></button>
                   </div>
                 </div>
               </div>
@@ -196,41 +185,30 @@ const AdminPage = () => {
           <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-[32px] border border-white/10 bg-[#111] p-8 shadow-2xl">
             <div className="mb-6 flex items-center justify-between">
               <h2 className="text-2xl font-bold">{currentCar.id ? t("admin.edit_car") : t("admin.add_new")}</h2>
-              <button onClick={() => setIsEditing(false)} className="rounded-full bg-white/5 p-2 hover:bg-white/10">
-                <X className="h-6 w-6" />
-              </button>
+              <button onClick={() => setIsEditing(false)} className="rounded-full bg-white/5 p-2 hover:bg-white/10"><X className="h-6 w-6" /></button>
             </div>
 
             <form onSubmit={handleSave} className="space-y-6">
               <div className="grid gap-6 md:grid-cols-2">
-                <input className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 outline-none" placeholder={t("admin.car_name")} value={currentCar.name} onChange={(e) => setCurrentCar({...currentCar, name: e.target.value})} />
-                <input className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 outline-none" placeholder={t("admin.brand")} value={currentCar.brand} onChange={(e) => setCurrentCar({...currentCar, brand: e.target.value})} />
-                <input type="number" className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 outline-none" placeholder={t("admin.price_usd")} value={currentCar.price_usd} onChange={(e) => setCurrentCar({...currentCar, price_usd: Number(e.target.value), price_uah: Math.round(Number(e.target.value) * exchangeRate)})} />
-                <input type="number" className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 outline-none" placeholder={t("admin.price_uah")} value={currentCar.price_uah} onChange={(e) => setCurrentCar({...currentCar, price_uah: Number(e.target.value)})} />
+                <input required className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 outline-none focus:border-[#d3ad57]" placeholder={t("admin.car_name")} value={currentCar.name} onChange={(e) => setCurrentCar({...currentCar, name: e.target.value})} />
+                <input required className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 outline-none focus:border-[#d3ad57]" placeholder={t("admin.brand")} value={currentCar.brand} onChange={(e) => setCurrentCar({...currentCar, brand: e.target.value})} />
+                <input required type="number" className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 outline-none focus:border-[#d3ad57]" placeholder={t("admin.price_usd")} value={currentCar.price_usd} onChange={(e) => setCurrentCar({...currentCar, price_usd: Number(e.target.value), price_uah: Math.round(Number(e.target.value) * exchangeRate)})} />
+                <input required type="number" className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 outline-none focus:border-[#d3ad57]" placeholder={t("admin.price_uah")} value={currentCar.price_uah} onChange={(e) => setCurrentCar({...currentCar, price_uah: Number(e.target.value)})} />
               </div>
 
               <div className="space-y-2">
                 <label className="text-sm font-medium text-white/60">{t("admin.image_label")}</label>
-                <div
-                  onDragOver={(e) => { e.preventDefault(); setIsDraggingFile(true); }}
-                  onDragLeave={() => setIsDraggingFile(false)}
-                  onDrop={handleFileDrop}
-                  className={`relative flex h-40 w-full flex-col items-center justify-center rounded-2xl border-2 border-dashed transition-all ${
-                    isDraggingFile ? "border-[#d3ad57] bg-[#d3ad57]/10" : "border-white/10 bg-white/5 hover:border-white/20"
-                  }`}
-                >
+                <div onDragOver={(e) => { e.preventDefault(); setIsDraggingFile(true); }} onDragLeave={() => setIsDraggingFile(false)} onDrop={handleFileDrop} className={`relative flex h-40 w-full flex-col items-center justify-center rounded-2xl border-2 border-dashed transition-all ${isDraggingFile ? "border-[#d3ad57] bg-[#d3ad57]/10" : "border-white/10 bg-white/5 hover:border-white/20"}`}>
                   {currentCar.image_url ? (
                     <img src={currentCar.image_url} className="h-full w-full object-contain rounded-xl" alt="Preview" />
                   ) : (
-                    <>
-                      <Upload className="h-10 w-10 text-white/20" />
-                      <p className="mt-2 text-sm text-white/40">{t("admin.image_hint")}</p>
-                    </>
+                    <><Upload className="h-10 w-10 text-white/20" /><p className="mt-2 text-sm text-white/40">{t("admin.image_hint")}</p></>
                   )}
+                  <input type="file" accept="image/*" onChange={(e) => e.target.files?.[0] && handleFileChange(e.target.files[0])} className="absolute inset-0 cursor-pointer opacity-0" />
                 </div>
               </div>
 
-              <textarea rows={4} className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 outline-none" placeholder={t("admin.description")} value={currentCar.description || ""} onChange={(e) => setCurrentCar({...currentCar, description: e.target.value})} />
+              <textarea rows={4} className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 outline-none focus:border-[#d3ad57]" placeholder={t("admin.description")} value={currentCar.description || ""} onChange={(e) => setCurrentCar({...currentCar, description: e.target.value})} />
 
               <div className="flex gap-4 pt-4">
                 <button type="button" onClick={() => setIsEditing(false)} className="flex-1 rounded-full bg-white/5 py-4 font-bold">{t("admin.cancel")}</button>

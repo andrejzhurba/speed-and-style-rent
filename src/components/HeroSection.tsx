@@ -1,8 +1,10 @@
 import { Calendar } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import heroVideo from "@/assets/CarPresentation.mp4";
+import heroVideo from "@/assets/carpresentation_twBJsHGR.mp4";
 import { useState } from "react";
 import { toast } from "sonner";
+
+import heroBg from "@/assets/hero-bg.jpg";
 
 const HeroSection = () => {
   const { t } = useTranslation();
@@ -49,7 +51,15 @@ const HeroSection = () => {
   return (
     <section className="relative overflow-hidden bg-[#050505] pt-24 text-white md:pt-28 xl:pt-32">
       <div className="absolute inset-0">
-        <video className="h-full w-full object-cover" autoPlay muted loop playsInline>
+        <video 
+          className="h-full w-full object-cover" 
+          autoPlay 
+          muted 
+          loop 
+          playsInline 
+          poster={heroBg}
+          preload="auto"
+        >
           <source src={heroVideo} type="video/mp4" />
         </video>
         <div className="absolute inset-0 bg-black/50" />

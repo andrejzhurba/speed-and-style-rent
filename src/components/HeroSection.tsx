@@ -82,10 +82,10 @@ const HeroSection = () => {
             </div>
 
             <div className="mt-8 flex flex-col items-start justify-start gap-4 sm:flex-row">
-              <button className="rounded-full bg-[#d3ad57] px-8 py-4 text-sm font-bold text-white transition hover:bg-[#e3bf70]">
+              <button disabled className="rounded-full bg-[#d3ad57] px-8 py-4 text-sm font-bold text-white opacity-50 cursor-not-allowed">
                 {t("hero.cta.rent")}
               </button>
-              <button className="rounded-full border border-white/35 bg-transparent px-8 py-4 text-sm font-bold text-white transition hover:bg-white/10">
+              <button disabled className="rounded-full border border-white/35 bg-transparent px-8 py-4 text-sm font-bold text-white opacity-50 cursor-not-allowed">
                 {t("hero.cta.contact")}
               </button>
             </div>

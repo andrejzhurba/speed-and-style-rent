@@ -96,3 +96,8 @@
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(201, 161, 74, 0.5);
 }
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  display: none;
+  -webkit-appearance: none;
+}

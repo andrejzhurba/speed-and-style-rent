@@ -80,13 +80,13 @@ const CarCard = ({ car }: CarCardProps) => {
       </div>
 
       <div className="grid grid-cols-2">
-        <a
-          href="tel:+380000000000"
-          className="flex items-center justify-center gap-2 bg-[#d0ad65] py-4 text-[14px] font-bold text-white transition hover:bg-[#c49b46]"
+        <button
+          disabled
+          className="flex items-center justify-center gap-2 bg-[#d0ad65] py-4 text-[14px] font-bold text-white opacity-50 cursor-not-allowed"
         >
           <Phone className="h-4 w-4" />
           {t("nav.call_now")}
-        </a>
+        </button>
         <a
           href={`https://api.whatsapp.com/send?phone=380000000000&text=Hi, I'd like to rent the ${car.name}.`}
           target="_blank"

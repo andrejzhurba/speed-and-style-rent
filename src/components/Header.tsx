@@ -162,9 +162,9 @@ const Header = () => {
                 )
               ))}
             </nav>
-            <a href="tel:+380000000000" className="mt-5 inline-flex rounded-full bg-[#d3ad57] px-5 py-3 text-sm font-bold text-white">
+            <button disabled className="mt-5 inline-flex rounded-full bg-[#d3ad57] px-5 py-3 text-sm font-bold text-white opacity-50 cursor-not-allowed">
               {t("nav.call_now")}
-            </a>
+            </button>
           </div>
         )}
       </div>

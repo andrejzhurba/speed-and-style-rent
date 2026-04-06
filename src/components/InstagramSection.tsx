@@ -28,15 +28,13 @@ const InstagramSection = () => {
             <p className="mt-6 text-[15px] leading-relaxed text-[#655f58] md:text-base">
               {t("instagram.subtitle")}
             </p>
-            <a 
-              href="https://instagram.com" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="mt-10 inline-flex items-center gap-3 rounded-full bg-[#d3ad57] px-8 py-4 text-[11px] font-bold uppercase tracking-[0.2em] text-white transition hover:bg-[#c49b46]"
+            <button 
+              disabled
+              className="mt-10 inline-flex items-center gap-3 rounded-full bg-[#d3ad57] px-8 py-4 text-[11px] font-bold uppercase tracking-[0.2em] text-white opacity-50 cursor-not-allowed"
             >
               <Instagram className="h-4 w-4" />
               {t("instagram.button")}
-            </a>
+            </button>
           </div>
 
           <div className="grid w-full grid-cols-2 gap-4 sm:grid-cols-3 lg:w-1/2">

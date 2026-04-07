@@ -45,8 +45,8 @@ const HeroSection = () => {
   };
 
   return (
-    <section className="relative overflow-hidden bg-[#050505] pt-16 text-white md:pt-28 xl:pt-32">
-      <div className="absolute top-0 left-0 right-0 h-[65vh] md:h-full">
+    <section className="relative min-h-screen overflow-hidden bg-[#050505] pt-24 text-white md:pt-28 xl:pt-32">
+      <div className="absolute inset-0">
         <video 
           className="h-full w-full object-cover object-center" 
           autoPlay 
@@ -59,45 +59,45 @@ const HeroSection = () => {
         </video>
         <div className="absolute inset-0 bg-black/40" />
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.5)_0%,rgba(0,0,0,0.2)_40%,rgba(0,0,0,0.8)_100%)]" />
-        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#050505] via-[#050505]/80 to-transparent md:h-56" />
+        <div className="absolute inset-x-0 bottom-0 h-64 bg-gradient-to-t from-[#050505] to-transparent" />
       </div>
 
-      <div className="relative w-full max-w-[1400px] px-4 pb-16 md:px-6 xl:mx-auto xl:px-10 xl:pb-24">
-        <div className="min-h-[45vh] pt-10 md:min-h-[72vh] md:pt-20 xl:pt-24">
+      <div className="relative z-10 w-full max-w-[1400px] px-4 pb-12 md:px-6 xl:mx-auto xl:px-10 xl:pb-24">
+        <div className="flex min-h-[calc(100vh-160px)] flex-col justify-center pt-8 md:min-h-[60vh] md:pt-20 xl:pt-24">
           <div className="max-w-4xl text-left">
-            <h1 className="text-3xl font-bold tracking-[-0.04em] text-white md:text-6xl xl:text-[64px]">
+            <h1 className="text-[38px] font-bold leading-[1.1] tracking-[-0.04em] text-white md:text-6xl xl:text-[64px]">
               {t("hero.title")}
             </h1>
-            <p className="mt-4 max-w-3xl text-[15px] leading-relaxed text-white/90 md:text-lg">
+            <p className="mt-5 max-w-2xl text-[16px] leading-relaxed text-white/90 md:text-lg">
               {t("hero.subtitle")}
             </p>
 
-            <div className="mt-6 flex flex-wrap items-center justify-start gap-x-6 gap-y-3 text-[13px] text-white/90 md:text-sm">
+            <div className="mt-8 grid grid-cols-1 gap-y-3 text-[14px] text-white/90 sm:flex sm:flex-wrap sm:gap-x-6">
               {[
                 t("hero.features.delivery"),
                 t("hero.features.tourist"),
                 t("hero.features.deposit"),
                 t("hero.features.support"),
               ].map((item) => (
-                <div key={item} className="flex items-center gap-2">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#d3ad57]" />
+                <div key={item} className="flex items-center gap-3">
+                  <span className="h-2 w-2 rounded-full bg-[#d3ad57]" />
                   <span>{item}</span>
                 </div>
               ))}
             </div>
 
-            <div className="mt-8 flex flex-col items-start justify-start gap-4 sm:flex-row">
-              <button disabled className="w-full rounded-full bg-[#d3ad57] px-8 py-3.5 text-sm font-bold text-white opacity-50 cursor-not-allowed sm:w-auto">
+            <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-start">
+              <button disabled className="w-full rounded-full bg-[#d3ad57] py-4 text-[15px] font-bold text-white opacity-50 cursor-not-allowed sm:w-auto sm:px-10">
                 {t("hero.cta.rent")}
               </button>
-              <button disabled className="w-full rounded-full border border-white/35 bg-transparent px-8 py-3.5 text-sm font-bold text-white opacity-50 cursor-not-allowed sm:w-auto">
+              <button disabled className="w-full rounded-full border border-white/35 bg-transparent py-4 text-[15px] font-bold text-white opacity-50 cursor-not-allowed sm:w-auto sm:px-10">
                 {t("hero.cta.contact")}
               </button>
             </div>
           </div>
         </div>
 
-        <div className="relative z-10 mt-4 rounded-[24px] border border-white/10 bg-[#2b2a29] p-5 shadow-[0_24px_90px_rgba(0,0,0,0.45)] md:-mt-8 md:rounded-[30px] md:p-8 xl:px-10 xl:py-8">
+        <div className="mt-12 rounded-[32px] border border-white/10 bg-[#2b2a29]/90 p-6 shadow-[0_24px_90px_rgba(0,0,0,0.5)] backdrop-blur-md md:-mt-8 md:p-8 xl:px-10 xl:py-8">
           <form onSubmit={handleSubmit} className="grid gap-5 xl:grid-cols-[240px_repeat(5,minmax(0,1fr))_140px] xl:items-end xl:gap-4">
             <div>
               <p className="text-[17px] font-bold leading-[1.35] text-white md:text-[20px]">

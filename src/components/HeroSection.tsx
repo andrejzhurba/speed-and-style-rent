@@ -45,10 +45,10 @@ const HeroSection = () => {
   };
 
   return (
-    <section className="relative overflow-hidden bg-[#050505] pt-24 text-white md:pt-28 xl:pt-32">
+    <section className="relative overflow-hidden bg-[#050505] pt-20 text-white md:pt-28 xl:pt-32">
       <div className="absolute inset-0">
         <video 
-          className="h-full w-full object-cover" 
+          className="h-full w-full object-cover object-center" 
           autoPlay 
           muted 
           loop 
@@ -63,7 +63,7 @@ const HeroSection = () => {
       </div>
 
       <div className="relative w-full max-w-[1400px] px-4 pb-20 md:px-6 xl:mx-auto xl:px-10 xl:pb-24">
-        <div className="min-h-[72vh] pt-20 xl:pt-24">
+        <div className="min-h-[50vh] pt-12 md:min-h-[72vh] md:pt-20 xl:pt-24">
           <div className="max-w-4xl text-left">
             <h1 className="text-4xl font-bold tracking-[-0.04em] text-white md:text-6xl xl:text-[64px]">
               {t("hero.title")}

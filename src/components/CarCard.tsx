@@ -13,14 +13,7 @@ const CarCard = ({ car }: CarCardProps) => {
 
   return (
     <div 
-      className="group flex flex-col justify-between overflow-hidden bg-white transition-all duration-350 ease-in-out"
-      style={{
-        borderRadius: '22px',
-        border: '1px solid #e6e6e6',
-        boxShadow: '0px 0px 9px -2px rgba(0,0,0,.5)',
-        width: '100%',
-        height: '600px'
-      }}
+      className="group flex flex-col justify-between overflow-hidden bg-white transition-all duration-350 ease-in-out rounded-[22px] border border-[#e6e6e6] shadow-[0px_0px_9px_-2px_rgba(0,0,0,0.5)] w-full min-h-[580px] h-full sm:h-[600px]"
     >
       <div className="flex flex-col">
         <Link to={`/car/${car.id}`} className="block p-4 pb-0">
@@ -29,8 +22,7 @@ const CarCard = ({ car }: CarCardProps) => {
               src={car.image_url || 'https://images.unsplash.com/photo-1503376780353-7e6692767b70'}
               alt={car.name}
               loading="lazy"
-              style={{ width: '100%', height: '242.91px' }}
-              className="object-cover transition duration-700 group-hover:scale-105"
+              className="w-full h-[200px] sm:h-[242.91px] object-cover transition duration-700 group-hover:scale-105"
             />
           </div>
         </Link>

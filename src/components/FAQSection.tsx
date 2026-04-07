@@ -9,16 +9,10 @@ import { useTranslation } from "react-i18next";
 const FAQSection = () => {
   const { t } = useTranslation();
 
-  const faqs = [
-    { q: t("faq.q1"), a: t("faq.a1") },
-    { q: t("faq.q2"), a: t("faq.a2") },
-    { q: t("faq.q3"), a: t("faq.a3") },
-    { q: t("faq.q4"), a: t("faq.a4") },
-    { q: t("faq.q5"), a: t("faq.a5") },
-    { q: t("faq.q6"), a: t("faq.a6") },
-    { q: t("faq.q7"), a: t("faq.a7") },
-    { q: t("faq.q8"), a: t("faq.a8") },
-  ];
+  const faqs = Array.from({ length: 10 }, (_, i) => ({
+    q: t(`faq.q${i + 1}`),
+    a: t(`faq.a${i + 1}`),
+  })).filter(faq => !faq.q.startsWith('faq.q'));
 
   return (
     <section className="bg-white px-4 py-24 text-[#333] md:px-6 xl:px-10">
